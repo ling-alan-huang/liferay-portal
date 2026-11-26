@@ -1093,11 +1093,11 @@ public class TableMapperTest {
 		lefts = _tableMapperImpl.getLeftBaseModels(
 			rightPrimaryKey, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
 
-		Assert.assertEquals(lefts.toString(), 1, lefts.size());
-
 		Left left1 = lefts.get(0);
 
 		Assert.assertEquals(leftPrimaryKey1, left1.getPrimaryKeyObj());
+
+		Assert.assertEquals(lefts.toString(), 1, lefts.size());
 
 		rightToLeftPortalCache.remove(rightPrimaryKey);
 
@@ -1111,13 +1111,13 @@ public class TableMapperTest {
 		lefts = _tableMapperImpl.getLeftBaseModels(
 			rightPrimaryKey, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
 
-		Assert.assertEquals(lefts.toString(), 2, lefts.size());
-
 		left1 = lefts.get(0);
 		Left left2 = lefts.get(1);
 
 		Assert.assertEquals(leftPrimaryKey1, left1.getPrimaryKeyObj());
 		Assert.assertEquals(leftPrimaryKey2, left2.getPrimaryKeyObj());
+
+		Assert.assertEquals(lefts.toString(), 2, lefts.size());
 
 		rightToLeftPortalCache.remove(rightPrimaryKey);
 
@@ -1140,13 +1140,13 @@ public class TableMapperTest {
 
 			});
 
-		Assert.assertEquals(lefts.toString(), 2, lefts.size());
-
 		left1 = lefts.get(0);
 		left2 = lefts.get(1);
 
 		Assert.assertEquals(leftPrimaryKey2, left1.getPrimaryKeyObj());
 		Assert.assertEquals(leftPrimaryKey1, left2.getPrimaryKeyObj());
+
+		Assert.assertEquals(lefts.toString(), 2, lefts.size());
 
 		rightToLeftPortalCache.remove(rightPrimaryKey);
 
@@ -1160,11 +1160,11 @@ public class TableMapperTest {
 
 		lefts = _tableMapperImpl.getLeftBaseModels(rightPrimaryKey, 1, 2, null);
 
-		Assert.assertEquals(lefts.toString(), 1, lefts.size());
-
 		Left left3 = lefts.get(0);
 
 		Assert.assertEquals(leftPrimaryKey2, left3.getPrimaryKeyObj());
+
+		Assert.assertEquals(lefts.toString(), 1, lefts.size());
 
 		rightToLeftPortalCache.remove(rightPrimaryKey);
 
@@ -1440,11 +1440,11 @@ public class TableMapperTest {
 		rights = _tableMapperImpl.getRightBaseModels(
 			leftPrimaryKey, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
 
-		Assert.assertEquals(rights.toString(), 1, rights.size());
-
 		Right right1 = rights.get(0);
 
 		Assert.assertEquals(rightPrimaryKey1, right1.getPrimaryKeyObj());
+
+		Assert.assertEquals(rights.toString(), 1, rights.size());
 
 		leftToRightPortalCache.remove(leftPrimaryKey);
 
@@ -1458,13 +1458,13 @@ public class TableMapperTest {
 		rights = _tableMapperImpl.getRightBaseModels(
 			leftPrimaryKey, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
 
-		Assert.assertEquals(rights.toString(), 2, rights.size());
-
 		right1 = rights.get(0);
 		Right right2 = rights.get(1);
 
 		Assert.assertEquals(rightPrimaryKey1, right1.getPrimaryKeyObj());
 		Assert.assertEquals(rightPrimaryKey2, right2.getPrimaryKeyObj());
+
+		Assert.assertEquals(rights.toString(), 2, rights.size());
 
 		leftToRightPortalCache.remove(leftPrimaryKey);
 
@@ -1487,13 +1487,13 @@ public class TableMapperTest {
 
 			});
 
-		Assert.assertEquals(rights.toString(), 2, rights.size());
-
 		right1 = rights.get(0);
 		right2 = rights.get(1);
 
 		Assert.assertEquals(rightPrimaryKey2, right1.getPrimaryKeyObj());
 		Assert.assertEquals(rightPrimaryKey1, right2.getPrimaryKeyObj());
+
+		Assert.assertEquals(rights.toString(), 2, rights.size());
 
 		leftToRightPortalCache.remove(leftPrimaryKey);
 
@@ -1508,11 +1508,11 @@ public class TableMapperTest {
 		rights = _tableMapperImpl.getRightBaseModels(
 			leftPrimaryKey, 1, 2, null);
 
-		Assert.assertEquals(rights.toString(), 1, rights.size());
-
 		Right right3 = rights.get(0);
 
 		Assert.assertEquals(rightPrimaryKey2, right3.getPrimaryKeyObj());
+
+		Assert.assertEquals(rights.toString(), 1, rights.size());
 
 		leftToRightPortalCache.remove(leftPrimaryKey);
 
@@ -1883,8 +1883,9 @@ public class TableMapperTest {
 				_RIGHT_COLUMN_NAME, _leftBasePersistence,
 				_rightBasePersistence);
 
-		Assert.assertEquals(tableMappers.toString(), 1, tableMappers.size());
 		Assert.assertSame(tableMapper, tableMappers.get(_TABLE_NAME));
+
+		Assert.assertEquals(tableMappers.toString(), 1, tableMappers.size());
 
 		TableMapper<Right, Left> reverseTableMapper =
 			tableMapper.getReverseTableMapper();
@@ -1940,8 +1941,9 @@ public class TableMapperTest {
 				leftKey, _TABLE_NAME, _COMPANY_COLUMN_NAME, _LEFT_COLUMN_NAME,
 				_RIGHT_COLUMN_NAME, _leftBasePersistence, Right.class);
 
-		Assert.assertEquals(tableMappers.toString(), 1, tableMappers.size());
 		Assert.assertSame(tableMapperImpl, tableMappers.get(leftKey));
+
+		Assert.assertEquals(tableMappers.toString(), 1, tableMappers.size());
 
 		long leftPrimaryKey = 1;
 
@@ -1983,8 +1985,9 @@ public class TableMapperTest {
 		Assert.assertNotSame(tableMapperImpl, rightTableMapperImpl);
 		Assert.assertSame(rightTableMapperImpl, tableMappers.get(rightKey));
 
-		Assert.assertEquals(tableMappers.toString(), 2, tableMappers.size());
 		Assert.assertNotSame(tableMapperImpl, tableMappers.get(rightKey));
+
+		Assert.assertEquals(tableMappers.toString(), 2, tableMappers.size());
 
 		// Reverse mapping table
 
@@ -2086,8 +2089,6 @@ public class TableMapperTest {
 					PortalCacheManagerNames.MULTI_VM),
 				"_dynamicPortalCaches");
 
-		Assert.assertEquals(portalCaches.toString(), 2, portalCaches.size());
-
 		if (tableMapper instanceof ReverseTableMapper) {
 			Assert.assertSame(
 				ReflectionTestUtil.getFieldValue(
@@ -2122,6 +2123,8 @@ public class TableMapperTest {
 						TableMapper.class.getName(), "-", _TABLE_NAME, "-",
 						_RIGHT_COLUMN_NAME, "-To-", _LEFT_COLUMN_NAME)));
 		}
+
+		Assert.assertEquals(portalCaches.toString(), 2, portalCaches.size());
 
 		tableMapper.destroy();
 
@@ -2521,7 +2524,6 @@ public class TableMapperTest {
 
 		@Override
 		public int update(Object... params) {
-			Assert.assertEquals(3, params.length);
 			Assert.assertSame(Long.class, params[0].getClass());
 			Assert.assertSame(Long.class, params[1].getClass());
 			Assert.assertSame(Long.class, params[2].getClass());
@@ -2551,6 +2553,8 @@ public class TableMapperTest {
 
 				_mappingStore.put(leftPrimaryKey, rightPrimaryKeys);
 			}
+
+			Assert.assertEquals(3, params.length);
 
 			return 1;
 		}
@@ -2601,9 +2605,10 @@ public class TableMapperTest {
 
 		@Override
 		public List<Integer> execute(Object... params) {
-			Assert.assertEquals(2, params.length);
 			Assert.assertSame(Long.class, params[0].getClass());
 			Assert.assertSame(Long.class, params[1].getClass());
+
+			Assert.assertEquals(2, params.length);
 
 			if (_databaseError) {
 				throw new RuntimeException("Database error");
@@ -2655,8 +2660,9 @@ public class TableMapperTest {
 
 		@Override
 		public int update(Object... params) {
-			Assert.assertEquals(1, params.length);
 			Assert.assertSame(Long.class, params[0].getClass());
+
+			Assert.assertEquals(1, params.length);
 
 			if (_databaseError) {
 				throw new RuntimeException("Database error");
@@ -2694,9 +2700,10 @@ public class TableMapperTest {
 
 		@Override
 		public int update(Object... params) {
-			Assert.assertEquals(2, params.length);
 			Assert.assertSame(Long.class, params[0].getClass());
 			Assert.assertSame(Long.class, params[1].getClass());
+
+			Assert.assertEquals(2, params.length);
 
 			if (_databaseError) {
 				throw new RuntimeException("Database error");
@@ -2745,8 +2752,9 @@ public class TableMapperTest {
 
 		@Override
 		public int update(Object... params) {
-			Assert.assertEquals(1, params.length);
 			Assert.assertSame(Long.class, params[0].getClass());
+
+			Assert.assertEquals(1, params.length);
 
 			if (_databaseError) {
 				throw new RuntimeException("Database error");
@@ -2793,8 +2801,9 @@ public class TableMapperTest {
 
 		@Override
 		public List<Long> execute(Object... params) {
-			Assert.assertEquals(1, params.length);
 			Assert.assertSame(Long.class, params[0].getClass());
+
+			Assert.assertEquals(1, params.length);
 
 			if (_databaseError) {
 				throw new RuntimeException("Database error");
@@ -2919,8 +2928,9 @@ public class TableMapperTest {
 
 		@Override
 		public List<Long> execute(Object... params) {
-			Assert.assertEquals(1, params.length);
 			Assert.assertSame(Long.class, params[0].getClass());
+
+			Assert.assertEquals(1, params.length);
 
 			if (_databaseError) {
 				throw new RuntimeException("Database error");

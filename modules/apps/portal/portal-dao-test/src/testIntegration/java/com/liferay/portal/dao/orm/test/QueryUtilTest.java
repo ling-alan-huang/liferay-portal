@@ -360,13 +360,13 @@ public class QueryUtilTest {
 			List<Integer> result = (List<Integer>)QueryUtil.list(
 				sqlQuery, _sessionFactory.getDialect(), start, end, true);
 
-			Assert.assertEquals(result.toString(), end - start, result.size());
-
 			Number firstId = result.get(0);
 			Number lastId = result.get(result.size() - 1);
 
 			Assert.assertEquals(expectedFirstValue, firstId.intValue());
 			Assert.assertEquals(expectedLastValue, lastId.intValue());
+
+			Assert.assertEquals(result.toString(), end - start, result.size());
 		}
 		finally {
 			_sessionFactory.closeSession(session);

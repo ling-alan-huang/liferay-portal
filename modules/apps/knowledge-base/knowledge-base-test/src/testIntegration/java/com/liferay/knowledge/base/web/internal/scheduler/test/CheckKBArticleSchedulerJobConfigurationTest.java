@@ -392,10 +392,6 @@ public class CheckKBArticleSchedulerJobConfigurationTest {
 			UserNotificationEventTestUtil.getUserNotificationEvents(
 				user.getUserId());
 
-		Assert.assertEquals(
-			userNotificationEvents.toString(), 1,
-			userNotificationEvents.size());
-
 		UserNotificationEvent userNotificationEvent =
 			userNotificationEvents.get(0);
 
@@ -411,6 +407,10 @@ public class CheckKBArticleSchedulerJobConfigurationTest {
 				ServiceContextTestUtil.getServiceContext(_group.getGroupId()));
 
 		Assert.assertEquals(title, userNotificationFeedEntry.getTitle());
+
+		Assert.assertEquals(
+			userNotificationEvents.toString(), 1,
+			userNotificationEvents.size());
 	}
 
 	private int _getExpiredKBArticlesCount(List<KBArticle> kbArticles)

@@ -157,6 +157,7 @@ public class SaveVariantSegmentsExperienceMVCActionCommandTest {
 						_group.getGroupId(),
 						segmentsExperience.getSegmentsExperienceId(),
 						_draftLayout.getPlid());
+
 		List<FragmentEntryLink>
 			variantSegmentsExperienceLayoutFragmentEntryLinks =
 				_fragmentEntryLinkLocalService.
