@@ -166,11 +166,6 @@ public class SaveVariantSegmentsExperienceMVCActionCommandTest {
 						segmentsExperience.getSegmentsExperienceId(),
 						_layout.getPlid());
 
-		Assert.assertEquals(
-			variantSegmentsExperienceLayoutFragmentEntryLinks.toString(),
-			variantSegmentsExperienceDraftLayoutFragmentEntryLinks.size(),
-			variantSegmentsExperienceLayoutFragmentEntryLinks.size());
-
 		FragmentEntryLink publishLayoutFragmentEntryLink =
 			variantSegmentsExperienceLayoutFragmentEntryLinks.get(0);
 
@@ -198,6 +193,11 @@ public class SaveVariantSegmentsExperienceMVCActionCommandTest {
 		Assert.assertEquals(
 			draftLayoutFragmentEntryLink.getPosition(),
 			publishLayoutFragmentEntryLink.getPosition());
+
+		Assert.assertEquals(
+			variantSegmentsExperienceLayoutFragmentEntryLinks.toString(),
+			variantSegmentsExperienceDraftLayoutFragmentEntryLinks.size(),
+			variantSegmentsExperienceLayoutFragmentEntryLinks.size());
 	}
 
 	private FragmentEntryLink _addFragmentEntryLink(
