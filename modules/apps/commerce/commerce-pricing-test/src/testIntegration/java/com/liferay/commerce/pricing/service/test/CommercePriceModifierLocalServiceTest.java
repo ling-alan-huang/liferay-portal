@@ -644,16 +644,16 @@ public class CommercePriceModifierLocalServiceTest {
 				commercePriceModifier1.getCommercePriceModifierId(),
 				CPDefinition.class.getName());
 
-		Assert.assertEquals(
-			commercePriceModifierRels.toString(), 1,
-			commercePriceModifierRels.size());
-
 		CommercePriceModifierRel commercePriceModifierRel =
 			commercePriceModifierRels.get(0);
 
 		Assert.assertEquals(
 			cpDefinition.getCPDefinitionId(),
 			commercePriceModifierRel.getClassPK());
+
+		Assert.assertEquals(
+			commercePriceModifierRels.toString(), 1,
+			commercePriceModifierRels.size());
 
 		CommercePriceModifier commercePriceModifier2 =
 			CommercePriceModifierTestUtil.updateCommercePriceModifier(

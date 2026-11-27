@@ -211,14 +211,14 @@ public class TextDDMFormFieldTypeSettingsTest
 
 		List<String> actions = ddmFormRule0.getActions();
 
-		Assert.assertEquals(actions.toString(), 1, actions.size());
-
 		Assert.assertEquals(
 			StringBundler.concat(
 				"call('getDataProviderInstanceOutputParameters', '",
 				"dataProviderInstanceId=ddmDataProviderInstanceId', '",
 				"ddmDataProviderInstanceOutput=outputParameterNames')"),
 			actions.get(0));
+
+		Assert.assertEquals(actions.toString(), 1, actions.size());
 
 		DDMFormRule ddmFormRule1 = ddmFormRules.get(1);
 
@@ -228,7 +228,6 @@ public class TextDDMFormFieldTypeSettingsTest
 
 		actions = ddmFormRule1.getActions();
 
-		Assert.assertEquals(actions.toString(), 6, actions.size());
 		Assert.assertEquals("setVisible('autocomplete', TRUE)", actions.get(0));
 		Assert.assertEquals("setVisible('repeatable', TRUE)", actions.get(1));
 		Assert.assertEquals(
@@ -237,6 +236,8 @@ public class TextDDMFormFieldTypeSettingsTest
 		Assert.assertEquals("setVisible('showLabel', TRUE)", actions.get(4));
 		Assert.assertEquals("setVisible('validation', TRUE)", actions.get(5));
 
+		Assert.assertEquals(actions.toString(), 6, actions.size());
+
 		DDMFormRule ddmFormRule2 = ddmFormRules.get(2);
 
 		Assert.assertEquals(
@@ -244,7 +245,6 @@ public class TextDDMFormFieldTypeSettingsTest
 
 		actions = ddmFormRule2.getActions();
 
-		Assert.assertEquals(actions.toString(), 11, actions.size());
 		Assert.assertEquals("setValue('autocomplete', FALSE)", actions.get(0));
 		Assert.assertEquals("setValue('repeatable', FALSE)", actions.get(1));
 		Assert.assertEquals(
@@ -260,6 +260,8 @@ public class TextDDMFormFieldTypeSettingsTest
 		Assert.assertEquals("setVisible('showLabel', FALSE)", actions.get(9));
 		Assert.assertEquals("setVisible('validation', FALSE)", actions.get(10));
 
+		Assert.assertEquals(actions.toString(), 11, actions.size());
+
 		DDMFormRule ddmFormRule3 = ddmFormRules.get(3);
 
 		Assert.assertEquals(
@@ -268,7 +270,6 @@ public class TextDDMFormFieldTypeSettingsTest
 
 		actions = ddmFormRule3.getActions();
 
-		Assert.assertEquals(actions.toString(), 4, actions.size());
 		Assert.assertEquals("setValue('autocomplete', FALSE)", actions.get(0));
 		Assert.assertEquals(
 			"setValue('requireConfirmation', FALSE)", actions.get(1));
@@ -276,6 +277,8 @@ public class TextDDMFormFieldTypeSettingsTest
 			"setVisible('autocomplete', FALSE)", actions.get(2));
 		Assert.assertEquals(
 			"setVisible('requireConfirmation', FALSE)", actions.get(3));
+
+		Assert.assertEquals(actions.toString(), 4, actions.size());
 
 		DDMFormRule ddmFormRule4 = ddmFormRules.get(4);
 
@@ -285,11 +288,12 @@ public class TextDDMFormFieldTypeSettingsTest
 
 		actions = ddmFormRule4.getActions();
 
-		Assert.assertEquals(actions.toString(), 1, actions.size());
 		Assert.assertEquals(
 			"setValue('required', isRequiredObjectField(getValue(" +
 				"'objectFieldName')))",
 			actions.get(0));
+
+		Assert.assertEquals(actions.toString(), 1, actions.size());
 
 		DDMFormRule ddmFormRule5 = ddmFormRules.get(5);
 
@@ -297,7 +301,6 @@ public class TextDDMFormFieldTypeSettingsTest
 
 		actions = ddmFormRule5.getActions();
 
-		Assert.assertEquals(actions.toString(), 13, actions.size());
 		Assert.assertEquals(
 			"setEnabled('required', not(hasObjectField(" +
 				"getValue('objectFieldName'))))",
@@ -346,6 +349,8 @@ public class TextDDMFormFieldTypeSettingsTest
 		Assert.assertEquals(
 			"setVisible('requiredErrorMessage', getValue('required'))",
 			actions.get(12));
+
+		Assert.assertEquals(actions.toString(), 13, actions.size());
 
 		DDMFormRule ddmFormRule6 = ddmFormRules.get(6);
 

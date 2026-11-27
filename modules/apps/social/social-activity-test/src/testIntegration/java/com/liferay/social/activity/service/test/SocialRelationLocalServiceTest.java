@@ -350,8 +350,6 @@ public class SocialRelationLocalServiceTest {
 			SocialRelationConstants.TYPE_UNI_CHILD, QueryUtil.ALL_POS,
 			QueryUtil.ALL_POS, UserScreenNameComparator.getInstance(true));
 
-		Assert.assertEquals(users.toString(), 2, users.size());
-
 		User user1 = users.get(0);
 
 		Assert.assertEquals("fra1", user1.getScreenName());
@@ -359,6 +357,8 @@ public class SocialRelationLocalServiceTest {
 		User user2 = users.get(1);
 
 		Assert.assertEquals("fra2", user2.getScreenName());
+
+		Assert.assertEquals(users.toString(), 2, users.size());
 
 		// Are fra3 and fra5 both children of fra1?
 
@@ -439,8 +439,6 @@ public class SocialRelationLocalServiceTest {
 			StringPool.EQUAL, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
 			UserScreenNameComparator.getInstance(true));
 
-		Assert.assertEquals(users.toString(), 7, users.size());
-
 		User user1 = users.get(0);
 
 		Assert.assertEquals("dlc2", user1.getScreenName());
@@ -469,6 +467,8 @@ public class SocialRelationLocalServiceTest {
 
 		Assert.assertEquals("dlc8", user7.getScreenName());
 
+		Assert.assertEquals(users.toString(), 7, users.size());
+
 		// Is dlc1 a coworker of dlc9?
 
 		users = UserLocalServiceUtil.getSocialUsers(
@@ -476,11 +476,11 @@ public class SocialRelationLocalServiceTest {
 			StringPool.EQUAL, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
 			UserScreenNameComparator.getInstance(true));
 
-		Assert.assertEquals(users.toString(), 1, users.size());
-
 		user1 = users.get(0);
 
 		Assert.assertEquals("dlc9", user1.getScreenName());
+
+		Assert.assertEquals(users.toString(), 1, users.size());
 
 		// Is dlc1 romantically involved with dlc2?
 
@@ -490,11 +490,11 @@ public class SocialRelationLocalServiceTest {
 			QueryUtil.ALL_POS, QueryUtil.ALL_POS,
 			UserScreenNameComparator.getInstance(true));
 
-		Assert.assertEquals(users.toString(), 1, users.size());
-
 		user1 = users.get(0);
 
 		Assert.assertEquals("dlc2", user1.getScreenName());
+
+		Assert.assertEquals(users.toString(), 1, users.size());
 
 		// Is dlc2 romantically involved with dlc1?
 
@@ -504,11 +504,11 @@ public class SocialRelationLocalServiceTest {
 			QueryUtil.ALL_POS, QueryUtil.ALL_POS,
 			UserScreenNameComparator.getInstance(true));
 
-		Assert.assertEquals(users.toString(), 1, users.size());
-
 		user1 = users.get(0);
 
 		Assert.assertEquals("dlc1", user1.getScreenName());
+
+		Assert.assertEquals(users.toString(), 1, users.size());
 
 		// Is dlc3 romantically involved with anyone?
 
@@ -542,8 +542,6 @@ public class SocialRelationLocalServiceTest {
 			StringPool.EQUAL, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
 			UserScreenNameComparator.getInstance(true));
 
-		Assert.assertEquals(users.toString(), 8, users.size());
-
 		User user1 = users.get(0);
 
 		Assert.assertEquals("fra2", user1.getScreenName());
@@ -576,6 +574,8 @@ public class SocialRelationLocalServiceTest {
 
 		Assert.assertEquals("fra9", user8.getScreenName());
 
+		Assert.assertEquals(users.toString(), 8, users.size());
+
 		// Is fra2 a parent of anyone?
 
 		users = UserLocalServiceUtil.getSocialUsers(
@@ -592,8 +592,6 @@ public class SocialRelationLocalServiceTest {
 			StringPool.EQUAL, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
 			UserScreenNameComparator.getInstance(true));
 
-		Assert.assertEquals(users.toString(), 2, users.size());
-
 		user1 = users.get(0);
 
 		Assert.assertEquals("fra1", user1.getScreenName());
@@ -601,6 +599,8 @@ public class SocialRelationLocalServiceTest {
 		user2 = users.get(1);
 
 		Assert.assertEquals("fra2", user2.getScreenName());
+
+		Assert.assertEquals(users.toString(), 2, users.size());
 
 		// Is fra6 a child of fra1?
 

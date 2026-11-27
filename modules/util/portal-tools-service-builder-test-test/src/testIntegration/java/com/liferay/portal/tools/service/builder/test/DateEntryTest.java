@@ -256,18 +256,16 @@ public class DateEntryTest {
 		List<DateEntry> dateEntries = _dateEntryLocalService.getDateEntries(
 			new Date(_MILLIS_TIME));
 
-		Assert.assertEquals(dateEntries.toString(), 1, dateEntries.size());
-
 		DateEntry dateEntry = dateEntries.get(0);
 
 		Assert.assertEquals(_millisDateEntryId, dateEntry.getDateEntryId());
 
 		_assertTimestamp(_millisNanos, dateEntry.getSnapshotDate());
 
+		Assert.assertEquals(dateEntries.toString(), 1, dateEntries.size());
+
 		dateEntries = _dateEntryLocalService.getDateEntries(
 			new Date(_MILLIS_TIME));
-
-		Assert.assertEquals(dateEntries.toString(), 1, dateEntries.size());
 
 		dateEntry = dateEntries.get(0);
 
@@ -275,18 +273,20 @@ public class DateEntryTest {
 
 		_assertDate(_MILLIS_TIME, dateEntry.getSnapshotDate());
 
+		Assert.assertEquals(dateEntries.toString(), 1, dateEntries.size());
+
 		_dateEntryPersistence.clearCache();
 
 		dateEntries = _dateEntryLocalService.getDateEntries(
 			_toTimestamp(_MILLIS_TIME, _MICROSECONDS));
-
-		Assert.assertEquals(dateEntries.toString(), 1, dateEntries.size());
 
 		dateEntry = dateEntries.get(0);
 
 		Assert.assertEquals(_microsDateEntryId, dateEntry.getDateEntryId());
 
 		_assertTimestamp(_microsNanos, dateEntry.getSnapshotDate());
+
+		Assert.assertEquals(dateEntries.toString(), 1, dateEntries.size());
 
 		dateEntries = _dateEntryLocalService.getDateEntries(
 			_toTimestamp(_MILLIS_TIME, _MICROSECONDS));

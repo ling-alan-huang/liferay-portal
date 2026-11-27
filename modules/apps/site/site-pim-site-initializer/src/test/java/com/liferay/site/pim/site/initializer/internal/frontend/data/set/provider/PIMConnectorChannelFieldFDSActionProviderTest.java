@@ -62,14 +62,14 @@ public class PIMConnectorChannelFieldFDSActionProviderTest {
 					RandomTestUtil.randomLong(), false, Collections.emptyList(),
 					Collections.emptyList(), RandomTestUtil.randomBoolean()));
 
-		Assert.assertEquals(dropdownItems.toString(), 2, dropdownItems.size());
-
 		DropdownItem dropdownItem = dropdownItems.get(0);
 
 		Assert.assertEquals(_HREF, dropdownItem.get("href"));
 		Assert.assertEquals("pencil", dropdownItem.get("icon"));
 		Assert.assertEquals("edit", dropdownItem.get("label"));
 		Assert.assertEquals("edit", _getDataValue(dropdownItem, "id"));
+
+		Assert.assertEquals(dropdownItems.toString(), 2, dropdownItems.size());
 
 		dropdownItems =
 			_pimConnectorChannelFieldFDSActionProvider.getDropdownItems(

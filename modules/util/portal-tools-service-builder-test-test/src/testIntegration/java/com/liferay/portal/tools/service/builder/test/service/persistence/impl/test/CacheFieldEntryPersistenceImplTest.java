@@ -90,9 +90,6 @@ public class CacheFieldEntryPersistenceImplTest {
 
 		cacheFieldEntries = _cacheFieldEntryPersistence.findByGroupId(groupId);
 
-		Assert.assertEquals(
-			cacheFieldEntries.toString(), 1, cacheFieldEntries.size());
-
 		CacheFieldEntry existingCacheFieldEntry = cacheFieldEntries.get(0);
 
 		Assert.assertNull(
@@ -107,6 +104,9 @@ public class CacheFieldEntryPersistenceImplTest {
 
 		Assert.assertEquals(
 			"Nickname_test.name", existingCacheFieldEntry.getNickname());
+
+		Assert.assertEquals(
+			cacheFieldEntries.toString(), 1, cacheFieldEntries.size());
 
 		cacheFieldEntries = _cacheFieldEntryPersistence.findByGroupId(
 			groupId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null, false);

@@ -106,11 +106,12 @@ public class CheckboxDDMFormFieldTypeSettingsTest
 
 		List<String> actions = ddmFormRule0.getActions();
 
-		Assert.assertEquals(actions.toString(), 1, actions.size());
 		Assert.assertEquals(
 			"setValue('required', isRequiredObjectField(getValue(" +
 				"'objectFieldName')))",
 			actions.get(0));
+
+		Assert.assertEquals(actions.toString(), 1, actions.size());
 
 		DDMFormRule ddmFormRule1 = ddmFormRules.get(1);
 

@@ -115,10 +115,6 @@ public class InventoryAnalysisResourceTest
 		InventoryAnalysisItem[] inventoryAnalysisItems =
 			inventoryAnalysis.getInventoryAnalysisItems();
 
-		Assert.assertEquals(
-			Arrays.toString(inventoryAnalysisItems), 2,
-			inventoryAnalysisItems.length);
-
 		InventoryAnalysisItem inventoryAnalysisItem = inventoryAnalysisItems[0];
 
 		Assert.assertEquals(4L, (long)inventoryAnalysisItem.getCount());
@@ -130,6 +126,10 @@ public class InventoryAnalysisResourceTest
 		Assert.assertEquals(1L, (long)inventoryAnalysisItem.getCount());
 
 		Assert.assertEquals("Category", inventoryAnalysisItem.getTitle());
+
+		Assert.assertEquals(
+			Arrays.toString(inventoryAnalysisItems), 2,
+			inventoryAnalysisItems.length);
 
 		inventoryAnalysis = inventoryAnalysisResource.getInventoryAnalysis(
 			_assetCategory.getCategoryId(), _depotEntry.getDepotEntryId(),

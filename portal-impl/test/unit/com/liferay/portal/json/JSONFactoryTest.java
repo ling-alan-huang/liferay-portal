@@ -235,10 +235,11 @@ public class JSONFactoryTest {
 				"\",\"foo\": \"boo\"}");
 
 		Assert.assertNotNull(map);
-		Assert.assertEquals(map.toString(), 2, map.size());
 		Assert.assertEquals(
 			"com.liferay.portal.kernel.json.JSONFactoryUtil", map.get("class"));
 		Assert.assertEquals("boo", map.get("foo"));
+
+		Assert.assertEquals(map.toString(), 2, map.size());
 
 		map = (Map<?, ?>)JSONFactoryUtil.looseDeserialize(
 			StringBundler.concat(
@@ -247,9 +248,10 @@ public class JSONFactoryTest {
 				JSONFactoryImpl.class.getName(), "\"}}"));
 
 		Assert.assertNotNull(map);
-		Assert.assertEquals(map.toString(), 3, map.size());
 		Assert.assertEquals(JSONFactoryUtil.class.getName(), map.get("class"));
 		Assert.assertEquals("boo", map.get("foo"));
+
+		Assert.assertEquals(map.toString(), 3, map.size());
 
 		map = (Map<?, ?>)map.get("jsonFactory");
 

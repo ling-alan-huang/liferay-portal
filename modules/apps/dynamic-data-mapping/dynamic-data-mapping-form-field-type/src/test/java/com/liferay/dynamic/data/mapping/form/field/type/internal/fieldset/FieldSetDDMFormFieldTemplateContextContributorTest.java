@@ -94,8 +94,6 @@ public class FieldSetDDMFormFieldTemplateContextContributorTest
 
 		JSONArray columnsJSONArray = row0JSONObject.getJSONArray("columns");
 
-		Assert.assertEquals(2, columnsJSONArray.length());
-
 		JSONObject firstColumnJSONObject = columnsJSONArray.getJSONObject(0);
 
 		Assert.assertTrue(firstColumnJSONObject.has("fields"));
@@ -103,8 +101,9 @@ public class FieldSetDDMFormFieldTemplateContextContributorTest
 		JSONArray firstColumnFieldsJSONArray =
 			firstColumnJSONObject.getJSONArray("fields");
 
-		Assert.assertEquals(1, firstColumnFieldsJSONArray.length());
 		Assert.assertEquals("field1", firstColumnFieldsJSONArray.getString(0));
+
+		Assert.assertEquals(1, firstColumnFieldsJSONArray.length());
 
 		Assert.assertTrue(firstColumnJSONObject.has("size"));
 		Assert.assertEquals(6, firstColumnJSONObject.getInt("size"));
@@ -122,6 +121,8 @@ public class FieldSetDDMFormFieldTemplateContextContributorTest
 
 		Assert.assertTrue(secondColumnJSONObject.has("size"));
 		Assert.assertEquals(6, secondColumnJSONObject.getInt("size"));
+
+		Assert.assertEquals(2, columnsJSONArray.length());
 
 		JSONObject row1JSONObject = rowsJSONArray.getJSONObject(1);
 

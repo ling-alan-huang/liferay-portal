@@ -29,9 +29,10 @@ public class AssetVocabularySettingsHelperTest {
 		long[] classNameIds = vocabularySettingsHelper.getClassNameIds();
 
 		Assert.assertNotNull(classNameIds);
+		Assert.assertEquals(1, classNameIds[0]);
+
 		Assert.assertEquals(
 			Arrays.toString(classNameIds), 1, classNameIds.length);
-		Assert.assertEquals(1, classNameIds[0]);
 
 		vocabularySettingsHelper = new AssetVocabularySettingsHelper(
 			"multiValued=false\nselectedClassNameIds=1\n");
@@ -53,9 +54,10 @@ public class AssetVocabularySettingsHelperTest {
 		long[] classTypePKs = vocabularySettingsHelper.getClassTypePKs();
 
 		Assert.assertNotNull(classTypePKs);
+		Assert.assertEquals(2, classTypePKs[0]);
+
 		Assert.assertEquals(
 			Arrays.toString(classTypePKs), 1, classTypePKs.length);
-		Assert.assertEquals(2, classTypePKs[0]);
 
 		vocabularySettingsHelper = new AssetVocabularySettingsHelper(
 			"multiValued=false\nselectedClassNameIds=1\n");
@@ -79,9 +81,10 @@ public class AssetVocabularySettingsHelperTest {
 			vocabularySettingsHelper.getRequiredClassNameIds();
 
 		Assert.assertNotNull(classNameIds);
+		Assert.assertEquals(1, classNameIds[0]);
+
 		Assert.assertEquals(
 			Arrays.toString(classNameIds), 1, classNameIds.length);
-		Assert.assertEquals(1, classNameIds[0]);
 
 		vocabularySettingsHelper = getVocabularySettingsHelper(
 			1, 2, false, false);

@@ -352,9 +352,6 @@ public class SerializerTest {
 
 		byte[] newBytes = (byte[])_getBufferMethod.invoke(serializer, 1);
 
-		Assert.assertEquals(
-			Arrays.toString(newBytes), bytes.length * 2, newBytes.length);
-
 		for (int i = 0; i < bytes.length; i++) {
 			Assert.assertEquals(bytes[i], newBytes[i]);
 		}
@@ -362,6 +359,9 @@ public class SerializerTest {
 		for (int i = bytes.length; i < newBytes.length; i++) {
 			Assert.assertEquals(0, newBytes[i]);
 		}
+
+		Assert.assertEquals(
+			Arrays.toString(newBytes), bytes.length * 2, newBytes.length);
 
 		// Doubling size is still less than minimum size
 

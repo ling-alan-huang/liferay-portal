@@ -198,7 +198,6 @@ public class NumericDDMFormFieldTypeSettingsTest
 
 		List<String> actions = ddmFormRule0.getActions();
 
-		Assert.assertEquals(actions.toString(), 6, actions.size());
 		Assert.assertEquals("setVisible('inputMask', TRUE)", actions.get(0));
 		Assert.assertEquals("setVisible('repeatable', TRUE)", actions.get(1));
 		Assert.assertEquals(
@@ -207,6 +206,8 @@ public class NumericDDMFormFieldTypeSettingsTest
 		Assert.assertEquals("setVisible('showLabel', TRUE)", actions.get(4));
 		Assert.assertEquals("setVisible('validation', TRUE)", actions.get(5));
 
+		Assert.assertEquals(actions.toString(), 6, actions.size());
+
 		DDMFormRule ddmFormRule1 = ddmFormRules.get(1);
 
 		Assert.assertEquals(
@@ -214,7 +215,6 @@ public class NumericDDMFormFieldTypeSettingsTest
 
 		actions = ddmFormRule1.getActions();
 
-		Assert.assertEquals(actions.toString(), 11, actions.size());
 		Assert.assertEquals("setValue('inputMask', FALSE)", actions.get(0));
 		Assert.assertEquals("setValue('repeatable', FALSE)", actions.get(1));
 		Assert.assertEquals(
@@ -229,6 +229,8 @@ public class NumericDDMFormFieldTypeSettingsTest
 		Assert.assertEquals("setVisible('showLabel', FALSE)", actions.get(9));
 		Assert.assertEquals("setVisible('validation', FALSE)", actions.get(10));
 
+		Assert.assertEquals(actions.toString(), 11, actions.size());
+
 		DDMFormRule ddmFormRule2 = ddmFormRules.get(2);
 
 		Assert.assertEquals(
@@ -237,11 +239,12 @@ public class NumericDDMFormFieldTypeSettingsTest
 
 		actions = ddmFormRule2.getActions();
 
-		Assert.assertEquals(actions.toString(), 1, actions.size());
 		Assert.assertEquals(
 			"setValue('required', isRequiredObjectField(getValue(" +
 				"'objectFieldName')))",
 			actions.get(0));
+
+		Assert.assertEquals(actions.toString(), 1, actions.size());
 
 		DDMFormRule ddmFormRule3 = ddmFormRules.get(3);
 

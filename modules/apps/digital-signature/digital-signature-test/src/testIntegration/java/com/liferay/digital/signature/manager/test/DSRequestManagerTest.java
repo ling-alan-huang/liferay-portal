@@ -409,8 +409,6 @@ public class DSRequestManagerTest {
 				TestPropsValues.getCompanyId(),
 				new long[] {fileEntryId1, fileEntryId2});
 
-		Assert.assertEquals(dsRequests.toString(), 2, dsRequests.size());
-
 		DSRequest dsRequest3 = dsRequests.get(fileEntryId1);
 
 		Assert.assertEquals(
@@ -420,6 +418,8 @@ public class DSRequestManagerTest {
 
 		Assert.assertEquals(
 			dsRequest2.getDSRequestId(), dsRequest4.getDSRequestId());
+
+		Assert.assertEquals(dsRequests.toString(), 2, dsRequests.size());
 
 		dsRequests = _dsRequestManager.getLatestFileEntryDSRequests(
 			TestPropsValues.getCompanyId(),
@@ -918,13 +918,14 @@ public class DSRequestManagerTest {
 			_getValuesList(filterString, _dsRequestRecipientObjectDefinition);
 
 		Assert.assertEquals(
-			dsRequestRecipientValuesList.toString(), 1,
-			dsRequestRecipientValuesList.size());
-		Assert.assertEquals(
 			user.getUserId(),
 			MapUtil.getLong(
 				dsRequestRecipientValuesList.get(0),
 				"r_userToDSRequestRecipients_userId"));
+
+		Assert.assertEquals(
+			dsRequestRecipientValuesList.toString(), 1,
+			dsRequestRecipientValuesList.size());
 
 		_userLocalService.deleteUser(user);
 

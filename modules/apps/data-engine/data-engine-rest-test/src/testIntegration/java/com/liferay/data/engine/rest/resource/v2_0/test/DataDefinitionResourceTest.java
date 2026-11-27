@@ -652,13 +652,13 @@ public class DataDefinitionResourceTest
 		DataDefinitionField[] dataDefinitionFields =
 			dataDefinition.getDataDefinitionFields();
 
-		Assert.assertEquals(
-			Arrays.toString(dataDefinitionFields), 1,
-			dataDefinitionFields.length);
-
 		DataDefinitionField dataDefinitionField = dataDefinitionFields[0];
 
 		Assert.assertNull(dataDefinitionField.getDefaultValue());
+
+		Assert.assertEquals(
+			Arrays.toString(dataDefinitionFields), 1,
+			dataDefinitionFields.length);
 
 		dataDefinition =
 			dataDefinitionResource.postSiteDataDefinitionByContentType(

@@ -1434,7 +1434,6 @@ public class CustomFDSSerializerTest extends BaseFDSSerializerTestCase {
 		jsonArray = _customFDSSerializer.serializeViews(
 			FDS_NAMES[0], httpServletRequest);
 
-		Assert.assertEquals(3, jsonArray.length());
 		Assert.assertEquals(
 			"cards",
 			jsonArray.getJSONObject(
@@ -1456,6 +1455,8 @@ public class CustomFDSSerializerTest extends BaseFDSSerializerTestCase {
 			).getString(
 				"name"
 			));
+
+		Assert.assertEquals(3, jsonArray.length());
 
 		_resetFDSSerializer();
 

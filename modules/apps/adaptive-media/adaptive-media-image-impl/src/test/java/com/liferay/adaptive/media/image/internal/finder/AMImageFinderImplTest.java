@@ -1078,9 +1078,6 @@ public class AMImageFinderImplTest {
 					"small"
 				).done());
 
-		Assert.assertEquals(
-			adaptiveMedias.toString(), 1, adaptiveMedias.size());
-
 		AdaptiveMedia<AMProcessor<FileVersion>> adaptiveMedia0 =
 			adaptiveMedias.get(0);
 
@@ -1088,6 +1085,9 @@ public class AMImageFinderImplTest {
 			"small",
 			(String)adaptiveMedia0.getValue(
 				AMAttribute.getConfigurationUuidAMAttribute()));
+
+		Assert.assertEquals(
+			adaptiveMedias.toString(), 1, adaptiveMedias.size());
 
 		adaptiveMedias = _amImageFinderImpl.getAdaptiveMedias(
 			amImageQueryBuilder -> amImageQueryBuilder.forFileVersion(
@@ -1098,15 +1098,15 @@ public class AMImageFinderImplTest {
 				"small"
 			).done());
 
-		Assert.assertEquals(
-			adaptiveMedias.toString(), 1, adaptiveMedias.size());
-
 		adaptiveMedia0 = adaptiveMedias.get(0);
 
 		Assert.assertEquals(
 			"small",
 			(String)adaptiveMedia0.getValue(
 				AMAttribute.getConfigurationUuidAMAttribute()));
+
+		Assert.assertEquals(
+			adaptiveMedias.toString(), 1, adaptiveMedias.size());
 
 		adaptiveMedias = _amImageFinderImpl.getAdaptiveMedias(
 			amImageQueryBuilder -> amImageQueryBuilder.forFileVersion(

@@ -143,8 +143,9 @@ public class ServletResponseUtilRangeTest {
 			new Class<?>[] {HttpServletRequest.class, long.class},
 			_httpServletRequest, length);
 
-		Assert.assertEquals(ranges.toString(), 1, ranges.size());
 		assertRange(ranges.get(0), 9500, 9999, 500);
+
+		Assert.assertEquals(ranges.toString(), 1, ranges.size());
 
 		setUpRange(_httpServletRequest, "bytes=9500-");
 
@@ -153,8 +154,9 @@ public class ServletResponseUtilRangeTest {
 			new Class<?>[] {HttpServletRequest.class, long.class},
 			_httpServletRequest, length);
 
-		Assert.assertEquals(ranges.toString(), 1, ranges.size());
 		assertRange(ranges.get(0), 9500, 9999, 500);
+
+		Assert.assertEquals(ranges.toString(), 1, ranges.size());
 
 		// The first and last bytes only (bytes 0 and 9999): bytes=0-0,-1
 
@@ -165,9 +167,10 @@ public class ServletResponseUtilRangeTest {
 			new Class<?>[] {HttpServletRequest.class, long.class},
 			_httpServletRequest, length);
 
-		Assert.assertEquals(ranges.toString(), 2, ranges.size());
 		assertRange(ranges.get(0), 0, 0, 1);
 		assertRange(ranges.get(1), 9999, 9999, 1);
+
+		Assert.assertEquals(ranges.toString(), 2, ranges.size());
 
 		// Other valid (but not canonical) specifications of the second 500
 		// bytes (byte offsets 500-999, inclusive): bytes=500-600,601-999 or
@@ -180,9 +183,10 @@ public class ServletResponseUtilRangeTest {
 			new Class<?>[] {HttpServletRequest.class, long.class},
 			_httpServletRequest, length);
 
-		Assert.assertEquals(ranges.toString(), 2, ranges.size());
 		assertRange(ranges.get(0), 500, 600, 101);
 		assertRange(ranges.get(1), 601, 999, 399);
+
+		Assert.assertEquals(ranges.toString(), 2, ranges.size());
 
 		setUpRange(_httpServletRequest, "bytes=500-700,601-999");
 

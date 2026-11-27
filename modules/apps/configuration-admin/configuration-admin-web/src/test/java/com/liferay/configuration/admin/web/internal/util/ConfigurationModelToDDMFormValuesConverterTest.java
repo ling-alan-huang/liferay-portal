@@ -234,10 +234,11 @@ public class ConfigurationModelToDDMFormValuesConverterTest extends Mockito {
 			ddmFormValues.getDDMFormFieldValues();
 
 		Assert.assertEquals(
-			ddmFormFieldValues.toString(), 1, ddmFormFieldValues.size());
-		Assert.assertEquals(
 			"It should return the default value when no key is set", "9999",
 			_getValueString(ddmFormFieldValues.get(0)));
+
+		Assert.assertEquals(
+			ddmFormFieldValues.toString(), 1, ddmFormFieldValues.size());
 
 		properties.put("Long", 0L);
 

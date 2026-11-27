@@ -146,13 +146,13 @@ public class BreadcrumbUtilTest {
 			List<BreadcrumbEntry> breadcrumbEntries =
 				BreadcrumbUtil.getParentGroupBreadcrumbEntries(_themeDisplay);
 
-			Assert.assertEquals(
-				breadcrumbEntries.toString(), 1, breadcrumbEntries.size());
-
 			_assertBreadcrumbEntry(
 				breadcrumbEntries.get(0), _group.getDescriptiveName(_locale),
 				_portal.getLayoutSetFriendlyURL(
 					_group.getPublicLayoutSet(), _themeDisplay));
+
+			Assert.assertEquals(
+				breadcrumbEntries.toString(), 1, breadcrumbEntries.size());
 
 			PermissionChecker permissionChecker =
 				PermissionCheckerFactoryUtil.create(_company.getGuestUser());

@@ -331,10 +331,6 @@ public class ViewRoomsSectionDisplayContextTest {
 		List<FDSActionDropdownItem> fdsActionDropdownItems =
 			viewRoomsSectionDisplayContext.getFDSActionDropdownItems();
 
-		Assert.assertEquals(
-			fdsActionDropdownItems.toString(), 7,
-			fdsActionDropdownItems.size());
-
 		_assertFDSActionDropdownItem(
 			StringBundler.concat(
 				DSRConstants.DSR_FRIENDLY_URL, "/view_room?siteId=",
@@ -365,6 +361,10 @@ public class ViewRoomsSectionDisplayContextTest {
 		_assertFDSActionDropdownItem(
 			"#", "trash", "delete", "Delete", "delete", "delete", null,
 			fdsActionDropdownItems.get(6));
+
+		Assert.assertEquals(
+			fdsActionDropdownItems.toString(), 7,
+			fdsActionDropdownItems.size());
 
 		ObjectEntryService objectEntryService = Mockito.mock(
 			ObjectEntryService.class);

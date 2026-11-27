@@ -238,9 +238,6 @@ public class ExportImportLayoutUtilityPageTest {
 				LayoutsImportStrategy.DO_NOT_OVERWRITE, true);
 
 		Assert.assertNotNull(layoutsImporterResultEntries);
-		Assert.assertEquals(
-			layoutsImporterResultEntries.toString(), 1,
-			layoutsImporterResultEntries.size());
 
 		LayoutsImporterResultEntry layoutUtilityPageImportEntry =
 			layoutsImporterResultEntries.get(0);
@@ -248,6 +245,10 @@ public class ExportImportLayoutUtilityPageTest {
 		Assert.assertEquals(
 			LayoutsImporterResultEntry.Status.IGNORED,
 			layoutUtilityPageImportEntry.getStatus());
+
+		Assert.assertEquals(
+			layoutsImporterResultEntries.toString(), 1,
+			layoutsImporterResultEntries.size());
 
 		layoutsImporterResultEntries = _layoutsImporter.importFile(
 			TestPropsValues.getUserId(), _group.getGroupId(), 0, file,

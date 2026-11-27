@@ -735,38 +735,42 @@ public class StringUtilTest {
 
 		String[] lines = StringUtil.splitLines(singleLine);
 
-		Assert.assertEquals(Arrays.toString(lines), 1, lines.length);
 		Assert.assertEquals(singleLine, lines[0]);
+
+		Assert.assertEquals(Arrays.toString(lines), 1, lines.length);
 
 		String splitByReturn = "abcd\refg\rhijk\rlmn\r";
 
 		lines = StringUtil.splitLines(splitByReturn);
 
-		Assert.assertEquals(Arrays.toString(lines), 4, lines.length);
 		Assert.assertEquals("abcd", lines[0]);
 		Assert.assertEquals("efg", lines[1]);
 		Assert.assertEquals("hijk", lines[2]);
 		Assert.assertEquals("lmn", lines[3]);
+
+		Assert.assertEquals(Arrays.toString(lines), 4, lines.length);
 
 		String splitByNewLine = "abcd\nefg\nhijk\nlmn\n";
 
 		lines = StringUtil.splitLines(splitByNewLine);
 
-		Assert.assertEquals(Arrays.toString(lines), 4, lines.length);
 		Assert.assertEquals("abcd", lines[0]);
 		Assert.assertEquals("efg", lines[1]);
 		Assert.assertEquals("hijk", lines[2]);
 		Assert.assertEquals("lmn", lines[3]);
+
+		Assert.assertEquals(Arrays.toString(lines), 4, lines.length);
 
 		String splitByBoth = "abcd\r\nefg\r\nhijk\r\nlmn\r\n";
 
 		lines = StringUtil.splitLines(splitByBoth);
 
-		Assert.assertEquals(Arrays.toString(lines), 4, lines.length);
 		Assert.assertEquals("abcd", lines[0]);
 		Assert.assertEquals("efg", lines[1]);
 		Assert.assertEquals("hijk", lines[2]);
 		Assert.assertEquals("lmn", lines[3]);
+
+		Assert.assertEquals(Arrays.toString(lines), 4, lines.length);
 
 		String splitByMix = "abcd\refg\nhijk\n\rlmn\r\n";
 

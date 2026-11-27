@@ -633,10 +633,11 @@ public class ExportPreviewResourceTest
 			exportPreview, ExportImportConstants.SECTION_KEY_CONTENT);
 
 		Assert.assertEquals(
+			"PORTLET_DATA_" + portletId, portletDataHandlers[0].getName());
+
+		Assert.assertEquals(
 			Arrays.toString(portletDataHandlers), 1,
 			portletDataHandlers.length);
-		Assert.assertEquals(
-			"PORTLET_DATA_" + portletId, portletDataHandlers[0].getName());
 
 		portletDataHandlers = _getPortletDataHandlers(
 			exportPreview, ExportImportConstants.SECTION_KEY_CONFIGURATION);

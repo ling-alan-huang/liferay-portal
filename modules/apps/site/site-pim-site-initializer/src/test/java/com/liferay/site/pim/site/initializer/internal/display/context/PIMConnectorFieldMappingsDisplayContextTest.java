@@ -224,8 +224,6 @@ public class PIMConnectorFieldMappingsDisplayContextTest {
 
 		jsonArray = (JSONArray)breadcrumbProps.get("actionItems");
 
-		Assert.assertEquals(jsonArray.toString(), 3, jsonArray.length());
-
 		jsonObject = jsonArray.getJSONObject(0);
 
 		Assert.assertEquals(
@@ -266,9 +264,9 @@ public class PIMConnectorFieldMappingsDisplayContextTest {
 		Assert.assertEquals("trash", jsonObject.getString("symbolLeft"));
 		Assert.assertEquals("asyncDelete", jsonObject.getString("target"));
 
-		jsonArray = (JSONArray)breadcrumbProps.get("breadcrumbItems");
+		Assert.assertEquals(jsonArray.toString(), 3, jsonArray.length());
 
-		Assert.assertEquals(jsonArray.toString(), 2, jsonArray.length());
+		jsonArray = (JSONArray)breadcrumbProps.get("breadcrumbItems");
 
 		jsonObject = jsonArray.getJSONObject(0);
 
@@ -282,6 +280,8 @@ public class PIMConnectorFieldMappingsDisplayContextTest {
 		Assert.assertTrue(jsonObject.getBoolean("active"));
 		Assert.assertEquals("", jsonObject.getString("href"));
 		Assert.assertEquals(name, jsonObject.getString("label"));
+
+		Assert.assertEquals(jsonArray.toString(), 2, jsonArray.length());
 
 		Assert.assertEquals(Boolean.TRUE, breadcrumbProps.get("hideSpace"));
 		Assert.assertEquals("complete", breadcrumbProps.get("mappingStatus"));

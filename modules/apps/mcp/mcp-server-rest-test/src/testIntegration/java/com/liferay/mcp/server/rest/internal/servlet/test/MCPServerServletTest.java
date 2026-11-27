@@ -1001,14 +1001,14 @@ public class MCPServerServletTest {
 
 		List<McpSchema.Tool> tools = listToolsResult.tools();
 
-		Assert.assertEquals(tools.toString(), 2, tools.size());
-
 		_assertTool(
 			tools.get(0), "getMCPServerProfilesPage",
 			"get_mcp_server_profiles.json");
 		_assertTool(
 			tools.get(1), "postMCPServerProfile",
 			"post_mcp_server_profiles.json");
+
+		Assert.assertEquals(tools.toString(), 2, tools.size());
 
 		mcpSyncClient.closeGracefully();
 

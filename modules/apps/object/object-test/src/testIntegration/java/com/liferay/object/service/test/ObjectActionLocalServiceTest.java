@@ -1969,8 +1969,6 @@ public class ObjectActionLocalServiceTest {
 			_objectActionLocalService.getObjectActions(
 				objectDefinition.getObjectDefinitionId());
 
-		Assert.assertEquals(objectActions.size(), 3, objectActions.size());
-
 		_assertObjectAction(
 			true, "SubscriptionAdded",
 			"L_SUBSCRIPTION_ADDED_NOTIFICATION_TEMPLATE", objectActions.get(0));
@@ -1985,6 +1983,8 @@ public class ObjectActionLocalServiceTest {
 
 		_objectActionLocalService.deleteObjectAction(objectActions.get(2));
 
+		Assert.assertEquals(objectActions.size(), 3, objectActions.size());
+
 		objectDefinition.setEnableObjectEntrySubscription(false);
 
 		objectDefinition = _objectDefinitionLocalService.updateObjectDefinition(
@@ -1996,10 +1996,10 @@ public class ObjectActionLocalServiceTest {
 		objectActions = _objectActionLocalService.getObjectActions(
 			objectDefinition.getObjectDefinitionId());
 
-		Assert.assertEquals(objectActions.size(), 2, objectActions.size());
-
 		_assertObjectAction(false, "SubscriptionAdded", objectActions.get(0));
 		_assertObjectAction(false, "SubscriptionExpired", objectActions.get(1));
+
+		Assert.assertEquals(objectActions.size(), 2, objectActions.size());
 
 		objectDefinition.setEnableObjectEntrySubscription(true);
 

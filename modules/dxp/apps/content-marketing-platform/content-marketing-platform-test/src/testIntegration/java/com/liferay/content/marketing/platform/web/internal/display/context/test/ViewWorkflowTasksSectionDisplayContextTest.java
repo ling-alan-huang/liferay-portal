@@ -132,13 +132,13 @@ public class ViewWorkflowTasksSectionDisplayContextTest
 			(List<FDSActionDropdownItem>)groupFDSActionDropdownItem.get(
 				"items");
 
-		Assert.assertEquals(
-			fdsActionDropdownItems.toString(), 1,
-			fdsActionDropdownItems.size());
-
 		FrontendDataSetTestUtil.assertFDSActionDropdownItem(
 			null, "workflow-transition", null, null,
 			fdsActionDropdownItems.get(0));
+
+		Assert.assertEquals(
+			fdsActionDropdownItems.toString(), 1,
+			fdsActionDropdownItems.size());
 
 		groupFDSActionDropdownItem = groupFDSActionDropdownItems.get(1);
 

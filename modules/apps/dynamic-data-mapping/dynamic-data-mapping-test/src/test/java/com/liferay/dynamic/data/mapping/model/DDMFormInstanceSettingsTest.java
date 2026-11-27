@@ -39,7 +39,6 @@ public class DDMFormInstanceSettingsTest
 
 		List<String> actions = ddmFormRule0.getActions();
 
-		Assert.assertEquals(actions.toString(), 10, actions.size());
 		Assert.assertEquals(
 			"setEnabled('expirationDate', equals(getValue('neverExpire'), " +
 				"FALSE))",
@@ -74,6 +73,8 @@ public class DDMFormInstanceSettingsTest
 				"storageType'), \"object\")))",
 			actions.get(9));
 
+		Assert.assertEquals(actions.toString(), 10, actions.size());
+
 		DDMFormRule ddmFormRule1 = ddmFormRules.get(1);
 
 		Assert.assertEquals(
@@ -82,8 +83,9 @@ public class DDMFormInstanceSettingsTest
 
 		actions = ddmFormRule1.getActions();
 
-		Assert.assertEquals(actions.toString(), 1, actions.size());
 		Assert.assertEquals("setValue('expirationDate', '')", actions.get(0));
+
+		Assert.assertEquals(actions.toString(), 1, actions.size());
 
 		DDMFormRule ddmFormRule2 = ddmFormRules.get(2);
 
@@ -93,7 +95,6 @@ public class DDMFormInstanceSettingsTest
 
 		actions = ddmFormRule2.getActions();
 
-		Assert.assertEquals(actions.toString(), 3, actions.size());
 		Assert.assertEquals(
 			"setEnabled('autosaveEnabled', FALSE)", actions.get(0));
 		Assert.assertEquals(
@@ -101,6 +102,8 @@ public class DDMFormInstanceSettingsTest
 		Assert.assertEquals(
 			"setValue('workflowDefinition', [\"no-workflow\"])",
 			actions.get(2));
+
+		Assert.assertEquals(actions.toString(), 3, actions.size());
 
 		DDMFormRule ddmFormRule3 = ddmFormRules.get(3);
 

@@ -89,8 +89,6 @@ public class RadioDDMFormFieldTypeSettingsTest
 
 		List<String> actions = ddmFormRule.getActions();
 
-		Assert.assertEquals(actions.toString(), 5, actions.size());
-
 		Assert.assertEquals(
 			"setOptions('predefinedValue', getValue('options'))",
 			actions.get(0));
@@ -106,6 +104,8 @@ public class RadioDDMFormFieldTypeSettingsTest
 		Assert.assertEquals(
 			"setVisible('requiredErrorMessage', getValue('required'))",
 			actions.get(4));
+
+		Assert.assertEquals(actions.toString(), 5, actions.size());
 
 		ddmFormRule = ddmFormRules.get(1);
 

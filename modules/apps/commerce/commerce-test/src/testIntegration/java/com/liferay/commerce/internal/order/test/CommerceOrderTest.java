@@ -203,9 +203,6 @@ public class CommerceOrderTest {
 		List<CommerceOrder> commerceOrders = _getUserOrders(
 			_commerceChannel.getGroupId(), false);
 
-		Assert.assertEquals(
-			commerceOrders.toString(), 1, commerceOrders.size());
-
 		CommerceOrder actualCommerceOrder = commerceOrders.get(0);
 
 		AccountEntry actualAccountEntry = actualCommerceOrder.getAccountEntry();
@@ -215,6 +212,9 @@ public class CommerceOrderTest {
 		Assert.assertEquals(accountEntry, actualAccountEntry);
 		Assert.assertNotEquals(secondAccountEntry, actualAccountEntry);
 		Assert.assertNotEquals(secondCommerceOrder, actualCommerceOrder);
+
+		Assert.assertEquals(
+			commerceOrders.toString(), 1, commerceOrders.size());
 
 		// Add the user to the second account and they should see 2 orders
 
@@ -547,12 +547,12 @@ public class CommerceOrderTest {
 		commerceOrders = _getUserOrders(commerceChannelGroupId, false);
 
 		Assert.assertEquals(
-			commerceOrder1.toString(), 1, commerceOrders.size());
-
-		Assert.assertEquals(
 			"The Sales Agent should see first order created, which belongs " +
 				"to the account their 1 organization is associated with",
 			commerceOrder1, commerceOrders.get(0));
+
+		Assert.assertEquals(
+			commerceOrder1.toString(), 1, commerceOrders.size());
 
 		// The Sales Agent's Second organization is added to the second Account
 
@@ -592,12 +592,12 @@ public class CommerceOrderTest {
 		commerceOrders = _getUserOrders(commerceChannelGroupId, true);
 
 		Assert.assertEquals(
-			commerceOrders.toString(), 1, commerceOrders.size());
-
-		Assert.assertEquals(
 			"The Sales Agent should see first order created, which belongs " +
 				"to the account their 1 organization is associated with",
 			commerceOrder1, commerceOrders.get(0));
+
+		Assert.assertEquals(
+			commerceOrders.toString(), 1, commerceOrders.size());
 
 		// Checkout the second order
 
@@ -646,11 +646,11 @@ public class CommerceOrderTest {
 		commerceOrders = _getUserOrders(commerceChannelGroupId, true);
 
 		Assert.assertEquals(
-			commerceOrders.toString(), 1, commerceOrders.size());
-
-		Assert.assertEquals(
 			"The Sales Agent should only see the first order", commerceOrder1,
 			commerceOrders.get(0));
+
+		Assert.assertEquals(
+			commerceOrders.toString(), 1, commerceOrders.size());
 
 		// Remove the Organization association from the first account
 

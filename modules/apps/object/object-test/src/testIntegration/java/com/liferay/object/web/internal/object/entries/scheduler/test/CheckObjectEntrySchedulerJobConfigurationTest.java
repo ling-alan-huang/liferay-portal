@@ -265,13 +265,13 @@ public class CheckObjectEntrySchedulerJobConfigurationTest {
 			_objectEntryVersionLocalService.getObjectEntryVersions(
 				objectEntry.getObjectEntryId());
 
-		Assert.assertEquals(
-			objectEntryVersions.toString(), 1, objectEntryVersions.size());
-
 		ObjectEntryVersion objectEntryVersion = objectEntryVersions.get(0);
 
 		Assert.assertEquals(
 			WorkflowConstants.STATUS_SCHEDULED, objectEntryVersion.getStatus());
+
+		Assert.assertEquals(
+			objectEntryVersions.toString(), 1, objectEntryVersions.size());
 
 		_updateDisplayDate(
 			new Date(date.getTime() - TimeUnit.DAY.toMillis(1)), objectEntry);

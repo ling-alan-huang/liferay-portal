@@ -7038,9 +7038,9 @@ public class ObjectEntryLocalServiceTest {
 			_objectDefinition.getObjectDefinitionId(), null, null,
 			QueryUtil.ALL_POS, QueryUtil.ALL_POS, sorts);
 
-		Assert.assertEquals(valuesList.toString(), 1, valuesList.size());
-
 		_assertObjectEntryValues(24, values3, valuesList.get(0));
+
+		Assert.assertEquals(valuesList.toString(), 1, valuesList.size());
 
 		PermissionThreadLocal.setPermissionChecker(originalPermissionChecker);
 		PrincipalThreadLocal.setName(originalName);
@@ -7062,10 +7062,10 @@ public class ObjectEntryLocalServiceTest {
 			_objectDefinition.getObjectDefinitionId(), predicate, null,
 			QueryUtil.ALL_POS, QueryUtil.ALL_POS, sorts);
 
-		Assert.assertEquals(valuesList.toString(), 2, valuesList.size());
-
 		_assertObjectEntryValues(24, values1, valuesList.get(0));
 		_assertObjectEntryValues(24, values3, valuesList.get(1));
+
+		Assert.assertEquals(valuesList.toString(), 2, valuesList.size());
 
 		// Predicate and search
 
@@ -7076,9 +7076,9 @@ public class ObjectEntryLocalServiceTest {
 			_objectDefinition.getObjectDefinitionId(), predicate, search,
 			QueryUtil.ALL_POS, QueryUtil.ALL_POS, sorts);
 
-		Assert.assertEquals(valuesList.toString(), 1, valuesList.size());
-
 		_assertObjectEntryValues(24, values3, valuesList.get(0));
+
+		Assert.assertEquals(valuesList.toString(), 1, valuesList.size());
 
 		valuesList = _objectEntryLocalService.getValuesList(
 			0, TestPropsValues.getCompanyId(), TestPropsValues.getUserId(),
@@ -7086,9 +7086,9 @@ public class ObjectEntryLocalServiceTest {
 			StringUtil.toLowerCase(search), QueryUtil.ALL_POS,
 			QueryUtil.ALL_POS, sorts);
 
-		Assert.assertEquals(valuesList.toString(), 1, valuesList.size());
-
 		_assertObjectEntryValues(24, values3, valuesList.get(0));
+
+		Assert.assertEquals(valuesList.toString(), 1, valuesList.size());
 
 		valuesList = _objectEntryLocalService.getValuesList(
 			0, TestPropsValues.getCompanyId(), TestPropsValues.getUserId(),
@@ -7096,9 +7096,9 @@ public class ObjectEntryLocalServiceTest {
 			StringUtil.toUpperCase(search), QueryUtil.ALL_POS,
 			QueryUtil.ALL_POS, sorts);
 
-		Assert.assertEquals(valuesList.toString(), 1, valuesList.size());
-
 		_assertObjectEntryValues(24, values3, valuesList.get(0));
+
+		Assert.assertEquals(valuesList.toString(), 1, valuesList.size());
 
 		valuesList = _objectEntryLocalService.getValuesList(
 			0, TestPropsValues.getCompanyId(), TestPropsValues.getUserId(),
@@ -7119,9 +7119,9 @@ public class ObjectEntryLocalServiceTest {
 			_objectDefinition.getObjectDefinitionId(), predicate, null,
 			QueryUtil.ALL_POS, QueryUtil.ALL_POS, sorts);
 
-		Assert.assertEquals(valuesList.toString(), 1, valuesList.size());
-
 		_assertObjectEntryValues(24, values3, valuesList.get(0));
+
+		Assert.assertEquals(valuesList.toString(), 1, valuesList.size());
 
 		PermissionThreadLocal.setPermissionChecker(originalPermissionChecker);
 		PrincipalThreadLocal.setName(originalName);

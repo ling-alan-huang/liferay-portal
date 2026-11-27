@@ -120,8 +120,6 @@ public class ViewProjectTasksSectionDisplayContextTest
 	public void testGetFDSFilters() throws Exception {
 		List<FDSFilter> fdsFilters = getFDSFilters(null);
 
-		Assert.assertEquals(fdsFilters.toString(), 7, fdsFilters.size());
-
 		assertFDSFilter(
 			FDSEntityFieldTypes.STRING, "cmpAssignTo", "assignee",
 			fdsFilters.get(0));
@@ -141,6 +139,8 @@ public class ViewProjectTasksSectionDisplayContextTest
 		assertFDSFilter(
 			FDSEntityFieldTypes.BOOLEAN, "cmpSubtask", "type",
 			fdsFilters.get(6));
+
+		Assert.assertEquals(fdsFilters.toString(), 7, fdsFilters.size());
 
 		fdsFilters = getFDSFilters(assetEntry);
 
@@ -169,8 +169,6 @@ public class ViewProjectTasksSectionDisplayContextTest
 	public void testGetFDSFiltersWhenFeatureFlagIsDisabled() throws Exception {
 		List<FDSFilter> fdsFilters = getFDSFilters(null);
 
-		Assert.assertEquals(fdsFilters.toString(), 6, fdsFilters.size());
-
 		assertFDSFilter(
 			FDSEntityFieldTypes.STRING, "cmpAssignTo", "assignee",
 			fdsFilters.get(0));
@@ -187,6 +185,8 @@ public class ViewProjectTasksSectionDisplayContextTest
 			FDSEntityFieldTypes.STRING, "cmpState", "state", fdsFilters.get(4));
 		assertFDSFilter(
 			FDSEntityFieldTypes.STRING, "keywords", "tag", fdsFilters.get(5));
+
+		Assert.assertEquals(fdsFilters.toString(), 6, fdsFilters.size());
 
 		fdsFilters = getFDSFilters(assetEntry);
 

@@ -1060,13 +1060,13 @@ public class DDMFormEvaluatorHelperTest {
 				new DDMFormEvaluatorFieldContextKey(
 					"field1", "field1_instanceId"));
 
-		Assert.assertEquals(
-			ddmFormFieldPropertyChanges.toString(), 2,
-			ddmFormFieldPropertyChanges.size());
-
 		Assert.assertTrue(
 			Validator.isNull(ddmFormFieldPropertyChanges.get("value")));
 		Assert.assertFalse((boolean)ddmFormFieldPropertyChanges.get("visible"));
+
+		Assert.assertEquals(
+			ddmFormFieldPropertyChanges.toString(), 2,
+			ddmFormFieldPropertyChanges.size());
 
 		// Field 2
 

@@ -185,14 +185,14 @@ public class GetPreviewDataStrutsActionTest {
 		JSONArray displayPageTemplatesJSONArray = groupJSONObject.getJSONArray(
 			"displayPageTemplates");
 
-		Assert.assertEquals(1, displayPageTemplatesJSONArray.length());
-
 		JSONObject displayPageTemplateJSONObject =
 			displayPageTemplatesJSONArray.getJSONObject(0);
 
 		Assert.assertEquals(
 			layoutPageTemplateEntry1.getPlid(),
 			displayPageTemplateJSONObject.getLong("plid"));
+
+		Assert.assertEquals(1, displayPageTemplatesJSONArray.length());
 
 		groupJSONObject = jsonArray.getJSONObject(1);
 

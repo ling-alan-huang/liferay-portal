@@ -470,13 +470,13 @@ public class GetContentItemMentionUsersStrutsActionTest {
 
 		JSONArray usersJSONArray = jsonObject.getJSONArray("users");
 
-		Assert.assertEquals(
-			usersJSONArray.toString(), 1, usersJSONArray.length());
-
 		JSONObject userJSONObject1 = usersJSONArray.getJSONObject(0);
 
 		Assert.assertEquals(
 			user1.getExternalReferenceCode(), userJSONObject1.getString("id"));
+
+		Assert.assertEquals(
+			usersJSONArray.toString(), 1, usersJSONArray.length());
 
 		jsonObject = _execute(
 			user2.getScreenName(), layout, objectEntry,
@@ -615,9 +615,6 @@ public class GetContentItemMentionUsersStrutsActionTest {
 
 		JSONArray userGroupsJSONArray = jsonObject.getJSONArray("userGroups");
 
-		Assert.assertEquals(
-			userGroupsJSONArray.toString(), 2, userGroupsJSONArray.length());
-
 		JSONObject userGroupJSONObject1 = userGroupsJSONArray.getJSONObject(0);
 
 		Assert.assertEquals(
@@ -633,6 +630,9 @@ public class GetContentItemMentionUsersStrutsActionTest {
 			userGroup2.getExternalReferenceCode(),
 			userGroupJSONObject2.getString("id"));
 		Assert.assertEquals(0, userGroupJSONObject2.getInt("membersCount"));
+
+		Assert.assertEquals(
+			userGroupsJSONArray.toString(), 2, userGroupsJSONArray.length());
 
 		String name = userGroup2.getName();
 

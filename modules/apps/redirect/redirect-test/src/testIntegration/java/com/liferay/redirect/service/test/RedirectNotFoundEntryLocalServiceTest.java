@@ -302,11 +302,11 @@ public class RedirectNotFoundEntryLocalServiceTest {
 				QueryUtil.ALL_POS, null);
 
 		Assert.assertEquals(
-			redirectNotFoundEntries.toString(), 1,
-			redirectNotFoundEntries.size());
+			redirectNotFoundEntry, redirectNotFoundEntries.get(0));
 
 		Assert.assertEquals(
-			redirectNotFoundEntry, redirectNotFoundEntries.get(0));
+			redirectNotFoundEntries.toString(), 1,
+			redirectNotFoundEntries.size());
 
 		_redirectNotFoundEntryLocalService.updateRedirectNotFoundEntry(
 			redirectNotFoundEntry.getRedirectNotFoundEntryId(), true);

@@ -742,11 +742,11 @@ public class LayoutCTTest {
 			List<AssetTag> assetTags = _assetTagLocalService.getEntryTags(
 				assetEntry1.getEntryId());
 
-			Assert.assertEquals(assetTags.toString(), 1, assetTags.size());
-
 			AssetTag assetTag = assetTags.get(0);
 
 			Assert.assertEquals(tagName2, assetTag.getName());
+
+			Assert.assertEquals(assetTags.toString(), 1, assetTags.size());
 
 			assetTags = _assetTagLocalService.getEntryTags(
 				assetEntry2.getEntryId());
@@ -757,11 +757,11 @@ public class LayoutCTTest {
 		List<AssetTag> assetTags = _assetTagLocalService.getEntryTags(
 			assetEntry1.getEntryId());
 
-		Assert.assertEquals(assetTags.toString(), 1, assetTags.size());
-
 		AssetTag assetTag = assetTags.get(0);
 
 		Assert.assertEquals(tagName1, assetTag.getName());
+
+		Assert.assertEquals(assetTags.toString(), 1, assetTags.size());
 
 		_ctProcessLocalService.addCTProcess(
 			_ctCollection.getUserId(), _ctCollection.getCtCollectionId());

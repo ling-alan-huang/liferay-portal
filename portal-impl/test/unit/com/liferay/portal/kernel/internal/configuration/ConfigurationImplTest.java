@@ -138,9 +138,10 @@ public class ConfigurationImplTest {
 		Properties properties = configurationImpl.getProperties(
 			"namespace.", false);
 
-		Assert.assertEquals(2, properties.size());
 		Assert.assertEquals("value1", properties.get("namespace.key1"));
 		Assert.assertEquals("valuex", properties.get("namespace.key2"));
+
+		Assert.assertEquals(2, properties.size());
 
 		properties = configurationImpl.getProperties("namespace.", true);
 
@@ -326,9 +327,10 @@ public class ConfigurationImplTest {
 		Properties properties = configurationImpl.getProperties(
 			"namespace.", false);
 
-		Assert.assertEquals(2, properties.size());
 		Assert.assertEquals("value1", properties.get("namespace.key1"));
 		Assert.assertEquals("value2", properties.get("namespace.key2"));
+
+		Assert.assertEquals(2, properties.size());
 
 		properties = configurationImpl.getProperties("namespace.", true);
 
@@ -345,9 +347,10 @@ public class ConfigurationImplTest {
 		try {
 			properties = configurationImpl.getProperties("namespace.", false);
 
-			Assert.assertEquals(2, properties.size());
 			Assert.assertEquals("value1", properties.get("namespace.key1"));
 			Assert.assertEquals("valuex", properties.get("namespace.key2"));
+
+			Assert.assertEquals(2, properties.size());
 
 			properties = configurationImpl.getProperties("namespace.", true);
 

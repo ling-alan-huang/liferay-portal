@@ -279,11 +279,11 @@ public class GetDSRequestRecipientUsersMVCResourceCommandTest {
 				_commerceOrder.getCommerceOrderId(), user2.getScreenName(),
 				user1));
 
-		Assert.assertEquals(jsonArray.toString(), 1, jsonArray.length());
-
 		JSONObject jsonObject = jsonArray.getJSONObject(0);
 
 		Assert.assertEquals(user2.getUserId(), jsonObject.getLong("userId"));
+
+		Assert.assertEquals(jsonArray.toString(), 1, jsonArray.length());
 
 		User user3 = UserTestUtil.addUser();
 

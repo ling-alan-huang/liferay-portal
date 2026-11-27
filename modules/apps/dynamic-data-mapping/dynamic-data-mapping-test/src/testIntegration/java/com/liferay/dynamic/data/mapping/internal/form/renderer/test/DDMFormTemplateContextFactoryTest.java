@@ -182,8 +182,6 @@ public class DDMFormTemplateContextFactoryTest {
 		Map<String, Object[]> validations =
 			(Map<String, Object[]>)ddmFormTemplateContext.get("validations");
 
-		Assert.assertEquals(validations.toString(), 3, validations.size());
-
 		_assertValidations(
 			TransformUtil.transformToList(
 				validations.get("date"), object -> (Map<String, String>)object),
@@ -298,6 +296,8 @@ public class DDMFormTemplateContextFactoryTest {
 				).put(
 					"template", "isURL({name})"
 				).build()));
+
+		Assert.assertEquals(validations.toString(), 3, validations.size());
 
 		DDMFormTemplateContext.Builder builder =
 			DDMFormTemplateContext.Builder.newBuilder(

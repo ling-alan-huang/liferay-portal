@@ -142,8 +142,9 @@ public class PortletPreferencesFactoryImplUnitTest {
 
 		String[] values = preference.getValues();
 
-		Assert.assertEquals(Arrays.toString(values), 1, values.length);
 		Assert.assertEquals("", values[0]);
+
+		Assert.assertEquals(Arrays.toString(values), 1, values.length);
 
 		Assert.assertFalse(preference.isReadOnly());
 
@@ -169,9 +170,10 @@ public class PortletPreferencesFactoryImplUnitTest {
 
 		values = preference.getValues();
 
-		Assert.assertEquals(Arrays.toString(values), 2, values.length);
 		Assert.assertEquals("", values[0]);
 		Assert.assertEquals("value1", values[1]);
+
+		Assert.assertEquals(Arrays.toString(values), 2, values.length);
 
 		Assert.assertFalse(preference.isReadOnly());
 

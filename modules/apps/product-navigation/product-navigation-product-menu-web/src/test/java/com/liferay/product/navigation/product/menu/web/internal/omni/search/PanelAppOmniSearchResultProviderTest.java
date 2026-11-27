@@ -123,15 +123,15 @@ public class PanelAppOmniSearchResultProviderTest {
 		List<OmniSearchResult> omniSearchResults = _getOmniSearchResults(
 			"organizations");
 
-		Assert.assertEquals(
-			omniSearchResults.toString(), 1, omniSearchResults.size());
-
 		OmniSearchResult omniSearchResult = omniSearchResults.get(0);
 
 		Assert.assertEquals("grid", omniSearchResult.getIcon());
 		Assert.assertEquals("applications-menu", omniSearchResult.getTitle());
 		Assert.assertEquals(
 			OmniSearchResult.Type.SECTION, omniSearchResult.getType());
+
+		Assert.assertEquals(
+			omniSearchResults.toString(), 1, omniSearchResults.size());
 
 		omniSearchResults = omniSearchResult.getOmniSearchResults();
 

@@ -341,14 +341,14 @@ public class DBResourceUtilTest {
 		List<IndexMetadata> indexMetadatas = tablesIndexMetadatas.get(
 			"TestTable1");
 
-		Assert.assertEquals(
-			indexMetadatas.toString(), 2, indexMetadatas.size());
-
 		_assertIndexMetadata(
 			new String[] {"column1"}, "IX_TEST1", false, indexMetadatas.get(0));
 		_assertIndexMetadata(
 			new String[] {"column2", "column3"}, "IX_TEST2", true,
 			indexMetadatas.get(1));
+
+		Assert.assertEquals(
+			indexMetadatas.toString(), 2, indexMetadatas.size());
 
 		indexMetadatas = tablesIndexMetadatas.get("TestTable2");
 

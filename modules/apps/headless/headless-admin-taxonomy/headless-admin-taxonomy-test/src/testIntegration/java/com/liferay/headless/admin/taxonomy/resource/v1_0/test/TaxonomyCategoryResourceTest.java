@@ -2026,14 +2026,14 @@ public class TaxonomyCategoryResourceTest
 					assetVocabulary.getVocabularyId(),
 					DepotConstants.TYPE_PROJECT);
 
-		Assert.assertEquals(
-			assetVocabularyGroupRels.toString(), 1,
-			assetVocabularyGroupRels.size());
-
 		AssetVocabularyGroupRel assetVocabularyGroupRel =
 			assetVocabularyGroupRels.get(0);
 
 		Assert.assertEquals(-1L, assetVocabularyGroupRel.getGroupId());
+
+		Assert.assertEquals(
+			assetVocabularyGroupRels.toString(), 1,
+			assetVocabularyGroupRels.size());
 
 		assetVocabularyGroupRels =
 			_assetVocabularyGroupRelLocalService.

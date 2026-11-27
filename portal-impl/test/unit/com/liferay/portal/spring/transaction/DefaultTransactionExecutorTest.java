@@ -231,10 +231,11 @@ public class DefaultTransactionExecutorTest {
 
 				Throwable[] throwables = throwable.getSuppressed();
 
-				Assert.assertEquals(
-					Arrays.toString(throwables), 1, throwables.length);
 				Assert.assertSame(
 					"createThrowable", throwables[0].getMessage());
+
+				Assert.assertEquals(
+					Arrays.toString(throwables), 1, throwables.length);
 
 				throwables = throwables[0].getSuppressed();
 
@@ -279,10 +280,11 @@ public class DefaultTransactionExecutorTest {
 
 				Throwable[] throwables = throwable.getSuppressed();
 
-				Assert.assertEquals(
-					Arrays.toString(throwables), 1, throwables.length);
 				Assert.assertSame(
 					"createThrowable", throwables[0].getMessage());
+
+				Assert.assertEquals(
+					Arrays.toString(throwables), 1, throwables.length);
 
 				throwables = throwables[0].getSuppressed();
 

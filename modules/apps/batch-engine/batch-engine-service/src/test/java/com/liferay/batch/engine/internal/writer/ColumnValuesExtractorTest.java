@@ -63,12 +63,12 @@ public class ColumnValuesExtractorTest {
 
 		CSVRecord csvRecord = _toCSVRecord((String)values2[0]);
 
-		Assert.assertEquals(5, csvRecord.size());
-
 		for (int i = 0; i < arraysAggregator.length; i++) {
 			Assert.assertEquals(
 				arraysAggregator.doubles[i], Double.valueOf(csvRecord.get(i)));
 		}
+
+		Assert.assertEquals(5, csvRecord.size());
 
 		Assert.assertEquals(Integer.valueOf(5), values2[1]);
 
@@ -114,19 +114,20 @@ public class ColumnValuesExtractorTest {
 
 		Object[] values2 = values1.get(0);
 
-		Assert.assertEquals(Arrays.toString(values2), 7, values2.length);
 		Assert.assertEquals(Integer.valueOf(2), values2[6]);
+
+		Assert.assertEquals(Arrays.toString(values2), 7, values2.length);
 
 		values2 = values1.get(1);
 
 		CSVRecord csvRecord = _toCSVRecord((String)values2[0]);
 
-		Assert.assertEquals(5, csvRecord.size());
-
 		for (int i = 0; i < arraysAggregator.length; i++) {
 			Assert.assertEquals(
 				arraysAggregator.doubles[i], Double.valueOf(csvRecord.get(i)));
 		}
+
+		Assert.assertEquals(5, csvRecord.size());
 
 		csvRecord = _toCSVRecord((String)values2[2]);
 

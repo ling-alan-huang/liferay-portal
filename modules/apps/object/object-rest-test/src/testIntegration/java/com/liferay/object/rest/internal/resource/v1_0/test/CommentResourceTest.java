@@ -300,11 +300,11 @@ public class CommentResourceTest {
 
 		JSONArray jsonArray = jsonObject.getJSONArray("facets");
 
-		Assert.assertEquals(1, jsonArray.length());
-
 		jsonObject = jsonArray.getJSONObject(0);
 
 		Assert.assertEquals("creatorId", jsonObject.getString("facetCriteria"));
+
+		Assert.assertEquals(1, jsonArray.length());
 
 		jsonArray = jsonObject.getJSONArray("facetValues");
 

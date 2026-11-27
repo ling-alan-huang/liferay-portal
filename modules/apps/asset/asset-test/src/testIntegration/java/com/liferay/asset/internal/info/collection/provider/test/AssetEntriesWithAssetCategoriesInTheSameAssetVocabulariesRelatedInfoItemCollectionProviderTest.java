@@ -170,11 +170,11 @@ public class
 			List<? extends AssetEntry> pageItems =
 				collectionInfoPage.getPageItems();
 
-			Assert.assertEquals(pageItems.toString(), 1, pageItems.size());
-
 			AssetEntry assetEntry = pageItems.get(0);
 
 			Assert.assertEquals(_getAssetEntry(journalArticle), assetEntry);
+
+			Assert.assertEquals(pageItems.toString(), 1, pageItems.size());
 
 			collectionQuery.setRelatedItemObject(
 				_getAssetEntry(

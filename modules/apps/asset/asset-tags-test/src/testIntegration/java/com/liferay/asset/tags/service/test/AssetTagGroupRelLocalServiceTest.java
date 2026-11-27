@@ -137,12 +137,12 @@ public class AssetTagGroupRelLocalServiceTest {
 				getAssetTagGroupRelsByTagIdAndDepotEntryType(
 					_assetTag.getTagId(), DepotConstants.TYPE_SPACE);
 
-		Assert.assertEquals(
-			assetTagGroupRels.toString(), 1, assetTagGroupRels.size());
-
 		_assertAssetTagGroupRel(
 			assetTagGroupRels.get(0), _assetTag.getTagId(),
 			group1.getGroupId());
+
+		Assert.assertEquals(
+			assetTagGroupRels.toString(), 1, assetTagGroupRels.size());
 
 		Group group2 = GroupTestUtil.addGroup();
 
