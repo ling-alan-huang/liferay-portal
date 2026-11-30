@@ -873,12 +873,12 @@ public class CTCollectionLocalServiceTest {
 		List<AssetTag> assetTags = _assetTagLocalService.getEntryTags(
 			assetEntry.getEntryId());
 
-		Assert.assertEquals(assetTags.toString(), 1, assetTags.size());
-
 		AssetTag assetTag = assetTags.get(0);
 
 		Assert.assertEquals(tagName2, assetTag.getName());
 		Assert.assertEquals(1, assetTag.getAssetCount());
+
+		Assert.assertEquals(assetTags.toString(), 1, assetTags.size());
 
 		Assert.assertEquals(
 			addedLayout,

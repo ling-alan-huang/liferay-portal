@@ -270,12 +270,12 @@ public class FeatureFlagListenerTest {
 		}
 
 		public void assertInvocations(String... expectedStrings) {
-			Assert.assertEquals(
-				_strings.toString(), expectedStrings.length, _strings.size());
-
 			for (int i = 0; i < expectedStrings.length; i++) {
 				Assert.assertEquals(expectedStrings[i], _strings.get(i));
 			}
+
+			Assert.assertEquals(
+				_strings.toString(), expectedStrings.length, _strings.size());
 
 			_strings.clear();
 		}

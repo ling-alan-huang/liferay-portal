@@ -269,7 +269,6 @@ public class QueryUtilTest {
 				unmodifiable);
 
 			Assert.assertNotNull(result);
-			Assert.assertEquals(result.toString(), expectedSize, result.size());
 
 			if (expectedSize > 0) {
 				Object[] firstRow = result.get(0);
@@ -281,6 +280,8 @@ public class QueryUtilTest {
 				Assert.assertEquals(expectedFirstValue, firstId.intValue());
 				Assert.assertEquals(expectedLastValue, lastId.intValue());
 			}
+
+			Assert.assertEquals(result.toString(), expectedSize, result.size());
 
 			try {
 				result.add(new Object[0]);

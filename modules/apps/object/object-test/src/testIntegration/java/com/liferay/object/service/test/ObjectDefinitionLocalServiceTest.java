@@ -4608,9 +4608,6 @@ public class ObjectDefinitionLocalServiceTest {
 			objectDefinition.getDescriptionMap(), friendlyURLSeparator,
 			objectDefinition, Collections.emptyList());
 
-		Assert.assertEquals(
-			clusterRequests.toString(), 1, clusterRequests.size());
-
 		ClusterRequest clusterRequest = clusterRequests.get(0);
 
 		Assert.assertTrue(clusterRequest.isMulticast());
@@ -4635,6 +4632,9 @@ public class ObjectDefinitionLocalServiceTest {
 		Assert.assertEquals(
 			objectDefinition.getFriendlyURLSeparator(),
 			deployedObjectDefinition.getFriendlyURLSeparator());
+
+		Assert.assertEquals(
+			clusterRequests.toString(), 1, clusterRequests.size());
 
 		clusterRequests.clear();
 

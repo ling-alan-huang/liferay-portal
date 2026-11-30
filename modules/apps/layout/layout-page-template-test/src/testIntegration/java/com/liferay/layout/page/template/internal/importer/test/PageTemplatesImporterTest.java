@@ -1271,10 +1271,6 @@ public class PageTemplatesImporterTest {
 		List<String> childrenItemIds =
 			fragmentStyledLayoutStructureItem.getChildrenItemIds();
 
-		Assert.assertEquals(
-			childrenItemIds.toString(), dropZoneIds.length,
-			childrenItemIds.size());
-
 		for (int i = 0; i < childrenItemIds.size(); i++) {
 			String itemId = childrenItemIds.get(i);
 
@@ -1299,6 +1295,10 @@ public class PageTemplatesImporterTest {
 				dropZoneId,
 				fragmentDropZoneLayoutStructureItem.getFragmentDropZoneId());
 		}
+
+		Assert.assertEquals(
+			childrenItemIds.toString(), dropZoneIds.length,
+			childrenItemIds.size());
 
 		for (String itemId : childrenItemIds) {
 			LayoutStructureItem layoutStructureItem =

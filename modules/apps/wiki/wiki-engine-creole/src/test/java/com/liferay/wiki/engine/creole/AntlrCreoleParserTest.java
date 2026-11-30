@@ -718,8 +718,6 @@ public class AntlrCreoleParserTest {
 		CollectionNode collectionNode =
 			(CollectionNode)tableNode.getChildASTNode(0);
 
-		Assert.assertEquals(4, collectionNode.size());
-
 		for (int i = 0; i < 4; ++i) {
 			TableHeaderNode tableHeaderNode =
 				(TableHeaderNode)collectionNode.get(i);
@@ -738,6 +736,8 @@ public class AntlrCreoleParserTest {
 			Assert.assertEquals(
 				"H" + (i + 1), unformattedTextNode.getContent());
 		}
+
+		Assert.assertEquals(4, collectionNode.size());
 
 		int count = 1;
 

@@ -3043,9 +3043,10 @@ public class ObjectDefinitionResourceTest
 			getObjectDefinition.getObjectFields(),
 			objectField -> !objectField.getSystem());
 
+		Assert.assertFalse(objectFields[1].getRequired());
+
 		Assert.assertEquals(
 			Arrays.toString(objectFields), 2, objectFields.length);
-		Assert.assertFalse(objectFields[1].getRequired());
 
 		objectDefinitionResource.patchObjectDefinition(
 			objectDefinition.getId(),

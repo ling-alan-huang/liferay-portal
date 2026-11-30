@@ -801,10 +801,6 @@ public class LayoutsImporterTest {
 				file, LayoutsImportStrategy.DO_NOT_OVERWRITE, 0,
 				_serviceContext2);
 
-		Assert.assertEquals(
-			layoutsImporterResultEntries.toString(), 1,
-			layoutsImporterResultEntries.size());
-
 		LayoutsImporterResultEntry layoutsImporterResultEntry =
 			layoutsImporterResultEntries.get(0);
 
@@ -818,6 +814,10 @@ public class LayoutsImporterTest {
 					" was ignored because it does not exist."
 			},
 			layoutsImporterResultEntry.getWarningMessages());
+
+		Assert.assertEquals(
+			layoutsImporterResultEntries.toString(), 1,
+			layoutsImporterResultEntries.size());
 
 		LayoutPageTemplateEntry curLayoutPageTemplateEntry =
 			_layoutPageTemplateEntryLocalService.fetchLayoutPageTemplateEntry(

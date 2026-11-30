@@ -423,14 +423,16 @@ public class StringUtilTest {
 		StringUtil.readLines(
 			new ByteArrayInputStream(StringPool.SPACE.getBytes()), lines);
 
-		Assert.assertEquals(lines.toString(), 1, lines.size());
 		Assert.assertEquals(StringPool.SPACE, lines.get(0));
+
+		Assert.assertEquals(lines.toString(), 1, lines.size());
 
 		StringUtil.readLines(
 			new ByteArrayInputStream(StringPool.RETURN.getBytes()), lines);
 
-		Assert.assertEquals(lines.toString(), 2, lines.size());
 		Assert.assertEquals(StringPool.BLANK, lines.get(1));
+
+		Assert.assertEquals(lines.toString(), 2, lines.size());
 
 		StringUtil.readLines(
 			new ByteArrayInputStream(" Test ".getBytes()), lines);

@@ -257,9 +257,6 @@ public class FIPSApplicationStateMachineUtilTest {
 			FIPSApplicationState.OPERATIONAL,
 			FIPSApplicationStateMachineUtil.getFIPSApplicationState());
 
-		Assert.assertEquals(
-			_fipsAuditLogEntries.toString(), 2, _fipsAuditLogEntries.size());
-
 		_assertField(
 			_fipsAuditLogEntries.get(0), "from-state",
 			FIPSApplicationState.INITIALIZING.name());
@@ -275,6 +272,9 @@ public class FIPSApplicationStateMachineUtilTest {
 		_assertField(
 			_fipsAuditLogEntries.get(1), "to-state",
 			FIPSApplicationState.OPERATIONAL.name());
+
+		Assert.assertEquals(
+			_fipsAuditLogEntries.toString(), 2, _fipsAuditLogEntries.size());
 
 		_fipsAuditLogEntries.clear();
 
@@ -436,15 +436,15 @@ public class FIPSApplicationStateMachineUtilTest {
 					throw securityException1;
 				}));
 
-		Assert.assertEquals(
-			_fipsAuditLogEntries.toString(), 2, _fipsAuditLogEntries.size());
-
 		_assertEnvelope(
 			_fipsAuditLogEntries.get(1), "event-type",
 			"periodic-health-failure");
 		_assertField(
 			_fipsAuditLogEntries.get(1), "fips-state",
 			FIPSApplicationState.POWER_OFF.name());
+
+		Assert.assertEquals(
+			_fipsAuditLogEntries.toString(), 2, _fipsAuditLogEntries.size());
 
 		Throwable[] suppressedThrowables1 = securityException1.getSuppressed();
 
