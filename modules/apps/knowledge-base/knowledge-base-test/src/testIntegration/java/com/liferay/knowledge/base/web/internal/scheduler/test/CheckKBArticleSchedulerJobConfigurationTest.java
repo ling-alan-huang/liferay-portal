@@ -539,14 +539,14 @@ public class CheckKBArticleSchedulerJobConfigurationTest {
 
 			List<LogEntry> logEntries = logCapture.getLogEntries();
 
-			Assert.assertEquals(logEntries.toString(), 1, logEntries.size());
-
 			LogEntry logEntry = logEntries.get(0);
 
 			Assert.assertEquals(
 				"Unable to expire knowledge base article " +
 					failingKBArticle.getKbArticleId(),
 				logEntry.getMessage());
+
+			Assert.assertEquals(logEntries.toString(), 1, logEntries.size());
 		}
 		finally {
 			serviceRegistration.unregister();
