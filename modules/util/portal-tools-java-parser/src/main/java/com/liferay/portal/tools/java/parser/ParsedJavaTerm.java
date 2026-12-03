@@ -8,9 +8,9 @@ package com.liferay.portal.tools.java.parser;
 import com.liferay.petra.string.CharPool;
 import com.liferay.petra.string.StringBundler;
 import com.liferay.petra.string.StringPool;
-import com.liferay.portal.kernel.util.StringUtil;
-import com.liferay.portal.tools.ToolsUtil;
 import com.liferay.portal.tools.java.parser.util.JavaParserUtil;
+import com.liferay.portal.tools.java.parser.util.StringUtil;
+import com.liferay.portal.tools.java.parser.util.ToolsUtil;
 
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 
