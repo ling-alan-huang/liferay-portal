@@ -1501,6 +1501,11 @@ public class JavaSourceProcessorTest extends BaseSourceProcessorTestCase {
 	}
 
 	@Test
+	public void testServiceTrackerFactoryRawClass() throws Exception {
+		test("ServiceTrackerFactoryRawClass.testjava");
+	}
+
+	@Test
 	public void testSimplifyListUtilCalls() throws Exception {
 		test("SimplifyListUtilCalls.testjava");
 	}
