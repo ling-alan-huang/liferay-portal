@@ -405,9 +405,6 @@ public class FragmentDropZoneMVCActionCommandTest {
 			(MockHttpServletRequest)
 				mockLiferayPortletActionRequest.getHttpServletRequest();
 
-		mockLiferayPortletActionRequest.setAttribute(
-			WebKeys.THEME_DISPLAY, _getThemeDisplay(mockHttpServletRequest));
-
 		mockLiferayPortletActionRequest.addParameter(
 			"groupId", String.valueOf(groupId));
 		mockLiferayPortletActionRequest.addParameter(
@@ -415,6 +412,8 @@ public class FragmentDropZoneMVCActionCommandTest {
 			String.valueOf(
 				_segmentsExperienceLocalService.
 					fetchDefaultSegmentsExperienceId(_layout.getPlid())));
+		mockLiferayPortletActionRequest.setAttribute(
+			WebKeys.THEME_DISPLAY, _getThemeDisplay(mockHttpServletRequest));
 
 		return mockLiferayPortletActionRequest;
 	}
