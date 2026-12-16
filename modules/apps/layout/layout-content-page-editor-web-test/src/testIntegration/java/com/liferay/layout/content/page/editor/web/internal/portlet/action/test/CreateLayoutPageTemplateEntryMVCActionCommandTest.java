@@ -276,7 +276,6 @@ public class CreateLayoutPageTemplateEntryMVCActionCommandTest {
 		mockLiferayPortletActionRequest.setAttribute(WebKeys.LAYOUT, _layout);
 		mockLiferayPortletActionRequest.setAttribute(
 			WebKeys.THEME_DISPLAY, _getThemeDisplay());
-
 		mockLiferayPortletActionRequest.setParameter(
 			"layoutPageTemplateCollectionId",
 			String.valueOf(
