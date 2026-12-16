@@ -6,10 +6,12 @@
 package com.liferay.source.formatter.checkstyle.check;
 
 import com.liferay.portal.kernel.util.ListUtil;
+import com.liferay.portal.kernel.util.StringUtil;
 
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -59,8 +61,17 @@ public class TestClassMockRequestAddSetCallsOrderCheck
 			return;
 		}
 
-		List<String> dependentNames = _getDependentNames(
-			detailAST, grandparentDetailAST, variableName);
+		List<String> argumentNames = getNames(
+			detailAST.findFirstToken(TokenTypes.ELIST), true);
+		List<String> requestNames = _getRequestNames(
+			grandparentDetailAST, variableName);
+
+		List<String> dependentNames = new ArrayList<>(argumentNames);
+
+		dependentNames.addAll(requestNames);
+
+		ListUtil.distinct(dependentNames);
+
 		DetailAST firstSetCallDetailAST = null;
 		DetailAST previousSiblingDetailAST = parentDetailAST;
 		DetailAST variableDefinitionDetailAST = null;
@@ -90,6 +101,15 @@ public class TestClassMockRequestAddSetCallsOrderCheck
 					variableName.equals(getName(previousSiblingDetailAST))) {
 
 					variableDefinitionDetailAST = previousSiblingDetailAST;
+
+					break;
+				}
+
+				if (_isSafeToCross(
+						previousSiblingDetailAST, argumentNames, requestNames,
+						dependentNames)) {
+
+					continue;
 				}
 
 				break;
@@ -145,33 +165,6 @@ public class TestClassMockRequestAddSetCallsOrderCheck
 			getStartLineNumber(firstSetCallDetailAST));
 	}
 
-	private List<String> _getDependentNames(
-		DetailAST methodCallDetailAST, DetailAST slistDetailAST,
-		String variableName) {
-
-		List<String> dependentNames = getNames(
-			methodCallDetailAST.findFirstToken(TokenTypes.ELIST), true);
-
-		dependentNames.add(variableName);
-
-		for (DetailAST variableDefinitionDetailAST :
-				getAllChildTokens(
-					slistDetailAST, false, TokenTypes.VARIABLE_DEF)) {
-
-			List<String> names = getNames(variableDefinitionDetailAST, true);
-
-			if (!names.contains(variableName)) {
-				continue;
-			}
-
-			dependentNames.add(getName(variableDefinitionDetailAST));
-		}
-
-		ListUtil.distinct(dependentNames);
-
-		return dependentNames;
-	}
-
 	private DetailAST _getMethodCallDetailAST(
 		DetailAST detailAST, String variableName) {
 
@@ -188,6 +181,31 @@ public class TestClassMockRequestAddSetCallsOrderCheck
 		}
 
 		return firstChildDetailAST;
+	}
+
+	private List<String> _getRequestNames(
+		DetailAST slistDetailAST, String variableName) {
+
+		List<String> requestNames = new ArrayList<>();
+
+		requestNames.add(variableName);
+
+		for (DetailAST variableDefinitionDetailAST :
+				getAllChildTokens(
+					slistDetailAST, false, TokenTypes.VARIABLE_DEF)) {
+
+			List<String> names = getNames(variableDefinitionDetailAST, true);
+
+			if (!names.contains(variableName)) {
+				continue;
+			}
+
+			requestNames.add(getName(variableDefinitionDetailAST));
+		}
+
+		ListUtil.distinct(requestNames);
+
+		return requestNames;
 	}
 
 	private boolean _hasName(DetailAST detailAST, List<String> names) {
@@ -214,6 +232,139 @@ public class TestClassMockRequestAddSetCallsOrderCheck
 		}
 
 		return !hasDifferentKeys(methodCallDetailAST1, methodCallDetailAST2);
+	}
+
+	private boolean _isRequestGetterCall(
+		DetailAST detailAST, List<String> requestNames) {
+
+		if ((detailAST.getType() != TokenTypes.METHOD_CALL) ||
+			!requestNames.contains(getClassOrVariableName(detailAST)) ||
+			!StringUtil.equals(
+				getMethodName(detailAST), "getHttpServletRequest")) {
+
+			return false;
+		}
+
+		return true;
+	}
+
+	private boolean _isSafeArgument(
+		DetailAST identDetailAST, DetailAST elistDetailAST,
+		List<String> argumentNames, List<String> requestNames) {
+
+		DetailAST parentDetailAST = identDetailAST.getParent();
+
+		if (parentDetailAST.getType() == TokenTypes.EXPR) {
+			return elistDetailAST.equals(parentDetailAST.getParent());
+		}
+
+		if ((parentDetailAST.getType() != TokenTypes.DOT) ||
+			!identDetailAST.equals(parentDetailAST.getFirstChild())) {
+
+			return false;
+		}
+
+		DetailAST methodCallDetailAST = parentDetailAST.getParent();
+
+		if (methodCallDetailAST.getType() != TokenTypes.METHOD_CALL) {
+			return false;
+		}
+
+		DetailAST methodCallParentDetailAST = methodCallDetailAST.getParent();
+
+		if ((methodCallParentDetailAST.getType() != TokenTypes.EXPR) ||
+			!elistDetailAST.equals(methodCallParentDetailAST.getParent())) {
+
+			return false;
+		}
+
+		String name = identDetailAST.getText();
+
+		if (requestNames.contains(name)) {
+			return _isRequestGetterCall(methodCallDetailAST, requestNames);
+		}
+
+		if (!argumentNames.contains(name)) {
+			return false;
+		}
+
+		DetailAST methodCallElistDetailAST = methodCallDetailAST.findFirstToken(
+			TokenTypes.ELIST);
+
+		if (methodCallElistDetailAST.getChildCount() != 0) {
+			return false;
+		}
+
+		String methodName = getMethodName(methodCallDetailAST);
+
+		if (methodName.matches("(get|is)[A-Z]\\w*")) {
+			return true;
+		}
+
+		return false;
+	}
+
+	private boolean _isSafeToCross(
+		DetailAST detailAST, List<String> argumentNames,
+		List<String> requestNames, List<String> dependentNames) {
+
+		if (detailAST.getType() == TokenTypes.VARIABLE_DEF) {
+			if (argumentNames.contains(getName(detailAST))) {
+				return false;
+			}
+
+			DetailAST assignDetailAST = detailAST.findFirstToken(
+				TokenTypes.ASSIGN);
+
+			if (assignDetailAST == null) {
+				return false;
+			}
+
+			DetailAST firstChildDetailAST = assignDetailAST.getFirstChild();
+
+			if (firstChildDetailAST.getType() != TokenTypes.EXPR) {
+				return false;
+			}
+
+			firstChildDetailAST = firstChildDetailAST.getFirstChild();
+
+			if (firstChildDetailAST.getType() == TokenTypes.TYPECAST) {
+				firstChildDetailAST = firstChildDetailAST.getLastChild();
+			}
+
+			return _isRequestGetterCall(firstChildDetailAST, requestNames);
+		}
+
+		if (detailAST.getType() != TokenTypes.EXPR) {
+			return false;
+		}
+
+		DetailAST methodCallDetailAST = detailAST.getFirstChild();
+
+		if ((methodCallDetailAST.getType() != TokenTypes.METHOD_CALL) ||
+			(getMethodNameSuffix(methodCallDetailAST, "set") == null) ||
+			dependentNames.contains(
+				getClassOrVariableName(methodCallDetailAST))) {
+
+			return false;
+		}
+
+		DetailAST elistDetailAST = methodCallDetailAST.findFirstToken(
+			TokenTypes.ELIST);
+
+		for (DetailAST identDetailAST :
+				getAllChildTokens(elistDetailAST, true, TokenTypes.IDENT)) {
+
+			if (dependentNames.contains(identDetailAST.getText()) &&
+				!_isSafeArgument(
+					identDetailAST, elistDetailAST, argumentNames,
+					requestNames)) {
+
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	private static final String _MSG_MOVE_ADD_CALL = "add.call.move";

@@ -1723,14 +1723,29 @@ public class JavaSourceProcessorTest extends BaseSourceProcessorTestCase {
 				91
 			).addExpectedMessage(
 				"Move the call to \"mockLiferayPortletActionRequest." +
-					"addParameter\" at line \"113\" before the setter calls " +
-						"starting at line \"110\"",
+					"addParameter\" at line \"113\" below the definition of " +
+						"\"mockLiferayPortletActionRequest\" at line \"101\"",
 				113
 			).addExpectedMessage(
 				"Move the call to \"mockHttpServletRequest.addParameter\" at " +
 					"line \"147\" before the setter calls starting at line " +
 						"\"146\"",
 				147
+			).addExpectedMessage(
+				"Move the call to \"mockLiferayPortletActionRequest." +
+					"addParameter\" at line \"162\" below the definition of " +
+						"\"mockLiferayPortletActionRequest\" at line \"151\"",
+				162
+			).addExpectedMessage(
+				"Move the call to \"mockLiferayPortletActionRequest." +
+					"addParameter\" at line \"176\" below the definition of " +
+						"\"mockLiferayPortletActionRequest\" at line \"166\"",
+				176
+			).addExpectedMessage(
+				"Move the call to \"mockLiferayPortletActionRequest." +
+					"addParameter\" at line \"192\" before the setter calls " +
+						"starting at line \"189\"",
+				192
 			));
 	}
 

@@ -40,8 +40,13 @@ mockLiferayPortletActionRequest.addParameter(
 ---
 
 The add call goes right below the definition of the request when no statement
-in between uses the request or a name from the add call's arguments. Otherwise,
-it goes right before the setter calls:
+in between depends on it. A statement does not depend on it when it uses none of
+the request, the variables derived from it, and the names from the add call's
+arguments, or when it only passes them to a setter call on another object, such
+as `themeDisplay.setRequest(mockHttpServletRequest)`, or only defines a variable
+from `getHttpServletRequest()`. A call that reads the request, such as
+`getParameter`, depends on it, so the add call goes right before the setter
+calls instead:
 
 ```java
 MockLiferayPortletActionRequest mockLiferayPortletActionRequest =
@@ -49,10 +54,10 @@ MockLiferayPortletActionRequest mockLiferayPortletActionRequest =
 
 ThemeDisplay themeDisplay = new ThemeDisplay();
 
-themeDisplay.setRequest(
-    mockLiferayPortletActionRequest.getHttpServletRequest());
+themeDisplay.setLanguageId(
+    mockLiferayPortletActionRequest.getParameter("languageId"));
 
-mockLiferayPortletActionRequest.addParameter("name", "value");
+mockLiferayPortletActionRequest.addParameter("languageId", "en_US");
 mockLiferayPortletActionRequest.setAttribute(
     WebKeys.THEME_DISPLAY, themeDisplay);
 ```
@@ -65,13 +70,13 @@ MockLiferayPortletActionRequest mockLiferayPortletActionRequest =
 
 ThemeDisplay themeDisplay = new ThemeDisplay();
 
-themeDisplay.setRequest(
-    mockLiferayPortletActionRequest.getHttpServletRequest());
+themeDisplay.setLanguageId(
+    mockLiferayPortletActionRequest.getParameter("languageId"));
 
 mockLiferayPortletActionRequest.setAttribute(
     WebKeys.THEME_DISPLAY, themeDisplay);
 
-mockLiferayPortletActionRequest.addParameter("name", "value");
+mockLiferayPortletActionRequest.addParameter("languageId", "en_US");
 ```
 
 ---
