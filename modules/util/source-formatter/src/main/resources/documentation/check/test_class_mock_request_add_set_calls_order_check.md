@@ -39,7 +39,7 @@ mockLiferayPortletActionRequest.addParameter(
 
 ---
 
-The add call goes right below the definition of the request when no statement
+The add call goes right after the definition of the request when no statement
 in between depends on it. A statement does not depend on it when it uses none of
 the request, the variables derived from it, and the names from the add call's
 arguments, or when it only passes them to a setter call on another object, such

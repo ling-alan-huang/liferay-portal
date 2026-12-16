@@ -1708,7 +1708,7 @@ public class JavaSourceProcessorTest extends BaseSourceProcessorTestCase {
 				"TestClassMockRequestAddSetCallsOrderTest.testjava"
 			).addExpectedMessage(
 				"Move the call to \"mockLiferayPortletActionRequest." +
-					"addParameter\" at line \"34\" below the definition of " +
+					"addParameter\" at line \"34\" after the definition of " +
 						"\"mockLiferayPortletActionRequest\" at line \"24\"",
 				34
 			).addExpectedMessage(
@@ -1723,7 +1723,7 @@ public class JavaSourceProcessorTest extends BaseSourceProcessorTestCase {
 				91
 			).addExpectedMessage(
 				"Move the call to \"mockLiferayPortletActionRequest." +
-					"addParameter\" at line \"113\" below the definition of " +
+					"addParameter\" at line \"113\" after the definition of " +
 						"\"mockLiferayPortletActionRequest\" at line \"101\"",
 				113
 			).addExpectedMessage(
@@ -1733,12 +1733,12 @@ public class JavaSourceProcessorTest extends BaseSourceProcessorTestCase {
 				147
 			).addExpectedMessage(
 				"Move the call to \"mockLiferayPortletActionRequest." +
-					"addParameter\" at line \"162\" below the definition of " +
+					"addParameter\" at line \"162\" after the definition of " +
 						"\"mockLiferayPortletActionRequest\" at line \"151\"",
 				162
 			).addExpectedMessage(
 				"Move the call to \"mockLiferayPortletActionRequest." +
-					"addParameter\" at line \"176\" below the definition of " +
+					"addParameter\" at line \"176\" after the definition of " +
 						"\"mockLiferayPortletActionRequest\" at line \"166\"",
 				176
 			).addExpectedMessage(
