@@ -1,0 +1,138 @@
+## TestClassMockRequestAddSetCallsOrderCheck
+
+In tests, the add calls on a mock request, such as `addParameter`, come before
+the setter calls on the same object.
+
+### Examples
+
+```java
+MockLiferayPortletActionRequest mockLiferayPortletActionRequest =
+    new MockLiferayPortletActionRequest();
+
+mockLiferayPortletActionRequest.addParameter(
+    "fileEntryId", String.valueOf(fileEntryId));
+
+ThemeDisplay themeDisplay = new ThemeDisplay();
+
+themeDisplay.setScopeGroupId(groupId);
+
+mockLiferayPortletActionRequest.setAttribute(
+    WebKeys.THEME_DISPLAY, themeDisplay);
+```
+
+Instead of
+
+```java
+MockLiferayPortletActionRequest mockLiferayPortletActionRequest =
+    new MockLiferayPortletActionRequest();
+
+ThemeDisplay themeDisplay = new ThemeDisplay();
+
+themeDisplay.setScopeGroupId(groupId);
+
+mockLiferayPortletActionRequest.setAttribute(
+    WebKeys.THEME_DISPLAY, themeDisplay);
+
+mockLiferayPortletActionRequest.addParameter(
+    "fileEntryId", String.valueOf(fileEntryId));
+```
+
+---
+
+The add call goes right after the definition of the request when no statement
+in between depends on it. A statement does not depend on it when it uses none of
+the request, the variables derived from it, and the names from the add call's
+arguments, or when it only passes them to a setter call on another object, such
+as `themeDisplay.setRequest(mockHttpServletRequest)`, or only defines a variable
+from `getHttpServletRequest()`. A call that reads the request, such as
+`getParameter`, depends on it, so the add call goes right before the setter
+calls instead:
+
+```java
+MockLiferayPortletActionRequest mockLiferayPortletActionRequest =
+    new MockLiferayPortletActionRequest();
+
+ThemeDisplay themeDisplay = new ThemeDisplay();
+
+themeDisplay.setLanguageId(
+    mockLiferayPortletActionRequest.getParameter("languageId"));
+
+mockLiferayPortletActionRequest.addParameter("languageId", "en_US");
+mockLiferayPortletActionRequest.setAttribute(
+    WebKeys.THEME_DISPLAY, themeDisplay);
+```
+
+Instead of
+
+```java
+MockLiferayPortletActionRequest mockLiferayPortletActionRequest =
+    new MockLiferayPortletActionRequest();
+
+ThemeDisplay themeDisplay = new ThemeDisplay();
+
+themeDisplay.setLanguageId(
+    mockLiferayPortletActionRequest.getParameter("languageId"));
+
+mockLiferayPortletActionRequest.setAttribute(
+    WebKeys.THEME_DISPLAY, themeDisplay);
+
+mockLiferayPortletActionRequest.addParameter("languageId", "en_US");
+```
+
+---
+
+The add call stays where it is when moving it could change the result: when a
+setter call or an earlier add call for the same data, such as `setParameter`,
+`addParameter`, or `addParameters`, may write the same key, when a statement in
+between uses the request in another way or through a variable derived from it,
+or when a statement in between uses a name from the add call's arguments:
+
+```java
+mockHttpServletRequest.setParameter("name", "value1");
+
+mockHttpServletRequest.addParameter("name", "value2");
+```
+
+```java
+mockHttpServletRequest.addParameter("name", "value1");
+mockHttpServletRequest.setMethod("GET");
+mockHttpServletRequest.addParameter("name", "value2");
+```
+
+```java
+MockHttpServletRequest mockHttpServletRequest =
+    (MockHttpServletRequest)
+        mockLiferayPortletActionRequest.getHttpServletRequest();
+
+mockLiferayPortletActionRequest.setAttribute(
+    WebKeys.THEME_DISPLAY, themeDisplay);
+
+mockHttpServletRequest.setParameter("name", "value1");
+
+mockLiferayPortletActionRequest.addParameter("name", "value2");
+```
+
+```java
+mockHttpServletRequest.setMethod("GET");
+
+assertEquals("GET", mockHttpServletRequest.getMethod());
+
+mockHttpServletRequest.addParameter("name", "value");
+```
+
+```java
+mockHttpServletRequest.setMethod("GET");
+
+String value = "value";
+
+mockHttpServletRequest.addParameter("name", value);
+```
+
+`addHeader` calls are skipped, because headers such as `Content-Type` and
+`Accept-Language` are also written by setters such as `setContentType`:
+
+```java
+mockHttpServletRequest.setContentType("text/html");
+
+mockHttpServletRequest.addHeader("Content-Type", "application/json");
+```
