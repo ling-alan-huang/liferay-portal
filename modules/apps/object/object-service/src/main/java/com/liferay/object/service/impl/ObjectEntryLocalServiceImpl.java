@@ -828,7 +828,8 @@ public class ObjectEntryLocalServiceImpl
 				objectDefinition.getObjectDefinitionId());
 
 		for (ObjectField objectField : objectFields) {
-			if (!ObjectFieldUtil.isReadOnly(
+			if (ObjectFieldUtil.isImmutable(objectField) ||
+				!ObjectFieldUtil.isReadOnly(
 					_ddmExpressionFactory, objectEntry, objectField, userId)) {
 
 				continue;
@@ -4374,6 +4375,8 @@ public class ObjectEntryLocalServiceImpl
 
 					String deletionType = objectRelationship.getDeletionType();
 
+					boolean disassociateRelatedModels = false;
+
 					if (ObjectEntryThreadLocal.isDisassociateRelatedModels() ||
 						(Objects.equals(
 							deletionType,
@@ -4385,19 +4388,26 @@ public class ObjectEntryLocalServiceImpl
 						deletionType =
 							ObjectRelationshipConstants.
 								DELETION_TYPE_DISASSOCIATE;
+						disassociateRelatedModels = true;
 					}
 
-					if (moveToTrash) {
-						objectRelatedModelsProvider.moveRelatedModelToTrash(
-							PrincipalThreadLocal.getUserId(), groupId,
-							objectRelationship.getObjectRelationshipId(),
-							primaryKey, deletionType);
-					}
-					else {
-						objectRelatedModelsProvider.deleteRelatedModel(
-							PrincipalThreadLocal.getUserId(), groupId,
-							objectRelationship.getObjectRelationshipId(),
-							primaryKey, deletionType);
+					try (SafeCloseable disassociateRelatedModelsSafeCloseable =
+							ObjectEntryThreadLocal.
+								setDisassociateRelatedModelsWithSafeCloseable(
+									disassociateRelatedModels)) {
+
+						if (moveToTrash) {
+							objectRelatedModelsProvider.moveRelatedModelToTrash(
+								PrincipalThreadLocal.getUserId(), groupId,
+								objectRelationship.getObjectRelationshipId(),
+								primaryKey, deletionType);
+						}
+						else {
+							objectRelatedModelsProvider.deleteRelatedModel(
+								PrincipalThreadLocal.getUserId(), groupId,
+								objectRelationship.getObjectRelationshipId(),
+								primaryKey, deletionType);
+						}
 					}
 				}
 				catch (PrincipalException principalException) {
@@ -8711,6 +8721,13 @@ public class ObjectEntryLocalServiceImpl
 				objectDefinition, values);
 		}
 
+		ObjectFieldBag objectFieldBag = objectDefinition.getObjectFieldBag();
+
+		List<ObjectField> objectFields = objectFieldBag.getObjectFields();
+
+		ObjectFieldUtil.validateImmutableObjectFields(
+			objectEntry.getValues(), objectFields, values);
+
 		_contributeValues(
 			objectEntry.getGroupId(), objectDefinition, userId, values);
 
@@ -8722,10 +8739,6 @@ public class ObjectEntryLocalServiceImpl
 		}
 
 		Map<ObjectField, Set<DLFileEntry>> dlFileEntriesMap = new HashMap<>();
-
-		ObjectFieldBag objectFieldBag = objectDefinition.getObjectFieldBag();
-
-		List<ObjectField> objectFields = objectFieldBag.getObjectFields();
 
 		_validateValues(
 			objectEntry.getDefaultLanguageId(), dlFileEntriesMap,
@@ -9575,8 +9588,9 @@ public class ObjectEntryLocalServiceImpl
 		throws PortalException {
 
 		if (!objectField.isRequired() ||
-			(serviceContext.getWorkflowAction() ==
-				WorkflowConstants.ACTION_SAVE_DRAFT)) {
+			(!ObjectFieldUtil.isImmutable(objectField) &&
+			 (serviceContext.getWorkflowAction() ==
+				 WorkflowConstants.ACTION_SAVE_DRAFT))) {
 
 			return;
 		}
