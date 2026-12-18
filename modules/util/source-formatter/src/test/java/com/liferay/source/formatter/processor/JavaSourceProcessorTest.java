@@ -900,6 +900,36 @@ public class JavaSourceProcessorTest extends BaseSourceProcessorTestCase {
 	}
 
 	@Test
+	public void testJavaVariableFinalableFields3() throws Exception {
+		test("JavaVariableFinalableFields3.testjava");
+	}
+
+	@Test
+	public void testJavaVariableFinalableFields4() throws Exception {
+		test("JavaVariableFinalableFields4.testjava");
+	}
+
+	@Test
+	public void testJavaVariableFinalableFields5() throws Exception {
+		test("JavaVariableFinalableFields5.testjava");
+	}
+
+	@Test
+	public void testJavaVariableFinalableFields6() throws Exception {
+		test("JavaVariableFinalableFields6.testjava");
+	}
+
+	@Test
+	public void testJavaVariableFinalableFields7() throws Exception {
+		test("JavaVariableFinalableFields7.testjava");
+	}
+
+	@Test
+	public void testJavaVariableFinalableFields8() throws Exception {
+		test("JavaVariableFinalableFields8.testjava");
+	}
+
+	@Test
 	public void testListLastElement() throws Exception {
 		test(
 			SourceProcessorTestParameters.create(

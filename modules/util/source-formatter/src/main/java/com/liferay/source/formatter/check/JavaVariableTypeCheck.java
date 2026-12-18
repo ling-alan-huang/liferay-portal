@@ -5,10 +5,12 @@
 
 package com.liferay.source.formatter.check;
 
+import com.liferay.petra.string.CharPool;
 import com.liferay.petra.string.StringBundler;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.util.MapUtil;
 import com.liferay.portal.kernel.util.StringUtil;
+import com.liferay.source.formatter.check.util.SourceUtil;
 import com.liferay.source.formatter.parser.JavaClass;
 import com.liferay.source.formatter.parser.JavaTerm;
 import com.liferay.source.formatter.parser.JavaVariable;
@@ -171,23 +173,10 @@ public class JavaVariableTypeCheck extends BaseJavaTermCheck {
 		String classContent, JavaClass javaClass, JavaVariable javaVariable,
 		String fieldType) {
 
-		if (javaVariable.hasAnnotation()) {
-			return classContent;
-		}
-
-		JavaClass parentJavaClass = javaClass;
-
-		while (true) {
-			if (parentJavaClass.getParentJavaClass() == null) {
-				break;
-			}
-
-			parentJavaClass = parentJavaClass.getParentJavaClass();
-		}
-
-		if (!_isFinalableField(
+		if (javaVariable.hasAnnotation() ||
+			!_isFinalableField(
 				javaClass, javaVariable,
-				_getAllChildJavaTerms(parentJavaClass))) {
+				_getAllChildJavaTerms(_getTopLevelJavaClass(javaClass)))) {
 
 			return classContent;
 		}
@@ -198,7 +187,8 @@ public class JavaVariableTypeCheck extends BaseJavaTermCheck {
 			javaVariableContent, fieldType, "final " + fieldType);
 
 		return StringUtil.replace(
-			classContent, javaVariableContent, newJavaVariableContent);
+			classContent, "\n" + javaVariableContent,
+			"\n" + newJavaVariableContent);
 	}
 
 	private String _formatStaticableFieldType(
@@ -237,6 +227,19 @@ public class JavaVariableTypeCheck extends BaseJavaTermCheck {
 		return childJavaTerms;
 	}
 
+	private Pattern _getAssignPattern(String fieldName) {
+		StringBundler sb = new StringBundler(6);
+
+		sb.append("(((\\+\\+( ?))|(--( ?)))");
+		sb.append(fieldName);
+		sb.append(")|((\\b|\\.)");
+		sb.append(fieldName);
+		sb.append("((( )((=(?!=))|(\\+=)|(-=)|(\\*=)|(/=)|(%=)))");
+		sb.append("|(\\+\\+)|(--)|(( )((\\|=)|(&=)|(^=)))))");
+
+		return Pattern.compile(sb.toString());
+	}
+
 	private synchronized Map<String, String> _getDefaultPrimitiveValues() {
 		if (_defaultPrimitiveValues == null) {
 			_defaultPrimitiveValues = MapUtil.fromArray(
@@ -269,77 +272,172 @@ public class JavaVariableTypeCheck extends BaseJavaTermCheck {
 		return null;
 	}
 
+	private JavaClass _getTopLevelJavaClass(JavaClass javaClass) {
+		JavaClass parentJavaClass = javaClass;
+
+		while (true) {
+			if (parentJavaClass.getParentJavaClass() == null) {
+				break;
+			}
+
+			parentJavaClass = parentJavaClass.getParentJavaClass();
+		}
+
+		return parentJavaClass;
+	}
+
+	private boolean _hasAssign(
+		JavaClass javaClass, JavaTerm javaTerm, String fieldName,
+		Pattern assignPattern) {
+
+		String content = javaTerm.getContent();
+
+		Matcher matcher = assignPattern.matcher(content);
+
+		if (!_isShadowed(javaClass, javaTerm, fieldName)) {
+			return matcher.find();
+		}
+
+		while (matcher.find()) {
+			String prefix = StringUtil.trimTrailing(
+				content.substring(
+					0, content.indexOf(fieldName, matcher.start())));
+
+			if (!prefix.endsWith(StringPool.PERIOD)) {
+				continue;
+			}
+
+			String qualifier = StringUtil.trimTrailing(
+				prefix.substring(0, prefix.length() - 1));
+
+			if (!qualifier.endsWith("this")) {
+				return true;
+			}
+
+			int x = qualifier.length() - 5;
+
+			if ((x >= 0) &&
+				((qualifier.charAt(x) == CharPool.PERIOD) ||
+				 Character.isJavaIdentifierPart(qualifier.charAt(x)))) {
+
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private boolean _hasSingleTopLevelAssign(
+		String constructorContent, String fieldName, Pattern assignPattern) {
+
+		Matcher matcher = assignPattern.matcher(constructorContent);
+
+		int count = 0;
+
+		while (matcher.find()) {
+			count++;
+		}
+
+		if (count != 1) {
+			return false;
+		}
+
+		Pattern topLevelAssignPattern = Pattern.compile(
+			StringBundler.concat(
+				"\n", SourceUtil.getIndent(constructorContent), "\t(this\\.)?",
+				fieldName, " =[^=]"));
+
+		Matcher topLevelAssignMatcher = topLevelAssignPattern.matcher(
+			constructorContent);
+
+		return topLevelAssignMatcher.find();
+	}
+
+	private boolean _isDelegatingConstructor(String constructorContent) {
+		Matcher matcher = _delegatingConstructorPattern.matcher(
+			constructorContent);
+
+		return matcher.find();
+	}
+
+	private boolean _isEnclosingJavaClass(
+		JavaClass javaClass, JavaTerm javaTerm) {
+
+		JavaClass parentJavaClass = javaClass;
+
+		while (parentJavaClass != null) {
+			if (parentJavaClass.equals(javaTerm)) {
+				return true;
+			}
+
+			parentJavaClass = parentJavaClass.getParentJavaClass();
+		}
+
+		return false;
+	}
+
 	private boolean _isFinalableField(
 		JavaClass javaClass, JavaVariable javaVariable,
 		List<JavaTerm> allChildJavaTerms) {
 
-		boolean hasInitialAssign = false;
-
 		String javaVariableContent = javaVariable.getContent();
 
-		if (javaVariableContent.contains(" =")) {
-			hasInitialAssign = true;
-		}
+		boolean hasInitialAssign = javaVariableContent.contains(" =");
 
-		StringBundler sb = new StringBundler(6);
+		Pattern pattern = _getAssignPattern(javaVariable.getName());
 
-		sb.append("(((\\+\\+( ?))|(--( ?)))");
-		sb.append(javaVariable.getName());
-		sb.append(")|((\\b|\\.)");
-		sb.append(javaVariable.getName());
-		sb.append("((( )((=)|(\\+=)|(-=)|(\\*=)|(/=)|(%=)))");
-		sb.append("|(\\+\\+)|(--)|(( )((\\|=)|(&=)|(^=)))))");
-
-		Pattern pattern = Pattern.compile(sb.toString());
-
-		boolean hasAssign = false;
+		boolean hasInitializerAssign = false;
 
 		for (JavaTerm childJavaTerm : allChildJavaTerms) {
-			if (childJavaTerm.equals(javaVariable)) {
+			if (childJavaTerm.equals(javaVariable) ||
+				_isEnclosingJavaClass(javaClass, childJavaTerm)) {
+
+				continue;
+			}
+
+			boolean found = _hasAssign(
+				javaClass, childJavaTerm, javaVariable.getName(), pattern);
+
+			if (hasInitialAssign ||
+				!_isInitializer(javaClass, childJavaTerm, javaVariable)) {
+
+				if (found) {
+					return false;
+				}
+
 				continue;
 			}
 
 			String content = childJavaTerm.getContent();
 
-			Matcher matcher = pattern.matcher(content);
+			if (childJavaTerm.isJavaStaticBlock()) {
+				if (found) {
+					if (hasInitializerAssign ||
+						!_hasSingleTopLevelAssign(
+							content, javaVariable.getName(), pattern)) {
 
-			boolean found = matcher.find();
-
-			if (found) {
-				if (hasInitialAssign) {
-					return false;
-				}
-
-				hasAssign = true;
-			}
-
-			if (childJavaTerm.isJavaConstructor()) {
-				JavaClass constructorClass = childJavaTerm.getParentJavaClass();
-
-				String constructorClassName = constructorClass.getName();
-
-				if (constructorClassName.equals(javaClass.getName())) {
-					if (!found && !hasInitialAssign) {
 						return false;
 					}
-				}
-				else if (found) {
-					return false;
+
+					hasInitializerAssign = true;
 				}
 			}
-			else if (childJavaTerm.isJavaMethod()) {
+			else if (_isDelegatingConstructor(content)) {
 				if (found) {
 					return false;
 				}
 			}
-			else if (childJavaTerm.isJavaVariable()) {
-				if (found && content.contains("{\n\n")) {
-					return false;
-				}
+			else if (_hasSingleTopLevelAssign(
+						content, javaVariable.getName(), pattern)) {
+
+				hasInitializerAssign = true;
+			}
+			else {
+				return false;
 			}
 		}
 
-		if (hasAssign || hasInitialAssign) {
+		if (hasInitialAssign || hasInitializerAssign) {
 			return true;
 		}
 
@@ -356,6 +454,44 @@ public class JavaVariableTypeCheck extends BaseJavaTermCheck {
 
 				return true;
 			}
+		}
+
+		return false;
+	}
+
+	private boolean _isInitializer(
+		JavaClass javaClass, JavaTerm javaTerm, JavaVariable javaVariable) {
+
+		if (!javaClass.equals(javaTerm.getParentJavaClass())) {
+			return false;
+		}
+
+		if (javaVariable.isStatic()) {
+			return javaTerm.isJavaStaticBlock();
+		}
+
+		return javaTerm.isJavaConstructor();
+	}
+
+	private boolean _isShadowed(
+		JavaClass javaClass, JavaTerm javaTerm, String fieldName) {
+
+		JavaClass termJavaClass = javaTerm.getParentJavaClass();
+
+		if (javaTerm.isJavaClass()) {
+			termJavaClass = (JavaClass)javaTerm;
+		}
+
+		while ((termJavaClass != null) && !termJavaClass.equals(javaClass)) {
+			for (JavaTerm childJavaTerm : termJavaClass.getChildJavaTerms()) {
+				if (childJavaTerm.isJavaVariable() &&
+					fieldName.equals(childJavaTerm.getName())) {
+
+					return true;
+				}
+			}
+
+			termJavaClass = termJavaClass.getParentJavaClass();
 		}
 
 		return false;
@@ -388,6 +524,9 @@ public class JavaVariableTypeCheck extends BaseJavaTermCheck {
 		"immutableFieldTypes";
 
 	private static final String _STATIC_LOG_EXCLUDES = "static.log.excludes";
+
+	private static final Pattern _delegatingConstructorPattern =
+		Pattern.compile("\\{\n\\s*this\\(");
 
 	private Map<String, String> _defaultPrimitiveValues;
 
