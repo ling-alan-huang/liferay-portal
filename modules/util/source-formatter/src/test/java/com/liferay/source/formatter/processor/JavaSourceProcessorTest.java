@@ -1679,13 +1679,13 @@ public class JavaSourceProcessorTest extends BaseSourceProcessorTestCase {
 			SourceProcessorTestParameters.create(
 				"StaticBlock.testjava"
 			).addExpectedMessage(
-				"No need to use static block for assigning \"_list\"", 25
+				"No need to use static block for assigning \"_list\"", 28
 			).addExpectedMessage(
-				"No need to use static block for assigning \"_list1\"", 73
+				"No need to use static block for assigning \"_list1\"", 76
 			).addExpectedMessage(
-				"No need to use static block for assigning \"_list2\"", 74
+				"No need to use static block for assigning \"_list2\"", 77
 			).addExpectedMessage(
-				"No need to use static block for method call \"_map.put\"", 98
+				"No need to use static block for method call \"_map.put\"", 101
 			));
 	}
 
