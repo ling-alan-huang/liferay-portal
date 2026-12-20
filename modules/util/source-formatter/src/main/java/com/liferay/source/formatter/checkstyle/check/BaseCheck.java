@@ -36,7 +36,9 @@ import com.liferay.source.formatter.util.SourceFormatterCheckUtil;
 import com.liferay.source.formatter.util.SourceFormatterUtil;
 
 import com.puppycrawl.tools.checkstyle.DetailAstImpl;
+import com.puppycrawl.tools.checkstyle.JavaParser;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
+import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.FileContents;
 import com.puppycrawl.tools.checkstyle.api.FileText;
@@ -705,6 +707,42 @@ public abstract class BaseCheck extends AbstractCheck {
 		}
 
 		return null;
+	}
+
+	protected DetailAST getRootDetailAST(
+		String absolutePath, String fullyQualifiedTypeName) {
+
+		DetailAST rootDetailAST = _rootDetailASTs.get(fullyQualifiedTypeName);
+
+		if (rootDetailAST != null) {
+			return rootDetailAST;
+		}
+
+		File javaFile = JavaSourceUtil.getJavaFile(
+			fullyQualifiedTypeName, _getRootDirName(absolutePath),
+			_getBundleSymbolicNamesMap(absolutePath));
+
+		if (javaFile == null) {
+			return null;
+		}
+
+		try {
+			rootDetailAST = JavaParser.parseFileText(
+				new FileText(
+					javaFile, CheckstyleUtil.getLines(FileUtil.read(javaFile))),
+				JavaParser.Options.WITHOUT_COMMENTS);
+
+			_rootDetailASTs.put(fullyQualifiedTypeName, rootDetailAST);
+
+			return rootDetailAST;
+		}
+		catch (CheckstyleException | IOException exception) {
+			if (_log.isDebugEnabled()) {
+				_log.debug(exception);
+			}
+
+			return null;
+		}
 	}
 
 	protected String getSignature(DetailAST detailAST) {
@@ -1877,6 +1915,8 @@ public abstract class BaseCheck extends AbstractCheck {
 		new ConcurrentHashMap<>();
 	private final Map<String, List<String>> _jspImportNamesMap =
 		new HashMap<>();
+	private final Map<String, DetailAST> _rootDetailASTs =
+		new ConcurrentHashMap<>();
 	private String _rootDirName;
 
 	private class Variable {
