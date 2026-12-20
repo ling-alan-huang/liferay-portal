@@ -8,10 +8,6 @@ package com.liferay.source.formatter.checkstyle.check;
 import com.liferay.portal.kernel.util.ListUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 import com.liferay.source.formatter.checkstyle.util.DetailASTUtil;
-import com.liferay.source.formatter.parser.JavaClass;
-import com.liferay.source.formatter.parser.JavaMethod;
-import com.liferay.source.formatter.parser.JavaSignature;
-import com.liferay.source.formatter.parser.JavaTerm;
 
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
@@ -173,37 +169,18 @@ public class BuilderChainingCheck extends BaseCheck {
 			return null;
 		}
 
-		String outerTypeName = StringUtil.removeLast(typeName, ".Builder");
-
-		int index = outerTypeName.lastIndexOf(".");
-
-		if (index != -1) {
-			outerTypeName = outerTypeName.substring(index + 1);
-		}
-
 		DetailAST parentDetailAST = detailAST;
 
 		while (parentDetailAST.getParent() != null) {
 			parentDetailAST = parentDetailAST.getParent();
 		}
 
-		List<DetailAST> childDetailASTs = getAllChildTokens(
-			parentDetailAST, true, TokenTypes.CLASS_DEF, TokenTypes.ENUM_DEF,
-			TokenTypes.INTERFACE_DEF);
-
-		for (DetailAST childDetailAST : childDetailASTs) {
-			if (!Objects.equals(getName(childDetailAST), outerTypeName)) {
-				continue;
-			}
-
-			return _getBuilderClassDefinitionDetailAST(childDetailAST);
-		}
-
-		return null;
+		return _getQualifiedBuilderClassDefinitionDetailAST(
+			parentDetailAST, typeName);
 	}
 
 	private Set<String> _getChainableMethodNames(
-		DetailAST builderClassDefinitionDetailAST) {
+		DetailAST builderClassDefinitionDetailAST, boolean publicOnly) {
 
 		Set<String> chainableMethodNames = new HashSet<>();
 
@@ -216,6 +193,19 @@ public class BuilderChainingCheck extends BaseCheck {
 			objBlockDetailAST, false, TokenTypes.METHOD_DEF);
 
 		for (DetailAST methodDefinitionDetailAST : methodDefinitionDetailASTs) {
+			if (publicOnly) {
+				DetailAST modifiersDetailAST =
+					methodDefinitionDetailAST.findFirstToken(
+						TokenTypes.MODIFIERS);
+
+				DetailAST publicDetailAST = modifiersDetailAST.findFirstToken(
+					TokenTypes.LITERAL_PUBLIC);
+
+				if (publicDetailAST == null) {
+					continue;
+				}
+			}
+
 			if (_isBuilderTypeName(
 					getTypeName(methodDefinitionDetailAST, false))) {
 
@@ -238,7 +228,8 @@ public class BuilderChainingCheck extends BaseCheck {
 			_getBuilderClassDefinitionDetailAST(detailAST, typeName);
 
 		if (builderClassDefinitionDetailAST != null) {
-			return _getChainableMethodNames(builderClassDefinitionDetailAST);
+			return _getChainableMethodNames(
+				builderClassDefinitionDetailAST, false);
 		}
 
 		String fullyQualifiedTypeName = getFullyQualifiedTypeName(
@@ -248,56 +239,23 @@ public class BuilderChainingCheck extends BaseCheck {
 			return Collections.emptySet();
 		}
 
-		JavaClass javaClass = getJavaClass(
+		DetailAST rootDetailAST = getRootDetailAST(
 			getAbsolutePath(),
 			StringUtil.removeLast(fullyQualifiedTypeName, ".Builder"));
 
-		if (javaClass == null) {
+		if (rootDetailAST == null) {
 			return Collections.emptySet();
 		}
 
-		return _getChainableMethodNames(javaClass);
-	}
+		builderClassDefinitionDetailAST =
+			_getQualifiedBuilderClassDefinitionDetailAST(
+				rootDetailAST, fullyQualifiedTypeName);
 
-	private Set<String> _getChainableMethodNames(JavaClass javaClass) {
-		Set<String> chainableMethodNames = new HashSet<>();
-
-		Set<String> unchainableMethodNames = new HashSet<>();
-
-		for (JavaTerm childJavaTerm : javaClass.getChildJavaTerms()) {
-			if (!(childJavaTerm instanceof JavaClass) ||
-				!Objects.equals(childJavaTerm.getName(), "Builder")) {
-
-				continue;
-			}
-
-			JavaClass builderJavaClass = (JavaClass)childJavaTerm;
-
-			for (JavaTerm builderJavaTerm :
-					builderJavaClass.getChildJavaTerms()) {
-
-				if (!(builderJavaTerm instanceof JavaMethod) ||
-					!builderJavaTerm.isPublic()) {
-
-					continue;
-				}
-
-				JavaMethod javaMethod = (JavaMethod)builderJavaTerm;
-
-				JavaSignature javaSignature = javaMethod.getSignature();
-
-				if (_isBuilderTypeName(javaSignature.getReturnType())) {
-					chainableMethodNames.add(javaMethod.getName());
-				}
-				else {
-					unchainableMethodNames.add(javaMethod.getName());
-				}
-			}
+		if (builderClassDefinitionDetailAST == null) {
+			return Collections.emptySet();
 		}
 
-		chainableMethodNames.removeAll(unchainableMethodNames);
-
-		return chainableMethodNames;
+		return _getChainableMethodNames(builderClassDefinitionDetailAST, true);
 	}
 
 	private String _getNewInstanceTypeName(DetailAST detailAST) {
@@ -324,6 +282,32 @@ public class BuilderChainingCheck extends BaseCheck {
 		}
 
 		return DetailASTUtil.getBaseTypeName(detailAST.getFirstChild());
+	}
+
+	private DetailAST _getQualifiedBuilderClassDefinitionDetailAST(
+		DetailAST rootDetailAST, String typeName) {
+
+		String outerTypeName = StringUtil.removeLast(typeName, ".Builder");
+
+		int index = outerTypeName.lastIndexOf(".");
+
+		if (index != -1) {
+			outerTypeName = outerTypeName.substring(index + 1);
+		}
+
+		List<DetailAST> childDetailASTs = getAllChildTokens(
+			rootDetailAST, true, TokenTypes.CLASS_DEF, TokenTypes.ENUM_DEF,
+			TokenTypes.INTERFACE_DEF);
+
+		for (DetailAST childDetailAST : childDetailASTs) {
+			if (!Objects.equals(getName(childDetailAST), outerTypeName)) {
+				continue;
+			}
+
+			return _getBuilderClassDefinitionDetailAST(childDetailAST);
+		}
+
+		return null;
 	}
 
 	private boolean _hasConditionalExecution(
