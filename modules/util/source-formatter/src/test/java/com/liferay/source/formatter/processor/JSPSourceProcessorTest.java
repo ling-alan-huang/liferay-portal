@@ -150,6 +150,26 @@ public class JSPSourceProcessorTest extends BaseSourceProcessorTestCase {
 	}
 
 	@Test
+	public void testRedundantLoopGuard() throws Exception {
+		test(
+			SourceProcessorTestParameters.create(
+				"RedundantLoopGuard.testjsp"
+			).addExpectedMessage(
+				"Redundant if-statement, as looping over \"keys\" does " +
+					"nothing when it is empty",
+				13
+			).addExpectedMessage(
+				"Redundant if-statement, as looping over \"curKeys\" does " +
+					"nothing when it is empty",
+				22
+			).addExpectedMessage(
+				"Use \"c:if\" tag instead of if-statement", 45
+			).addExpectedMessage(
+				"Use \"c:if\" tag instead of if-statement", 71
+			));
+	}
+
+	@Test
 	public void testSortTagAttributes() throws Exception {
 		test("SortTagAttributes.testjsp");
 	}

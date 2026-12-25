@@ -393,6 +393,11 @@
 			<message key="keyword.reserved" value="Do not use &quot;{0}&quot; to set parameter &quot;{1}&quot;, use &quot;{2}&quot; instead" />
 			<message key="string.cast.unneeded" value="No need to cast parameter to &quot;String&quot; when passing to method &quot;{0}&quot;" />
 		</module>
+		<module name="com.liferay.source.formatter.checkstyle.check.RedundantLoopGuardCheck">
+			<property name="category" value="Styling" />
+			<property name="description" value="Finds if-statements that check whether a collection, map or array is empty only to skip a for-loop over it." />
+			<message key="loop.guard.redundant" value="Redundant if-statement, as looping over &quot;{0}&quot; does nothing when it is empty" />
+		</module>
 		<module name="com.liferay.source.formatter.checkstyle.check.SemiColonCheck">
 			<property name="category" value="Styling" />
 			<property name="description" value="Finds cases of unnecessary semicolon." />

@@ -1,0 +1,81 @@
+<%--
+/**
+ * SPDX-FileCopyrightText: (c) 2026 Liferay, Inc. https://liferay.com
+ * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06
+ */
+--%>
+
+<%@ page import="java.util.List" %>
+
+<%
+List<String> keys = (List<String>)request.getAttribute("keys");
+
+if (!keys.isEmpty()) {
+	for (String key : keys) {
+		out.println(key);
+	}
+}
+
+List<List<String>> keysList = (List<List<String>>)request.getAttribute("keysList");
+
+for (List<String> curKeys : keysList) {
+	if (curKeys.isEmpty()) {
+		continue;
+	}
+
+	for (String key : curKeys) {
+		out.println(key);
+	}
+}
+
+for (List<String> curKeys : keysList) {
+	if (curKeys.isEmpty()) {
+		continue;
+	}
+%>
+
+	<h3>keys</h3>
+
+<%
+	for (String key : curKeys) {
+		out.println(key);
+	}
+}
+
+if (!keys.isEmpty()) {
+%>
+
+	<h3>keys</h3>
+
+<%
+	for (String key : keys) {
+		out.println(key);
+	}
+}
+
+for (List<String> curKeys : keysList) {
+	if (curKeys.isEmpty()) {
+		continue;
+	}
+
+	for (String key : curKeys) {
+		out.println(key);
+	}
+%>
+
+	<hr />
+
+<%
+}
+
+if (!keys.isEmpty()) {
+	for (String key : keys) {
+		out.println(key);
+	}
+%>
+
+	<hr />
+
+<%
+}
+%>

@@ -44,7 +44,11 @@ public class RedundantLoopGuardCheck extends BaseCheck {
 		DetailAST firstChildDetailAST = slistDetailAST.getFirstChild();
 
 		if (firstChildDetailAST.getType() == TokenTypes.LITERAL_FOR) {
-			_checkLoopGuard(detailAST, firstChildDetailAST);
+			if (!hasPrecedingPlaceholder(firstChildDetailAST) &&
+				!hasPrecedingPlaceholder(slistDetailAST.getLastChild())) {
+
+				_checkLoopGuard(detailAST, firstChildDetailAST);
+			}
 
 			return;
 		}
@@ -52,14 +56,17 @@ public class RedundantLoopGuardCheck extends BaseCheck {
 		if (!TokenUtil.isOfType(
 				firstChildDetailAST, TokenTypes.LITERAL_CONTINUE,
 				TokenTypes.LITERAL_RETURN) ||
-			(firstChildDetailAST.getChildCount() != 1)) {
+			(firstChildDetailAST.getChildCount() != 1) ||
+			hasPrecedingPlaceholder(firstChildDetailAST)) {
 
 			return;
 		}
 
 		DetailAST nextSiblingDetailAST = detailAST.getNextSibling();
 
-		if (nextSiblingDetailAST.getType() != TokenTypes.LITERAL_FOR) {
+		if ((nextSiblingDetailAST.getType() != TokenTypes.LITERAL_FOR) ||
+			hasPrecedingPlaceholder(nextSiblingDetailAST)) {
+
 			return;
 		}
 
@@ -137,7 +144,8 @@ public class RedundantLoopGuardCheck extends BaseCheck {
 			DetailAST nextSiblingDetailAST = detailAST.getNextSibling();
 
 			if ((nextSiblingDetailAST == null) ||
-				(nextSiblingDetailAST.getType() != TokenTypes.RCURLY)) {
+				(nextSiblingDetailAST.getType() != TokenTypes.RCURLY) ||
+				hasPrecedingPlaceholder(nextSiblingDetailAST)) {
 
 				return null;
 			}
