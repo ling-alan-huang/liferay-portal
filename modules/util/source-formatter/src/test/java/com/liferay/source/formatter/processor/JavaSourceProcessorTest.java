@@ -1481,6 +1481,8 @@ public class JavaSourceProcessorTest extends BaseSourceProcessorTestCase {
 				message, 131
 			).addExpectedMessage(
 				message, 141
+			).addExpectedMessage(
+				message, 199
 			));
 	}
 
