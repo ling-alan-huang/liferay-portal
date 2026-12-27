@@ -509,7 +509,7 @@ public abstract class BaseSourceProcessor implements SourceProcessor {
 				checker.processFileContents((List<String[]>)object);
 			}
 
-			return checker.getSourceFormatterMessages();
+			return new TreeSet<>(checker.getSourceFormatterMessages());
 		}
 	}
 
