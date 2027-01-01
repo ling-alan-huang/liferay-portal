@@ -17,22 +17,22 @@ public class AuditMessageFactory {
 
 	public AuditMessage getAuditMessage(
 		long groupId, long companyId, long userId, String userName,
-		Date timestamp, JSONObject additionalInfoJSONObject, String className,
-		String classPK, String eventType, String message) {
+		Date timestampDate, JSONObject additionalInfoJSONObject,
+		String className, String classPK, String eventType, String message) {
 
 		return new AuditMessage(
-			groupId, companyId, userId, userName, timestamp,
+			groupId, companyId, userId, userName, timestampDate,
 			additionalInfoJSONObject, className, classPK, eventType, message);
 	}
 
 	public AuditMessage getAuditMessage(
-		long companyId, long userId, String userName, Date timestamp,
+		long companyId, long userId, String userName, Date timestampDate,
 		JSONObject additionalInfoJSONObject, String className, String classPK,
 		String eventType, String message) {
 
 		return new AuditMessage(
-			companyId, userId, userName, timestamp, additionalInfoJSONObject,
-			className, classPK, eventType, message);
+			companyId, userId, userName, timestampDate,
+			additionalInfoJSONObject, className, classPK, eventType, message);
 	}
 
 	public AuditMessage getAuditMessage(

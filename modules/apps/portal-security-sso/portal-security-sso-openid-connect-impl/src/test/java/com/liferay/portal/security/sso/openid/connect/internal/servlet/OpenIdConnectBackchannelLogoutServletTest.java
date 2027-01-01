@@ -181,7 +181,7 @@ public class OpenIdConnectBackchannelLogoutServletTest {
 	private SignedJWT _createSignedJWT(boolean logoutToken, String sessionId)
 		throws Exception {
 
-		Date now = new Date();
+		Date currentDate = new Date();
 
 		JWTClaimsSet.Builder jwtClaimsSetBuilder = new JWTClaimsSet.Builder(
 		).audience(
@@ -189,11 +189,11 @@ public class OpenIdConnectBackchannelLogoutServletTest {
 		).claim(
 			"sid", sessionId
 		).expirationTime(
-			new Date(now.getTime() + 60_000)
+			new Date(currentDate.getTime() + 60_000)
 		).issuer(
 			_ISSUER_URL
 		).issueTime(
-			now
+			currentDate
 		).subject(
 			_SUBJECT
 		);

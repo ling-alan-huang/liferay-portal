@@ -76,7 +76,7 @@ public class NodeMetricResourceImpl extends BaseNodeMetricResourceImpl {
 
 	@Override
 	public Page<NodeMetric> getProcessNodeMetricsPage(
-			Long processId, Boolean completed, Date dateEnd, Date dateStart,
+			Long processId, Boolean completed, Date endDate, Date startDate,
 			String key, String processVersion, Pagination pagination,
 			Sort[] sorts)
 		throws Exception {
@@ -101,7 +101,7 @@ public class NodeMetricResourceImpl extends BaseNodeMetricResourceImpl {
 
 			return Page.of(
 				_getNodeMetrics(
-					GetterUtil.getBoolean(completed), dateEnd, dateStart,
+					GetterUtil.getBoolean(completed), endDate, startDate,
 					_toFieldSort(sorts), nodeMetrics, pagination, processId),
 				pagination, count);
 		}
@@ -110,7 +110,7 @@ public class NodeMetricResourceImpl extends BaseNodeMetricResourceImpl {
 	}
 
 	private BooleanQuery _createBooleanQuery(
-		boolean completed, Date dateEnd, Date dateStart, long processId,
+		boolean completed, Date endDate, Date startDate, long processId,
 		Set<String> taskNames) {
 
 		BooleanQuery filterBooleanQuery = QueriesUtil.booleanQuery();
@@ -126,7 +126,7 @@ public class NodeMetricResourceImpl extends BaseNodeMetricResourceImpl {
 					WorkflowMetricsIndexNameConstants.SUFFIX_SLA_TASK_RESULT));
 		slaTaskResultsBooleanQuery.addMustQueryClauses(
 			_createSLATaskResultsBooleanQuery(
-				completed, dateEnd, dateStart, processId, taskNames));
+				completed, endDate, startDate, processId, taskNames));
 
 		BooleanQuery tasksBooleanQuery = QueriesUtil.booleanQuery();
 
@@ -137,7 +137,7 @@ public class NodeMetricResourceImpl extends BaseNodeMetricResourceImpl {
 					WorkflowMetricsIndexNameConstants.SUFFIX_TASK));
 		tasksBooleanQuery.addMustQueryClauses(
 			_createTasksBooleanQuery(
-				completed, dateEnd, dateStart, processId, taskNames));
+				completed, endDate, startDate, processId, taskNames));
 
 		return filterBooleanQuery.addFilterQueryClauses(
 			booleanQuery.addShouldQueryClauses(
@@ -167,7 +167,7 @@ public class NodeMetricResourceImpl extends BaseNodeMetricResourceImpl {
 	}
 
 	private BooleanQuery _createCompletionDateBooleanQuery(
-		Date dateEnd, Date dateStart) {
+		Date endDate, Date startDate) {
 
 		BooleanQuery shouldBooleanQuery = QueriesUtil.booleanQuery();
 
@@ -177,8 +177,8 @@ public class NodeMetricResourceImpl extends BaseNodeMetricResourceImpl {
 			mustBooleanQuery.addMustQueryClauses(
 				QueriesUtil.rangeTerm(
 					"completionDate", true, true,
-					_resourceHelper.getDate(dateStart),
-					_resourceHelper.getDate(dateEnd)),
+					_resourceHelper.getDate(startDate),
+					_resourceHelper.getDate(endDate)),
 				QueriesUtil.term("instanceCompleted", true)),
 			QueriesUtil.term("slaDefinitionId", 0));
 	}
@@ -243,15 +243,15 @@ public class NodeMetricResourceImpl extends BaseNodeMetricResourceImpl {
 	}
 
 	private BooleanQuery _createSLATaskResultsBooleanQuery(
-		boolean completed, Date dateEnd, Date dateStart, long processId,
+		boolean completed, Date endDate, Date startDate, long processId,
 		Set<String> taskNames) {
 
 		BooleanQuery booleanQuery = QueriesUtil.booleanQuery();
 
 		if (completed) {
-			if ((dateEnd != null) && (dateStart != null)) {
+			if ((endDate != null) && (startDate != null)) {
 				booleanQuery.addMustQueryClauses(
-					_createCompletionDateBooleanQuery(dateEnd, dateStart));
+					_createCompletionDateBooleanQuery(endDate, startDate));
 			}
 		}
 		else {
@@ -274,19 +274,19 @@ public class NodeMetricResourceImpl extends BaseNodeMetricResourceImpl {
 	}
 
 	private BooleanQuery _createTasksBooleanQuery(
-		boolean completed, Date dateEnd, Date dateStart, long processId,
+		boolean completed, Date endDate, Date startDate, long processId,
 		Set<String> taskNames) {
 
 		BooleanQuery booleanQuery = QueriesUtil.booleanQuery();
 
 		booleanQuery.addMustNotQueryClauses(QueriesUtil.term("taskId", "0"));
 
-		if (completed && (dateEnd != null) && (dateStart != null)) {
+		if (completed && (endDate != null) && (startDate != null)) {
 			booleanQuery.addMustQueryClauses(
 				QueriesUtil.rangeTerm(
 					"completionDate", true, true,
-					_resourceHelper.getDate(dateStart),
-					_resourceHelper.getDate(dateEnd)));
+					_resourceHelper.getDate(startDate),
+					_resourceHelper.getDate(endDate)));
 		}
 
 		if (!taskNames.isEmpty()) {
@@ -356,7 +356,7 @@ public class NodeMetricResourceImpl extends BaseNodeMetricResourceImpl {
 	}
 
 	private Collection<NodeMetric> _getNodeMetrics(
-		boolean completed, Date dateEnd, Date dateStart, FieldSort fieldSort,
+		boolean completed, Date endDate, Date startDate, FieldSort fieldSort,
 		Map<String, NodeMetric> nodeMetrics, Pagination pagination,
 		long processId) {
 
@@ -424,7 +424,7 @@ public class NodeMetricResourceImpl extends BaseNodeMetricResourceImpl {
 				WorkflowMetricsIndexNameConstants.SUFFIX_SLA_TASK_RESULT);
 		searchSearchRequest.setQuery(
 			_createBooleanQuery(
-				completed, dateEnd, dateStart, processId,
+				completed, endDate, startDate, processId,
 				nodeMetrics.keySet()));
 
 		SearchSearchResponse searchSearchResponse =

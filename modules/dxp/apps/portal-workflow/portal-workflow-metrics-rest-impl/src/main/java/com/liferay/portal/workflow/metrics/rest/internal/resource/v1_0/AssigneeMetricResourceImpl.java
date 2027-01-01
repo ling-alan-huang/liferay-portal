@@ -138,7 +138,7 @@ public class AssigneeMetricResourceImpl extends BaseAssigneeMetricResourceImpl {
 	}
 
 	private BooleanQuery _createBooleanQuery(
-		boolean completed, Date dateEnd, Date dateStart, Long[] instanceIds,
+		boolean completed, Date endDate, Date startDate, Long[] instanceIds,
 		long processId, String[] taskNames, Set<Long> userIds) {
 
 		BooleanQuery booleanQuery = QueriesUtil.booleanQuery();
@@ -154,7 +154,7 @@ public class AssigneeMetricResourceImpl extends BaseAssigneeMetricResourceImpl {
 					WorkflowMetricsIndexNameConstants.SUFFIX_SLA_TASK_RESULT));
 		slaTaskResultsBooleanQuery.addMustQueryClauses(
 			_createSLATaskResultsBooleanQuery(
-				completed, dateEnd, dateStart, instanceIds, processId,
+				completed, endDate, startDate, instanceIds, processId,
 				taskNames, userIds));
 
 		BooleanQuery tasksBooleanQuery = QueriesUtil.booleanQuery();
@@ -166,7 +166,7 @@ public class AssigneeMetricResourceImpl extends BaseAssigneeMetricResourceImpl {
 					WorkflowMetricsIndexNameConstants.SUFFIX_TASK));
 		tasksBooleanQuery.addMustQueryClauses(
 			_createTasksBooleanQuery(
-				completed, dateEnd, dateStart, instanceIds, processId,
+				completed, endDate, startDate, instanceIds, processId,
 				taskNames, userIds));
 
 		return booleanQuery.addShouldQueryClauses(
@@ -224,15 +224,15 @@ public class AssigneeMetricResourceImpl extends BaseAssigneeMetricResourceImpl {
 	}
 
 	private BooleanQuery _createCompletionDateBooleanQuery(
-		Date dateEnd, Date dateStart) {
+		Date endDate, Date startDate) {
 
 		BooleanQuery booleanQuery = QueriesUtil.booleanQuery();
 
 		return booleanQuery.addShouldQueryClauses(
 			QueriesUtil.rangeTerm(
 				"completionDate", true, true,
-				_resourceHelper.getDate(dateStart),
-				_resourceHelper.getDate(dateEnd)),
+				_resourceHelper.getDate(startDate),
+				_resourceHelper.getDate(endDate)),
 			QueriesUtil.term("slaDefinitionId", 0));
 	}
 
@@ -250,7 +250,7 @@ public class AssigneeMetricResourceImpl extends BaseAssigneeMetricResourceImpl {
 	}
 
 	private BooleanQuery _createSLATaskResultsBooleanQuery(
-		boolean completed, Date dateEnd, Date dateStart, Long[] instanceIds,
+		boolean completed, Date endDate, Date startDate, Long[] instanceIds,
 		long processId, String[] taskNames, Set<Long> userIds) {
 
 		BooleanQuery booleanQuery = QueriesUtil.booleanQuery();
@@ -258,9 +258,9 @@ public class AssigneeMetricResourceImpl extends BaseAssigneeMetricResourceImpl {
 		booleanQuery.addMustNotQueryClauses(QueriesUtil.term("instanceId", 0));
 
 		if (completed) {
-			if ((dateEnd != null) && (dateStart != null)) {
+			if ((endDate != null) && (startDate != null)) {
 				booleanQuery.addMustQueryClauses(
-					_createCompletionDateBooleanQuery(dateEnd, dateStart));
+					_createCompletionDateBooleanQuery(endDate, startDate));
 			}
 		}
 		else {
@@ -282,19 +282,19 @@ public class AssigneeMetricResourceImpl extends BaseAssigneeMetricResourceImpl {
 	}
 
 	private BooleanQuery _createTasksBooleanQuery(
-		boolean completed, Date dateEnd, Date dateStart, Long[] instanceIds,
+		boolean completed, Date endDate, Date startDate, Long[] instanceIds,
 		long processId, String[] taskNames, Set<Long> userIds) {
 
 		BooleanQuery booleanQuery = QueriesUtil.booleanQuery();
 
 		booleanQuery.addMustNotQueryClauses(QueriesUtil.term("taskId", "0"));
 
-		if (completed && (dateEnd != null) && (dateStart != null)) {
+		if (completed && (endDate != null) && (startDate != null)) {
 			booleanQuery.addMustQueryClauses(
 				QueriesUtil.rangeTerm(
 					"completionDate", true, true,
-					_resourceHelper.getDate(dateStart),
-					_resourceHelper.getDate(dateEnd)));
+					_resourceHelper.getDate(startDate),
+					_resourceHelper.getDate(endDate)));
 		}
 
 		booleanQuery.addMustQueryClauses(
@@ -313,7 +313,7 @@ public class AssigneeMetricResourceImpl extends BaseAssigneeMetricResourceImpl {
 	}
 
 	private List<AssigneeMetric> _getAssigneeMetrics(
-			boolean completed, Date dateEnd, Date dateStart, Long[] instanceIds,
+			boolean completed, Date endDate, Date startDate, Long[] instanceIds,
 			FieldSort fieldSort, Pagination pagination, Long processId,
 			String[] taskNames, Set<Long> userIds)
 		throws Exception {
@@ -368,7 +368,7 @@ public class AssigneeMetricResourceImpl extends BaseAssigneeMetricResourceImpl {
 				WorkflowMetricsIndexNameConstants.SUFFIX_TASK);
 		searchSearchRequest.setQuery(
 			_createBooleanQuery(
-				completed, dateEnd, dateStart, instanceIds, processId,
+				completed, endDate, startDate, instanceIds, processId,
 				taskNames, userIds));
 
 		SearchSearchResponse searchSearchResponse =
@@ -385,7 +385,7 @@ public class AssigneeMetricResourceImpl extends BaseAssigneeMetricResourceImpl {
 	}
 
 	private long _getAssigneeMetricsCount(
-			boolean completed, Date dateEnd, Date dateStart, Long[] instanceIds,
+			boolean completed, Date endDate, Date startDate, Long[] instanceIds,
 			long processId, String[] taskNames, Set<Long> userIds)
 		throws Exception {
 
@@ -399,7 +399,7 @@ public class AssigneeMetricResourceImpl extends BaseAssigneeMetricResourceImpl {
 				WorkflowMetricsIndexNameConstants.SUFFIX_TASK);
 		searchSearchRequest.setQuery(
 			_createTasksBooleanQuery(
-				completed, dateEnd, dateStart, instanceIds, processId,
+				completed, endDate, startDate, instanceIds, processId,
 				taskNames, userIds));
 
 		SearchSearchResponse searchSearchResponse =

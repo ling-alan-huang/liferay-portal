@@ -203,10 +203,10 @@ public class PortletTransactionManager implements PlatformTransactionManager {
 			templateSessionHolder.isSynchronizedWithTransaction());
 
 		if (templateSessionHolder.hasTimeout()) {
-			Date deadline = templateSessionHolder.getDeadline();
+			Date deadlineDate = templateSessionHolder.getDeadline();
 
 			sessionHolder.setTimeoutInMillis(
-				deadline.getTime() - System.currentTimeMillis());
+				deadlineDate.getTime() - System.currentTimeMillis());
 		}
 
 		sessionHolder.setTransaction(templateSessionHolder.getTransaction());

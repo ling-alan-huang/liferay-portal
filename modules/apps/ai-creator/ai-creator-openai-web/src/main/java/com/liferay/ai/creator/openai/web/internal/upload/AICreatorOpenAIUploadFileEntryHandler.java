@@ -97,7 +97,7 @@ public class AICreatorOpenAIUploadFileEntryHandler
 				ParamUtil.getLong(portletRequest, "folderId"),
 				DLFolderConstants.DEFAULT_PARENT_FOLDER_ID);
 
-			Date now = new Date();
+			Date currentDate = new Date();
 
 			String mimeType = URLConnection.guessContentTypeFromStream(
 				inputStream);
@@ -113,7 +113,7 @@ public class AICreatorOpenAIUploadFileEntryHandler
 			}
 
 			String title = StringBundler.concat(
-				"AI-image-", now.getTime(), extension);
+				"AI-image-", currentDate.getTime(), extension);
 
 			file = FileUtil.createTempFile(inputStream);
 

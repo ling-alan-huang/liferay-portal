@@ -33,13 +33,14 @@ public class CommerceMLForecastAlertEntryLocalServiceImpl
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public CommerceMLForecastAlertEntry addOrUpdateCommerceMLForecastAlertEntry(
-			long companyId, long userId, long commerceAccountId, Date timestamp,
-			float actual, float forecast, float relativeChange)
+			long companyId, long userId, long commerceAccountId,
+			Date timestampDate, float actual, float forecast,
+			float relativeChange)
 		throws PortalException {
 
 		CommerceMLForecastAlertEntry commerceMLForecastAlertEntry =
 			commerceMLForecastAlertEntryPersistence.fetchByC_C_T(
-				companyId, commerceAccountId, timestamp);
+				companyId, commerceAccountId, timestampDate);
 
 		if (commerceMLForecastAlertEntry == null) {
 			long commerceMLForecastAlertEntryId =
@@ -59,7 +60,7 @@ public class CommerceMLForecastAlertEntryLocalServiceImpl
 			commerceMLForecastAlertEntry.setCreateDate(new Date());
 			commerceMLForecastAlertEntry.setCommerceAccountId(
 				commerceAccountId);
-			commerceMLForecastAlertEntry.setTimestamp(timestamp);
+			commerceMLForecastAlertEntry.setTimestamp(timestampDate);
 		}
 
 		commerceMLForecastAlertEntry.setModifiedDate(new Date());

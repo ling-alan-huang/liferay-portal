@@ -1097,21 +1097,21 @@ public class StructuredContentResourceImpl
 		if (!neverExpire) {
 			Date date = new Date();
 
-			Date dateExpired = structuredContent.getDateExpired();
+			Date expirationDate = structuredContent.getDateExpired();
 
-			if ((dateExpired == null) && (journalArticle != null)) {
-				dateExpired = journalArticle.getExpirationDate();
+			if ((expirationDate == null) && (journalArticle != null)) {
+				expirationDate = journalArticle.getExpirationDate();
 			}
 
-			if (dateExpired == null) {
-				dateExpired = new Date(date.getTime() + Time.YEAR);
+			if (expirationDate == null) {
+				expirationDate = new Date(date.getTime() + Time.YEAR);
 			}
 
-			if (dateExpired.after(date)) {
+			if (expirationDate.after(date)) {
 				Calendar expirationCal = CalendarFactoryUtil.getCalendar(
 					contextUser.getTimeZone());
 
-				expirationCal.setTime(dateExpired);
+				expirationCal.setTime(expirationDate);
 
 				expirationDateMonth = expirationCal.get(Calendar.MONTH);
 				expirationDateDay = expirationCal.get(Calendar.DATE);

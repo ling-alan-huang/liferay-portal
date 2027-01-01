@@ -76,8 +76,8 @@ public class LayoutsRemotePublisherRequest
 	}
 
 	@Override
-	public Date getScheduledFireTime() {
-		return _scheduledFireTime;
+	public Date getScheduledFireDate() {
+		return _scheduledFireDate;
 	}
 
 	@Override
@@ -154,8 +154,8 @@ public class LayoutsRemotePublisherRequest
 	}
 
 	@Override
-	public void setScheduledFireTime(Date scheduledFireTime) {
-		_scheduledFireTime = scheduledFireTime;
+	public void setScheduledFireDate(Date scheduledFireDate) {
+		_scheduledFireDate = scheduledFireDate;
 	}
 
 	public void setSecureConnection(boolean secureConnection) {
@@ -189,7 +189,7 @@ public class LayoutsRemotePublisherRequest
 	private String _remotePathContext;
 	private int _remotePort;
 	private boolean _remotePrivateLayout;
-	private Date _scheduledFireTime;
+	private Date _scheduledFireDate;
 	private boolean _secureConnection;
 	private long _sourceGroupId;
 	private Date _startDate;

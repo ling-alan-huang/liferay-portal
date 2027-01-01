@@ -20,8 +20,8 @@ public class IndividualSegmentMembershipChangeDTOConverterTest {
 
 	@Test
 	public void testToDTO() {
-		Date dateChanged = RandomTestUtil.nextDate();
-		Date dateFirst = RandomTestUtil.nextDate();
+		Date changedDate = RandomTestUtil.nextDate();
+		Date firstDate = RandomTestUtil.nextDate();
 		String id = RandomTestUtil.randomString();
 		String individualEmail = RandomTestUtil.randomString();
 		String individualId = RandomTestUtil.randomString();
@@ -30,13 +30,13 @@ public class IndividualSegmentMembershipChangeDTOConverterTest {
 
 		IndividualSegmentMembershipChange individualSegmentMembershipChange =
 			_toDTO(
-				dateChanged, dateFirst, id, individualEmail, individualId,
+				changedDate, firstDate, id, individualEmail, individualId,
 				individualName, individualSegmentId);
 
 		Assert.assertEquals(
-			dateChanged, individualSegmentMembershipChange.getDateChanged());
+			changedDate, individualSegmentMembershipChange.getDateChanged());
 		Assert.assertEquals(
-			dateFirst, individualSegmentMembershipChange.getDateFirst());
+			firstDate, individualSegmentMembershipChange.getDateFirst());
 		Assert.assertEquals(id, individualSegmentMembershipChange.getId());
 		Assert.assertEquals(
 			individualEmail,
@@ -56,7 +56,7 @@ public class IndividualSegmentMembershipChangeDTOConverterTest {
 	}
 
 	private IndividualSegmentMembershipChange _toDTO(
-		Date dateChanged, Date dateFirst, String id, String individualEmail,
+		Date changedDate, Date firstDate, String id, String individualEmail,
 		String individualId, String individualName,
 		String individualSegmentId) {
 
@@ -66,8 +66,8 @@ public class IndividualSegmentMembershipChangeDTOConverterTest {
 					new com.liferay.osb.faro.engine.client.model.
 						IndividualSegmentMembershipChange();
 
-		individualSegmentMembershipChange.setDateChanged(dateChanged);
-		individualSegmentMembershipChange.setDateFirst(dateFirst);
+		individualSegmentMembershipChange.setDateChanged(changedDate);
+		individualSegmentMembershipChange.setDateFirst(firstDate);
 		individualSegmentMembershipChange.setId(id);
 		individualSegmentMembershipChange.setIndividualEmail(individualEmail);
 		individualSegmentMembershipChange.setIndividualId(individualId);

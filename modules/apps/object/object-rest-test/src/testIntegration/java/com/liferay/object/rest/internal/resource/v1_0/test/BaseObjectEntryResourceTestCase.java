@@ -399,8 +399,8 @@ public abstract class BaseObjectEntryResourceTestCase {
 		);
 		boolean randomBoolean = RandomTestUtil.randomBoolean();
 		Date randomDate = RandomTestUtil.nextDate();
-		Date randomDateTimeInput = RandomTestUtil.nextDate();
-		Date randomDateTimeUTC = RandomTestUtil.nextDate();
+		Date randomInputDate = RandomTestUtil.nextDate();
+		Date randomUTCDate = RandomTestUtil.nextDate();
 		String randomExternalReferenceCode = RandomTestUtil.randomString();
 		float randomFloat = RandomTestUtil.randomFloat();
 		int randomInt = RandomTestUtil.randomInt();
@@ -413,9 +413,9 @@ public abstract class BaseObjectEntryResourceTestCase {
 
 		JSONObject jsonObject = HTTPTestUtil.invokeToJSONObject(
 			_createObjectEntryJSONObject(
-				randomBigDecimal, randomBoolean, randomDate,
-				randomDateTimeInput, randomDateTimeUTC, randomFloat, randomInt,
-				randomLong, randomLongText, randomRichText, randomText
+				randomBigDecimal, randomBoolean, randomDate, randomInputDate,
+				randomUTCDate, randomFloat, randomInt, randomLong,
+				randomLongText, randomRichText, randomText
 			).put(
 				objectRelationship1ERCObjectFieldName,
 				parentObjectEntry1.getExternalReferenceCode()
@@ -430,9 +430,9 @@ public abstract class BaseObjectEntryResourceTestCase {
 			getEndpoint(childObjectDefinition, scopeKey), Http.Method.POST);
 
 		JSONObject expectedJSONObject = _createExpectedObjectEntryJSONObject(
-			randomBigDecimal, randomBoolean, randomDate, randomDateTimeInput,
-			randomDateTimeUTC, randomFloat, randomInt, randomLong,
-			randomLongText, randomRichText, randomText
+			randomBigDecimal, randomBoolean, randomDate, randomInputDate,
+			randomUTCDate, randomFloat, randomInt, randomLong, randomLongText,
+			randomRichText, randomText
 		).put(
 			objectRelationship1ERCObjectFieldName,
 			parentObjectEntry1.getExternalReferenceCode()
@@ -671,8 +671,8 @@ public abstract class BaseObjectEntryResourceTestCase {
 		);
 		boolean randomBoolean = RandomTestUtil.randomBoolean();
 		Date randomDate = RandomTestUtil.nextDate();
-		Date randomDateTimeInput = RandomTestUtil.nextDate();
-		Date randomDateTimeUTC = RandomTestUtil.nextDate();
+		Date randomInputDate = RandomTestUtil.nextDate();
+		Date randomUTCDate = RandomTestUtil.nextDate();
 		String randomExternalReferenceCode = RandomTestUtil.randomString();
 		float randomFloat = RandomTestUtil.randomFloat();
 		int randomInt = RandomTestUtil.randomInt();
@@ -685,9 +685,9 @@ public abstract class BaseObjectEntryResourceTestCase {
 
 		JSONObject jsonObject = HTTPTestUtil.invokeToJSONObject(
 			_createObjectEntryJSONObject(
-				randomBigDecimal, randomBoolean, randomDate,
-				randomDateTimeInput, randomDateTimeUTC, randomFloat, randomInt,
-				randomLong, randomLongText, randomRichText, randomText
+				randomBigDecimal, randomBoolean, randomDate, randomInputDate,
+				randomUTCDate, randomFloat, randomInt, randomLong,
+				randomLongText, randomRichText, randomText
 			).put(
 				objectRelationship1ERCObjectFieldName,
 				parentObjectEntry1.getExternalReferenceCode()
@@ -758,9 +758,9 @@ public abstract class BaseObjectEntryResourceTestCase {
 
 		JSONAssert.assertEquals(
 			_createExpectedObjectEntryJSONObject(
-				randomBigDecimal, randomBoolean, randomDate,
-				randomDateTimeInput, randomDateTimeUTC, randomFloat, randomInt,
-				randomLong, randomLongText, randomRichText, randomText
+				randomBigDecimal, randomBoolean, randomDate, randomInputDate,
+				randomUTCDate, randomFloat, randomInt, randomLong,
+				randomLongText, randomRichText, randomText
 			).put(
 				objectRelationship1ERCObjectFieldName,
 				parentObjectEntry1.getExternalReferenceCode()
@@ -779,9 +779,8 @@ public abstract class BaseObjectEntryResourceTestCase {
 			HTTPTestUtil.invokeToJSONObject(
 				_createObjectEntryJSONObject(
 					randomBigDecimal, randomBoolean, randomDate,
-					randomDateTimeInput, randomDateTimeUTC, randomFloat,
-					randomInt, randomLong, randomLongText, randomRichText,
-					randomText
+					randomInputDate, randomUTCDate, randomFloat, randomInt,
+					randomLong, randomLongText, randomRichText, randomText
 				).put(
 					objectRelationship1ERCObjectFieldName,
 					parentObjectEntry2.getExternalReferenceCode()
@@ -1642,7 +1641,7 @@ public abstract class BaseObjectEntryResourceTestCase {
 
 	private JSONObject _createExpectedObjectEntryJSONObject(
 		BigDecimal randomBigDecimal, boolean randomBoolean, Date randomDate,
-		Date randomDateTimeInput, Date randomDateTimeUTC, float randomFloat,
+		Date randomInputDate, Date randomUTCDate, float randomFloat,
 		int randomInt, long randomLong, String randomLongText,
 		String randomRichText, String randomText) {
 
@@ -1655,11 +1654,10 @@ public abstract class BaseObjectEntryResourceTestCase {
 			dateFormat.format(randomDate) + "T00:00:00.000Z"
 		).put(
 			OBJECT_FIELD_NAME_DATE_TIME_INPUT,
-			StringUtil.removeLast(
-				dateTimeFormat.format(randomDateTimeInput), "Z")
+			StringUtil.removeLast(dateTimeFormat.format(randomInputDate), "Z")
 		).put(
 			OBJECT_FIELD_NAME_DATE_TIME_UTC,
-			dateTimeFormat.format(randomDateTimeUTC)
+			dateTimeFormat.format(randomUTCDate)
 		).put(
 			OBJECT_FIELD_NAME_DECIMAL, randomFloat
 		).put(
@@ -1760,7 +1758,7 @@ public abstract class BaseObjectEntryResourceTestCase {
 
 	private JSONObject _createObjectEntryJSONObject(
 		BigDecimal randomBigDecimal, boolean randomBoolean, Date randomDate,
-		Date randomDateTimeInput, Date randomDateTimeUTC, float randomFloat,
+		Date randomInputDate, Date randomUTCDate, float randomFloat,
 		int randomInt, long randomLong, String randomLongText,
 		String randomRichText, String randomText) {
 
@@ -1772,10 +1770,10 @@ public abstract class BaseObjectEntryResourceTestCase {
 			OBJECT_FIELD_NAME_DATE, dateFormat.format(randomDate)
 		).put(
 			OBJECT_FIELD_NAME_DATE_TIME_INPUT,
-			dateTimeFormat.format(randomDateTimeInput)
+			dateTimeFormat.format(randomInputDate)
 		).put(
 			OBJECT_FIELD_NAME_DATE_TIME_UTC,
-			dateTimeFormat.format(randomDateTimeUTC)
+			dateTimeFormat.format(randomUTCDate)
 		).put(
 			OBJECT_FIELD_NAME_DECIMAL, randomFloat
 		).put(

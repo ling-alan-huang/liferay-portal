@@ -188,13 +188,13 @@ public class OpenIdConnectPortalCatapultHeaderContributor
 
 			JWTClaimsSet jwtClaimsSet = jwt.getJWTClaimsSet();
 
-			Date expirationTime = jwtClaimsSet.getExpirationTime();
+			Date expirationDate = jwtClaimsSet.getExpirationTime();
 
-			if (expirationTime == null) {
+			if (expirationDate == null) {
 				return false;
 			}
 
-			return expirationTime.after(
+			return expirationDate.after(
 				new Date(
 					System.currentTimeMillis() + _TOKEN_EXPIRATION_OFFSET));
 		}

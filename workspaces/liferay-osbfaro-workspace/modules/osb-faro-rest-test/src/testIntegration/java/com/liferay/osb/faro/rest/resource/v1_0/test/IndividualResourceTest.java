@@ -141,8 +141,8 @@ public class IndividualResourceTest extends BaseIndividualResourceTestCase {
 
 		Individual individual = randomIndividual();
 
-		Date dateCreated = individual.getDateCreated();
-		Date dateModified = individual.getDateModified();
+		Date createDate = individual.getDateCreated();
+		Date modifiedDate = individual.getDateModified();
 
 		_contactsEngineHttpServer.addJSON(
 			individual.getId(),
@@ -153,9 +153,9 @@ public class IndividualResourceTest extends BaseIndividualResourceTestCase {
 			).put(
 				"activityStatus", individual.getActivityStatus()
 			).put(
-				"dateCreated", dateCreated.getTime()
+				"dateCreated", createDate.getTime()
 			).put(
-				"dateModified", dateModified.getTime()
+				"dateModified", modifiedDate.getTime()
 			).put(
 				"id", individual.getId()
 			).put(

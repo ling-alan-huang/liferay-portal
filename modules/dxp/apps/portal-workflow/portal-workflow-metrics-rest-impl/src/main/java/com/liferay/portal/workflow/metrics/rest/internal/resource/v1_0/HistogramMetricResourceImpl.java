@@ -54,7 +54,7 @@ public class HistogramMetricResourceImpl
 
 	@Override
 	public HistogramMetric getProcessHistogramMetric(
-			Long processId, Date dateEnd, Date dateStart, String unit)
+			Long processId, Date endDate, Date startDate, String unit)
 		throws Exception {
 
 		HistogramMetric histogramMetric = new HistogramMetric();
@@ -62,9 +62,9 @@ public class HistogramMetricResourceImpl
 		SearchSearchRequest searchSearchRequest = new SearchSearchRequest();
 
 		LocalDateTime endLocalDateTime = LocalDateTime.ofInstant(
-			dateEnd.toInstant(), ZoneId.of(contextUser.getTimeZoneId()));
+			endDate.toInstant(), ZoneId.of(contextUser.getTimeZoneId()));
 		LocalDateTime startLocalDateTime = LocalDateTime.ofInstant(
-			dateStart.toInstant(), ZoneId.of(contextUser.getTimeZoneId()));
+			startDate.toInstant(), ZoneId.of(contextUser.getTimeZoneId()));
 
 		DateRangeAggregation dateRangeAggregation = _createDateRangeAggregation(
 			endLocalDateTime, startLocalDateTime);
@@ -124,7 +124,7 @@ public class HistogramMetricResourceImpl
 			() -> _getMetricValue(
 				bucket, histograms,
 				TimeUnit.DAYS.convert(
-					dateEnd.getTime() - dateStart.getTime(),
+					endDate.getTime() - startDate.getTime(),
 					TimeUnit.MILLISECONDS),
 				unit));
 

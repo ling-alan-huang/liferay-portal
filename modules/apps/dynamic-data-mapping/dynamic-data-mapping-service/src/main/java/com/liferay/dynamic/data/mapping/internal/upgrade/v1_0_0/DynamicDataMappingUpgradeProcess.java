@@ -2159,9 +2159,9 @@ public class DynamicDataMappingUpgradeProcess extends UpgradeProcess {
 						continue;
 					}
 
-					Date dateValue = new Date(GetterUtil.getLong(valueString));
+					Date date = new Date(GetterUtil.getLong(valueString));
 
-					value.addString(locale, _dateFormat.format(dateValue));
+					value.addString(locale, _dateFormat.format(date));
 				}
 			}
 		}

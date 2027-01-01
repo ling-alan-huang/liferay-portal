@@ -89,11 +89,11 @@ public class OpenIdConnectPortalCatapultHeaderContributorTest {
 		Assert.assertNull(_getUpstreamIdToken(_LOCATION));
 	}
 
-	private static String _createIdToken(Date expirationTime) {
+	private static String _createIdToken(Date expirationDate) {
 		PlainJWT plainJWT = new PlainJWT(
 			new JWTClaimsSet.Builder(
 			).expirationTime(
-				expirationTime
+				expirationDate
 			).build());
 
 		return plainJWT.serialize();

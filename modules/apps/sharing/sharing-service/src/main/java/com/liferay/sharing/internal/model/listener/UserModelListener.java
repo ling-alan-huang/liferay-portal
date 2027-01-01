@@ -59,7 +59,7 @@ public class UserModelListener extends BaseModelListener<User> {
 	}
 
 	private void _updateSharingEntries(User user) {
-		Date now = new Date();
+		Date currentDate = new Date();
 
 		List<Ticket> tickets = _ticketLocalService.getTickets(
 			user.getCompanyId(), TicketConstants.TYPE_INVITE_COLLABORATOR,
@@ -68,7 +68,9 @@ public class UserModelListener extends BaseModelListener<User> {
 		for (Ticket ticket : tickets) {
 			Date expirationDate = ticket.getExpirationDate();
 
-			if ((expirationDate != null) && !expirationDate.after(now)) {
+			if ((expirationDate != null) &&
+				!expirationDate.after(currentDate)) {
+
 				continue;
 			}
 

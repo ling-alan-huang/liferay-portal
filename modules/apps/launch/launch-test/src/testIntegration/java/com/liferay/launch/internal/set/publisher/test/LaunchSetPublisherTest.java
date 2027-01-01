@@ -461,11 +461,11 @@ public class LaunchSetPublisherTest {
 
 		Map<String, Serializable> values = launchSetObjectEntry.getValues();
 
-		Date scheduledDateValue = (Date)values.get("scheduledDate");
+		Date objectEntryScheduledDate = (Date)values.get("scheduledDate");
 
 		if (expectedDate == null) {
 			Assert.assertNull(scheduledDate);
-			Assert.assertNull(scheduledDateValue);
+			Assert.assertNull(objectEntryScheduledDate);
 
 			return;
 		}
@@ -473,7 +473,7 @@ public class LaunchSetPublisherTest {
 		Assert.assertEquals(expectedDate, scheduledDate);
 		Assert.assertEquals(
 			expectedDate.getTime() / Time.SECOND,
-			scheduledDateValue.getTime() / Time.SECOND);
+			objectEntryScheduledDate.getTime() / Time.SECOND);
 	}
 
 	private List<BackgroundTask> _getBackgroundTasks(long launchSetId) {

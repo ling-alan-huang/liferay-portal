@@ -1826,8 +1826,8 @@ public class LiferayOAuthDataProvider
 		return userSubject;
 	}
 
-	private long _toCXFTime(Date dateCreated) {
-		return dateCreated.getTime() / 1000;
+	private long _toCXFTime(Date createDate) {
+		return createDate.getTime() / 1000;
 	}
 
 	private Date _toDate(long issuedAt) {

@@ -39,13 +39,13 @@ public class CommerceMLForecastAlertEntryLocalServiceTest {
 	@TestInfo("LPD-121326")
 	public void testAddOrUpdateCommerceMLForecastAlertEntry() throws Exception {
 		long commerceAccountId = RandomTestUtil.randomLong();
-		Date timestamp = new Date();
+		Date timestampDate = new Date();
 
 		CommerceMLForecastAlertEntry commerceMLForecastAlertEntry1 =
 			_commerceMLForecastAlertEntryLocalService.
 				addOrUpdateCommerceMLForecastAlertEntry(
 					TestPropsValues.getCompanyId(), TestPropsValues.getUserId(),
-					commerceAccountId, timestamp, 1, 2, -0.5F);
+					commerceAccountId, timestampDate, 1, 2, -0.5F);
 
 		Assert.assertEquals(1, commerceMLForecastAlertEntry1.getActual(), 0);
 		Assert.assertEquals(
@@ -62,7 +62,7 @@ public class CommerceMLForecastAlertEntryLocalServiceTest {
 			_commerceMLForecastAlertEntryLocalService.
 				addOrUpdateCommerceMLForecastAlertEntry(
 					TestPropsValues.getCompanyId(), TestPropsValues.getUserId(),
-					commerceAccountId, timestamp, 3, 4, 0.5F);
+					commerceAccountId, timestampDate, 3, 4, 0.5F);
 
 		Assert.assertEquals(3, commerceMLForecastAlertEntry2.getActual(), 0);
 		Assert.assertEquals(

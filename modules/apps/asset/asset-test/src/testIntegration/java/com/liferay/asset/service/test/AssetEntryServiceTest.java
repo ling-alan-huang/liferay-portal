@@ -414,16 +414,16 @@ public class AssetEntryServiceTest {
 
 		calendar.add(Calendar.DAY_OF_MONTH, -1);
 
-		Date yesterday = calendar.getTime();
+		Date yesterdayDate = calendar.getTime();
 
 		calendar.add(Calendar.DAY_OF_MONTH, -2);
 
-		Date dayBeforeYesterday = calendar.getTime();
+		Date dayBeforeYesterdayDate = calendar.getTime();
 
 		long classNameId = _portal.getClassNameId(AssetEntry.class);
 
 		AssetEntry assetEntry1 = AssetTestUtil.addAssetEntry(
-			_group.getGroupId(), dayBeforeYesterday);
+			_group.getGroupId(), dayBeforeYesterdayDate);
 
 		RatingsTestUtil.addStats(
 			assetEntry1.getClassName(), assetEntry1.getClassPK(), 2000);
@@ -433,7 +433,7 @@ public class AssetEntryServiceTest {
 			2);
 
 		AssetEntry assetEntry2 = AssetTestUtil.addAssetEntry(
-			_group.getGroupId(), dayBeforeYesterday);
+			_group.getGroupId(), dayBeforeYesterdayDate);
 
 		RatingsTestUtil.addStats(
 			assetEntry2.getClassName(), assetEntry2.getClassPK(), 1000);
@@ -443,7 +443,7 @@ public class AssetEntryServiceTest {
 			1);
 
 		AssetEntry assetEntry3 = AssetTestUtil.addAssetEntry(
-			_group.getGroupId(), yesterday);
+			_group.getGroupId(), yesterdayDate);
 
 		RatingsTestUtil.addStats(
 			assetEntry3.getClassName(), assetEntry3.getClassPK(), 3000);
@@ -453,7 +453,7 @@ public class AssetEntryServiceTest {
 			3);
 
 		AssetEntry assetEntry4 = AssetTestUtil.addAssetEntry(
-			_group.getGroupId(), dayBeforeYesterday);
+			_group.getGroupId(), dayBeforeYesterdayDate);
 
 		return ListUtil.fromArray(
 			assetEntry3, assetEntry1, assetEntry2, assetEntry4);

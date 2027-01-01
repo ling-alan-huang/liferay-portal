@@ -540,7 +540,7 @@ public class UserManagerImpl implements UserManager {
 
 		Calendar calendar = CalendarFactoryUtil.getCalendar();
 
-		calendar.setTime(scimUser.getBirthday());
+		calendar.setTime(scimUser.getBirthDate());
 
 		if (portalUser == null) {
 			portalUser = _addPortalUser(

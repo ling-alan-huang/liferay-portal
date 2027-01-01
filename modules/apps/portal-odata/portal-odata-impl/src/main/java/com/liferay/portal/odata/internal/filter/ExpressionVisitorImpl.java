@@ -246,7 +246,7 @@ public class ExpressionVisitorImpl implements ExpressionVisitor<Object> {
 						"type ", type, " and ", expressions.size(), "params"));
 			}
 
-			return _normalizeDateLiteral(ISO8601Utils.format(_now));
+			return _normalizeDateLiteral(ISO8601Utils.format(_currentDate));
 		}
 		else if (type == MethodExpression.Type.STARTS_WITH) {
 			if (expressions.size() != 2) {
@@ -575,9 +575,9 @@ public class ExpressionVisitorImpl implements ExpressionVisitor<Object> {
 				fieldName -> new WildcardQuery(fieldName, value + "*")));
 	}
 
+	private final Date _currentDate = new Date();
 	private final EntityModel _entityModel;
 	private final Format _format;
 	private final Locale _locale;
-	private final Date _now = new Date();
 
 }

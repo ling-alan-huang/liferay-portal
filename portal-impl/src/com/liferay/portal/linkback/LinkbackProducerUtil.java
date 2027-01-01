@@ -55,14 +55,14 @@ public class LinkbackProducerUtil {
 
 		cal.add(Calendar.MINUTE, -1);
 
-		Date expiration = cal.getTime();
+		Date expirationDate = cal.getTime();
 
 		while (!_pingbackQueue.isEmpty()) {
 			Tuple tuple = _pingbackQueue.get(0);
 
-			Date time = (Date)tuple.getObject(0);
+			Date date = (Date)tuple.getObject(0);
 
-			if (!time.before(expiration)) {
+			if (!date.before(expirationDate)) {
 				break;
 			}
 

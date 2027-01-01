@@ -174,9 +174,9 @@ public class UserODataRetrieverCustomFieldsTest {
 			ExpandoColumnConstants.DATE,
 			ExpandoColumnConstants.INDEX_TYPE_KEYWORD);
 
-		Date columnValue = new Date();
+		Date columnDate = new Date();
 
-		User user1 = _addUser(expandoColumn.getName(), columnValue);
+		User user1 = _addUser(expandoColumn.getName(), columnDate);
 
 		_users.add(user1);
 
@@ -186,7 +186,7 @@ public class UserODataRetrieverCustomFieldsTest {
 
 		String filterString = String.format(
 			"(customField/%s eq %s)", _encodeName(expandoColumn),
-			ISO8601Utils.format(columnValue));
+			ISO8601Utils.format(columnDate));
 
 		int count = _getODataRetriever().getResultsCount(
 			TestPropsValues.getCompanyId(), filterString,
@@ -210,9 +210,9 @@ public class UserODataRetrieverCustomFieldsTest {
 			ExpandoColumnConstants.DATE,
 			ExpandoColumnConstants.INDEX_TYPE_TEXT);
 
-		Date columnValue = new Date();
+		Date columnDate = new Date();
 
-		User user1 = _addUser(expandoColumn.getName(), columnValue);
+		User user1 = _addUser(expandoColumn.getName(), columnDate);
 
 		_users.add(user1);
 
@@ -222,7 +222,7 @@ public class UserODataRetrieverCustomFieldsTest {
 
 		String filterString = String.format(
 			"(customField/%s eq %s)", _encodeName(expandoColumn),
-			ISO8601Utils.format(columnValue));
+			ISO8601Utils.format(columnDate));
 
 		int count = _getODataRetriever().getResultsCount(
 			TestPropsValues.getCompanyId(), filterString,

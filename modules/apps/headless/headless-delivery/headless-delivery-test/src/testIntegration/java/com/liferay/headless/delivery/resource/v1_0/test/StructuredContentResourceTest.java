@@ -2455,9 +2455,9 @@ public class StructuredContentResourceTest
 	private void _testGetStructuredContentWithDateExpired() throws Exception {
 		StructuredContent structuredContent = randomStructuredContent();
 
-		Date dateExpired = _getDate(1);
+		Date expirationDate = _getDate(1);
 
-		structuredContent.setDateExpired(dateExpired);
+		structuredContent.setDateExpired(expirationDate);
 
 		structuredContent.setNeverExpire(false);
 
@@ -2470,7 +2470,8 @@ public class StructuredContentResourceTest
 				postStructuredContent.getId());
 
 		Assert.assertFalse(getStructuredContent.getNeverExpire());
-		Assert.assertEquals(dateExpired, getStructuredContent.getDateExpired());
+		Assert.assertEquals(
+			expirationDate, getStructuredContent.getDateExpired());
 	}
 
 	private void _testGetStructuredContentWithDateExpiredNeverExpire()

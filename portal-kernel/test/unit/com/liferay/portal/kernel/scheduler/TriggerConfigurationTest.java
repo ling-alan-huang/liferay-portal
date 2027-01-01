@@ -130,11 +130,11 @@ public class TriggerConfigurationTest {
 
 		Assert.assertNull(triggerConfiguration.getStartDate());
 
-		Date now = new Date();
+		Date currentDate = new Date();
 
-		triggerConfiguration.setStartDate(now);
+		triggerConfiguration.setStartDate(currentDate);
 
-		Assert.assertEquals(now, triggerConfiguration.getStartDate());
+		Assert.assertEquals(currentDate, triggerConfiguration.getStartDate());
 
 		triggerConfiguration.setStartDate(null);
 

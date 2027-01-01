@@ -263,13 +263,13 @@ public class InstanceResourceImpl extends BaseInstanceResourceImpl {
 
 	@Override
 	public Page<Instance> getProcessInstancesPage(
-			Long processId, Long[] assigneeIds, Long[] classPKs, Date dateEnd,
-			Date dateStart, String[] slaStatuses, String[] statuses,
+			Long processId, Long[] assigneeIds, Long[] classPKs, Date endDate,
+			Date startDate, String[] slaStatuses, String[] statuses,
 			String[] taskNames, Pagination pagination, Sort[] sorts)
 		throws Exception {
 
 		long instanceCount = _getInstanceCount(
-			assigneeIds, classPKs, dateEnd, dateStart, processId, slaStatuses,
+			assigneeIds, classPKs, endDate, startDate, processId, slaStatuses,
 			statuses, taskNames);
 
 		if (instanceCount > 0) {
@@ -280,7 +280,7 @@ public class InstanceResourceImpl extends BaseInstanceResourceImpl {
 
 				while (endPosition > 10000) {
 					startInstanceId = _getInstanceId(
-						assigneeIds, classPKs, dateEnd, dateStart, processId,
+						assigneeIds, classPKs, endDate, startDate, processId,
 						slaStatuses, sorts, startInstanceId, statuses,
 						taskNames);
 
@@ -294,7 +294,7 @@ public class InstanceResourceImpl extends BaseInstanceResourceImpl {
 
 			return Page.of(
 				_getInstances(
-					assigneeIds, classPKs, dateEnd, dateStart, pagination,
+					assigneeIds, classPKs, endDate, startDate, pagination,
 					processId, slaStatuses, sorts, startInstanceId, statuses,
 					taskNames),
 				pagination, instanceCount);
@@ -431,7 +431,7 @@ public class InstanceResourceImpl extends BaseInstanceResourceImpl {
 	}
 
 	private BooleanQuery _createInstancesBooleanQuery(
-		Long[] assigneeIds, Long[] classPKs, Date dateEnd, Date dateStart,
+		Long[] assigneeIds, Long[] classPKs, Date endDate, Date startDate,
 		long processId, String[] slaStatuses, Long startInstanceId,
 		String[] statuses, String[] taskNames) {
 
@@ -488,12 +488,12 @@ public class InstanceResourceImpl extends BaseInstanceResourceImpl {
 				mustBooleanQuery.addMustQueryClauses(
 					QueriesUtil.term("completed", true));
 
-				if ((dateEnd != null) && (dateStart != null)) {
+				if ((endDate != null) && (startDate != null)) {
 					mustBooleanQuery.addMustQueryClauses(
 						QueriesUtil.rangeTerm(
 							"completionDate", true, true,
-							_resourceHelper.getDate(dateStart),
-							_resourceHelper.getDate(dateEnd)));
+							_resourceHelper.getDate(startDate),
+							_resourceHelper.getDate(endDate)));
 				}
 
 				shouldBooleanQuery.addShouldQueryClauses(mustBooleanQuery);
@@ -617,7 +617,7 @@ public class InstanceResourceImpl extends BaseInstanceResourceImpl {
 	}
 
 	private long _getInstanceCount(
-		Long[] assigneeIds, Long[] classPKs, Date dateEnd, Date dateStart,
+		Long[] assigneeIds, Long[] classPKs, Date endDate, Date startDate,
 		long processId, String[] slaStatuses, String[] statuses,
 		String[] taskNames) {
 
@@ -632,7 +632,7 @@ public class InstanceResourceImpl extends BaseInstanceResourceImpl {
 		countSearchRequest.setQuery(
 			booleanQuery.addFilterQueryClauses(
 				_createInstancesBooleanQuery(
-					assigneeIds, classPKs, dateEnd, dateStart, processId,
+					assigneeIds, classPKs, endDate, startDate, processId,
 					slaStatuses, null, statuses, taskNames)));
 
 		CountSearchResponse countSearchResponse = _searchEngineAdapter.execute(
@@ -642,7 +642,7 @@ public class InstanceResourceImpl extends BaseInstanceResourceImpl {
 	}
 
 	private long _getInstanceId(
-		Long[] assigneeIds, Long[] classPKs, Date dateEnd, Date dateStart,
+		Long[] assigneeIds, Long[] classPKs, Date endDate, Date startDate,
 		long processId, String[] slaStatuses, Sort[] sorts,
 		long startInstanceId, String[] statuses, String[] taskNames) {
 
@@ -659,7 +659,7 @@ public class InstanceResourceImpl extends BaseInstanceResourceImpl {
 		searchSearchRequest.setQuery(
 			booleanQuery.addFilterQueryClauses(
 				_createInstancesBooleanQuery(
-					assigneeIds, classPKs, dateEnd, dateStart, processId,
+					assigneeIds, classPKs, endDate, startDate, processId,
 					slaStatuses, startInstanceId, statuses, taskNames)));
 
 		searchSearchRequest.setSize(1);
@@ -690,7 +690,7 @@ public class InstanceResourceImpl extends BaseInstanceResourceImpl {
 	}
 
 	private Collection<Instance> _getInstances(
-		Long[] assigneeIds, Long[] classPKs, Date dateEnd, Date dateStart,
+		Long[] assigneeIds, Long[] classPKs, Date endDate, Date startDate,
 		Pagination pagination, long processId, String[] slaStatuses,
 		Sort[] sorts, Long startInstanceId, String[] statuses,
 		String[] taskNames) {
@@ -710,7 +710,7 @@ public class InstanceResourceImpl extends BaseInstanceResourceImpl {
 		searchSearchRequest.setQuery(
 			booleanQuery.addFilterQueryClauses(
 				_createInstancesBooleanQuery(
-					assigneeIds, classPKs, dateEnd, dateStart, processId,
+					assigneeIds, classPKs, endDate, startDate, processId,
 					slaStatuses, startInstanceId, statuses, taskNames)));
 
 		searchSearchRequest.setSelectedFieldNames(StringPool.BLANK);

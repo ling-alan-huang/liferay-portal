@@ -12,13 +12,13 @@ import java.util.Date;
  */
 public class DateOverrideIncrement extends OverrideIncrement<Date> {
 
-	public DateOverrideIncrement(Date dateValue) {
-		super(dateValue);
+	public DateOverrideIncrement(Date date) {
+		super(date);
 	}
 
 	@Override
-	protected DateOverrideIncrement createOverrideIncrement(Date dateValue) {
-		return new DateOverrideIncrement(dateValue);
+	protected DateOverrideIncrement createOverrideIncrement(Date date) {
+		return new DateOverrideIncrement(date);
 	}
 
 }

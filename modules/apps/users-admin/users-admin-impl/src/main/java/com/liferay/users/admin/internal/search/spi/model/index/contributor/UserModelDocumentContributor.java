@@ -125,7 +125,7 @@ public class UserModelDocumentContributor
 			document.addText(
 				Field.getSortableFieldName(Field.USER_NAME),
 				StringUtil.toLowerCase(user.getFullName()));
-			document.addDate("birthDate", _getBirthday(user));
+			document.addDate("birthDate", _getBirthDate(user));
 			document.addKeyword("defaultUser", user.isDefaultUser());
 			document.addKeyword("emailAddress", user.getEmailAddress());
 			document.addKeyword(
@@ -342,7 +342,7 @@ public class UserModelDocumentContributor
 		return ArrayUtil.toLongArray(ancestorOrganizationIds);
 	}
 
-	private Date _getBirthday(User user) throws PortalException {
+	private Date _getBirthDate(User user) throws PortalException {
 		Map<Long, Date> birthdayMap =
 			ReindexCacheThreadLocal.getGlobalReindexCache(
 				() -> _contactLocalService.dslQueryCount(

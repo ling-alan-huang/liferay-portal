@@ -96,7 +96,7 @@ public class CommerceMLForecastImporter {
 		return Date.from(zonedDateTime.toInstant());
 	}
 
-	private Date _getTimestamp(Date currentDate, String period, int step) {
+	private Date _getTimestampDate(Date currentDate, String period, int step) {
 		Calendar calendar = Calendar.getInstance();
 
 		calendar.setTime(currentDate);
@@ -232,7 +232,7 @@ public class CommerceMLForecastImporter {
 		commerceMLForecast.setScope(jsonObject.getString("scope"));
 		commerceMLForecast.setTarget(jsonObject.getString("target"));
 		commerceMLForecast.setTimestamp(
-			_getTimestamp(
+			_getTimestampDate(
 				currentDate, jsonObject.getString("period"),
 				jsonObject.getInt("timestamp")));
 

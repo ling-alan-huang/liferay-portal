@@ -251,12 +251,12 @@ public abstract class BaseDDMServiceTestCase {
 	protected Serializable getDateFieldValue(
 		int month, int day, int year, Locale locale) {
 
-		Date dateValue = PortalUtil.getDate(month, day, year);
+		Date date = PortalUtil.getDate(month, day, year);
 
 		DateFormat dateFormat = DateFormatFactoryUtil.getSimpleDateFormat(
 			"yyyy-MM-dd", locale);
 
-		return dateFormat.format(dateValue);
+		return dateFormat.format(date);
 	}
 
 	protected Map<Locale, String> getDefaultLocaleMap(String value) {

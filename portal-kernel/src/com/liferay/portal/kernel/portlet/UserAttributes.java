@@ -335,10 +335,10 @@ public class UserAttributes {
 			return String.valueOf(_user.getBirthday());
 		}
 		else if (name.equals(USER_BDATE_DAY)) {
-			Date birthday = _user.getBirthday();
+			Date birthDate = _user.getBirthday();
 
-			if (birthday != null) {
-				_calendar.setTime(birthday);
+			if (birthDate != null) {
+				_calendar.setTime(birthDate);
 
 				return String.valueOf(_calendar.get(Calendar.DATE));
 			}
@@ -346,10 +346,10 @@ public class UserAttributes {
 			return null;
 		}
 		else if (name.equals(USER_BDATE_FRACTIONSECOND)) {
-			Date birthday = _user.getBirthday();
+			Date birthDate = _user.getBirthday();
 
-			if (birthday != null) {
-				_calendar.setTime(birthday);
+			if (birthDate != null) {
+				_calendar.setTime(birthDate);
 
 				return String.valueOf(_calendar.get(Calendar.MILLISECOND));
 			}
@@ -357,10 +357,10 @@ public class UserAttributes {
 			return null;
 		}
 		else if (name.equals(USER_BDATE_HOUR)) {
-			Date birthday = _user.getBirthday();
+			Date birthDate = _user.getBirthday();
 
-			if (birthday != null) {
-				_calendar.setTime(birthday);
+			if (birthDate != null) {
+				_calendar.setTime(birthDate);
 
 				return String.valueOf(_calendar.get(Calendar.HOUR));
 			}
@@ -368,10 +368,10 @@ public class UserAttributes {
 			return null;
 		}
 		else if (name.equals(USER_BDATE_MINUTE)) {
-			Date birthday = _user.getBirthday();
+			Date birthDate = _user.getBirthday();
 
-			if (birthday != null) {
-				_calendar.setTime(birthday);
+			if (birthDate != null) {
+				_calendar.setTime(birthDate);
 
 				return String.valueOf(_calendar.get(Calendar.MINUTE));
 			}
@@ -379,10 +379,10 @@ public class UserAttributes {
 			return null;
 		}
 		else if (name.equals(USER_BDATE_MONTH)) {
-			Date birthday = _user.getBirthday();
+			Date birthDate = _user.getBirthday();
 
-			if (birthday != null) {
-				_calendar.setTime(birthday);
+			if (birthDate != null) {
+				_calendar.setTime(birthDate);
 
 				return String.valueOf(_calendar.get(Calendar.MONTH) + 1);
 			}
@@ -390,10 +390,10 @@ public class UserAttributes {
 			return null;
 		}
 		else if (name.equals(USER_BDATE_SECOND)) {
-			Date birthday = _user.getBirthday();
+			Date birthDate = _user.getBirthday();
 
-			if (birthday != null) {
-				_calendar.setTime(birthday);
+			if (birthDate != null) {
+				_calendar.setTime(birthDate);
 
 				return String.valueOf(_calendar.get(Calendar.SECOND));
 			}
@@ -401,10 +401,10 @@ public class UserAttributes {
 			return null;
 		}
 		else if (name.equals(USER_BDATE_TIMEZONE)) {
-			Date birthday = _user.getBirthday();
+			Date birthDate = _user.getBirthday();
 
-			if (birthday != null) {
-				_calendar.setTime(birthday);
+			if (birthDate != null) {
+				_calendar.setTime(birthDate);
 
 				return String.valueOf(_calendar.get(Calendar.ZONE_OFFSET));
 			}
@@ -412,10 +412,10 @@ public class UserAttributes {
 			return null;
 		}
 		else if (name.equals(USER_BDATE_YEAR)) {
-			Date birthday = _user.getBirthday();
+			Date birthDate = _user.getBirthday();
 
-			if (birthday != null) {
-				_calendar.setTime(birthday);
+			if (birthDate != null) {
+				_calendar.setTime(birthDate);
 
 				return String.valueOf(_calendar.get(Calendar.YEAR));
 			}

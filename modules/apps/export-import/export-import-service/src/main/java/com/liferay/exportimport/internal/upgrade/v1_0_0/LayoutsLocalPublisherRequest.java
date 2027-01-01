@@ -58,8 +58,8 @@ public class LayoutsLocalPublisherRequest implements Serializable {
 		return _parameterMap;
 	}
 
-	public Date getScheduledFireTime() {
-		return _scheduledFireTime;
+	public Date getScheduledFireDate() {
+		return _scheduledFireDate;
 	}
 
 	public long getSourceGroupId() {
@@ -106,8 +106,8 @@ public class LayoutsLocalPublisherRequest implements Serializable {
 		_privateLayout = privateLayout;
 	}
 
-	public void setScheduledFireTime(Date scheduledFireTime) {
-		_scheduledFireTime = scheduledFireTime;
+	public void setScheduledFireDate(Date scheduledFireDate) {
+		_scheduledFireDate = scheduledFireDate;
 	}
 
 	public void setSourceGroupId(long sourceGroupId) {
@@ -134,7 +134,7 @@ public class LayoutsLocalPublisherRequest implements Serializable {
 	private Map<Long, Boolean> _layoutIdMap;
 	private Map<String, String[]> _parameterMap;
 	private boolean _privateLayout;
-	private Date _scheduledFireTime;
+	private Date _scheduledFireDate;
 	private long _sourceGroupId;
 	private Date _startDate;
 	private long _targetGroupId;
