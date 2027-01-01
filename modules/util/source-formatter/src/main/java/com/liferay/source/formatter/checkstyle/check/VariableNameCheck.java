@@ -558,6 +558,13 @@ public class VariableNameCheck extends BaseCheck {
 			return;
 		}
 
+		if (typeName.equals("Date") &&
+			variableName.matches(
+				"_?((?i:.*Date)(GT|GTE|LT|LTE)|defaultValue|value)[0-9]*")) {
+
+			return;
+		}
+
 		List<String> enforceTypeNames = getAttributeValues(
 			_ENFORCE_TYPE_NAMES_KEY);
 
