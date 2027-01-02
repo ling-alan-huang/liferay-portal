@@ -182,7 +182,7 @@ public class SkuCommerceMLForecastManagerTest {
 	}
 
 	private SkuCommerceMLForecast _createSkuCommerceMLForecast(
-			String sku, Date timestamp)
+			String sku, Date timestampDate)
 		throws Exception {
 
 		SkuCommerceMLForecast skuCommerceMLForecast =
@@ -199,7 +199,7 @@ public class SkuCommerceMLForecastManagerTest {
 		skuCommerceMLForecast.setJobId(RandomTestUtil.randomString());
 		skuCommerceMLForecast.setPeriod("month");
 		skuCommerceMLForecast.setTarget("quantity");
-		skuCommerceMLForecast.setTimestamp(timestamp);
+		skuCommerceMLForecast.setTimestamp(timestampDate);
 
 		return skuCommerceMLForecast;
 	}

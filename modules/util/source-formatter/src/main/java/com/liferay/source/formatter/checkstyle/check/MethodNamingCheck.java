@@ -250,15 +250,44 @@ public class MethodNamingCheck extends BaseCheck {
 			_ENFORCE_TYPE_NAMES_KEY);
 
 		for (String enforceTypeName : enforceTypeNames) {
-			if (innerClassName.matches(enforceTypeName)) {
+			if (!innerClassName.matches(enforceTypeName)) {
+				continue;
+			}
+
+			if (!_isAllowedIncorrectTypeNameEndingFile(
+					absolutePath, innerClassName)) {
+
 				log(
 					detailAST, _MSG_INCORRECT_ENDING_METHOD, returnTypeName,
 					innerClassName);
-
-				return;
 			}
+
+			return;
 		}
 	}
+
+	private boolean _isAllowedIncorrectTypeNameEndingFile(
+		String absolutePath, String typeName) {
+
+		List<String> allowedFileNames = getAttributeValues(
+			_ALLOWED_INCORRECT_TYPE_NAME_ENDING_FILE_NAMES_KEY);
+
+		for (String allowedFileName : allowedFileNames) {
+			String[] parts = StringUtil.split(allowedFileName, "->");
+
+			if ((parts.length == 2) && typeName.equals(parts[0]) &&
+				absolutePath.endsWith(parts[1])) {
+
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static final String
+		_ALLOWED_INCORRECT_TYPE_NAME_ENDING_FILE_NAMES_KEY =
+			"allowedIncorrectTypeNameEndingFileNames";
 
 	private static final String _CHECK_SEARCH_METHOD_NAMES_KEY =
 		"checkSearchMethodNames";

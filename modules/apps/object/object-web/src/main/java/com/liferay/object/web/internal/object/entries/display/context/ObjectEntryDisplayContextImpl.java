@@ -1768,10 +1768,10 @@ public class ObjectEntryDisplayContextImpl
 	private Map<String, Object> _getValues(ObjectEntry objectEntry) {
 		Map<String, Object> values = objectEntry.getProperties();
 
-		Date dateCreated = objectEntry.getDateCreated();
+		Date createDate = objectEntry.getDateCreated();
 
-		if (dateCreated != null) {
-			values.put("createDate", new Timestamp(dateCreated.getTime()));
+		if (createDate != null) {
+			values.put("createDate", new Timestamp(createDate.getTime()));
 		}
 
 		Creator creator = objectEntry.getCreator();
@@ -1797,10 +1797,10 @@ public class ObjectEntryDisplayContextImpl
 			"externalReferenceCode", objectEntry.getExternalReferenceCode());
 		values.put("id", objectEntry.getId());
 
-		Date dateModified = objectEntry.getDateModified();
+		Date modifiedDate = objectEntry.getDateModified();
 
-		if (dateModified != null) {
-			values.put("modifiedDate", new Timestamp(dateModified.getTime()));
+		if (modifiedDate != null) {
+			values.put("modifiedDate", new Timestamp(modifiedDate.getTime()));
 		}
 
 		Date reviewDate = objectEntry.getReviewDate();

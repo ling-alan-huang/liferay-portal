@@ -235,7 +235,7 @@ public class ScimUtil {
 			PrefsPropsUtil.getBoolean(
 				companyId, PropsKeys.USERS_SCREEN_NAME_ALWAYS_AUTOGENERATE));
 		scimUser.setAutoPassword(user.getPassword() == null);
-		scimUser.setBirthday(_getBirthday(user));
+		scimUser.setBirthDate(_getBirthDate(user));
 		scimUser.setCompanyId(companyId);
 		scimUser.setDisplayName(user.getDisplayName());
 		scimUser.setEmailAddresses(
@@ -302,7 +302,7 @@ public class ScimUtil {
 
 		scimUser.setActive(portalUser.isActive());
 		scimUser.setAddresses(_getScimAddresses(portalUser));
-		scimUser.setBirthday(portalUser.getBirthday());
+		scimUser.setBirthDate(portalUser.getBirthday());
 		scimUser.setCompanyId(portalUser.getCompanyId());
 		scimUser.setCreateDate(_truncateDate(portalUser.getCreateDate()));
 
@@ -671,7 +671,7 @@ public class ScimUtil {
 				"birthday",
 				_createSimpleAttribute(
 					attributeSchema.getSubAttributeSchema("birthday"),
-					dateFormat.format(scimUser.getBirthday()))
+					dateFormat.format(scimUser.getBirthDate()))
 			).put(
 				"male",
 				_createSimpleAttribute(
@@ -695,28 +695,28 @@ public class ScimUtil {
 					attributeValue, attributeSchema.getType())));
 	}
 
-	private static Date _getBirthday() {
+	private static Date _getBirthDate() {
 		Calendar calendar = CalendarFactoryUtil.getCalendar(
 			1970, Calendar.JANUARY, 1);
 
 		return calendar.getTime();
 	}
 
-	private static Date _getBirthday(User user) {
+	private static Date _getBirthDate(User user) {
 		try {
 			ComplexAttribute complexAttribute =
 				(ComplexAttribute)user.getAttribute(
 					LIFERAY_USER_SCHEMA_EXTENSION_URI);
 
 			if (complexAttribute == null) {
-				return _getBirthday();
+				return _getBirthDate();
 			}
 
 			SimpleAttribute simpleAttribute =
 				(SimpleAttribute)complexAttribute.getSubAttribute("birthday");
 
 			if (simpleAttribute == null) {
-				return _getBirthday();
+				return _getBirthDate();
 			}
 
 			DateFormat dateFormat = DateFormatFactoryUtil.getSimpleDateFormat(
@@ -729,7 +729,7 @@ public class ScimUtil {
 				_log.debug(exception);
 			}
 
-			return _getBirthday();
+			return _getBirthDate();
 		}
 	}
 

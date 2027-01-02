@@ -558,17 +558,28 @@ public class VariableNameCheck extends BaseCheck {
 			return;
 		}
 
+		if (typeName.equals("Date") &&
+			variableName.matches(
+				"_?((?i:.*Date)(GT|GTE|LT|LTE)|defaultValue|value)[0-9]*")) {
+
+			return;
+		}
+
 		List<String> enforceTypeNames = getAttributeValues(
 			_ENFORCE_TYPE_NAMES_KEY);
 
 		for (String enforceTypeName : enforceTypeNames) {
-			if (typeName.matches(enforceTypeName)) {
+			if (!typeName.matches(enforceTypeName)) {
+				continue;
+			}
+
+			if (!_isAllowedIncorrectTypeNameEndingFile(typeName)) {
 				log(
 					detailAST, _MSG_INCORRECT_ENDING_VARIABLE_1, typeName,
 					expectedVariableName);
-
-				return;
 			}
+
+			return;
 		}
 	}
 
@@ -1026,6 +1037,25 @@ public class VariableNameCheck extends BaseCheck {
 		return nameDetailAST.getText();
 	}
 
+	private boolean _isAllowedIncorrectTypeNameEndingFile(String typeName) {
+		String absolutePath = getAbsolutePath();
+
+		List<String> allowedFileNames = getAttributeValues(
+			_ALLOWED_INCORRECT_TYPE_NAME_ENDING_FILE_NAMES_KEY);
+
+		for (String allowedFileName : allowedFileNames) {
+			String[] parts = StringUtil.split(allowedFileName, "->");
+
+			if ((parts.length == 2) && typeName.equals(parts[0]) &&
+				absolutePath.endsWith(parts[1])) {
+
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	private boolean _isBooleanType(DetailAST typeDetailAST) {
 		DetailAST childDetailAST = typeDetailAST.getFirstChild();
 
@@ -1045,6 +1075,10 @@ public class VariableNameCheck extends BaseCheck {
 
 		return name.equals("Boolean");
 	}
+
+	private static final String
+		_ALLOWED_INCORRECT_TYPE_NAME_ENDING_FILE_NAMES_KEY =
+			"allowedIncorrectTypeNameEndingFileNames";
 
 	private static final String _ALLOWED_VARIABLE_NAMES_KEY =
 		"allowedVariableNames";

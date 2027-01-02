@@ -2909,10 +2909,10 @@ public class KBArticleLocalServiceImpl extends KBArticleLocalServiceBaseImpl {
 			throw new KBArticleDisplayDateException("Display date is null");
 		}
 
-		Date now = new Date();
+		Date currentDate = new Date();
 
 		if (expirationDate != null) {
-			if (expirationDate.before(now)) {
+			if (expirationDate.before(currentDate)) {
 				throw new KBArticleExpirationDateException(
 					"Expiration date " + expirationDate + " is in the past");
 			}
@@ -2925,7 +2925,7 @@ public class KBArticleLocalServiceImpl extends KBArticleLocalServiceBaseImpl {
 			}
 		}
 
-		if ((reviewDate != null) && reviewDate.before(now)) {
+		if ((reviewDate != null) && reviewDate.before(currentDate)) {
 			throw new KBArticleReviewDateException(
 				"Review date is " + reviewDate + " in the past");
 		}

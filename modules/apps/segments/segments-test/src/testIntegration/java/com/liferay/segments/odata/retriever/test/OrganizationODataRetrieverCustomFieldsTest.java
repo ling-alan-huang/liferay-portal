@@ -182,10 +182,10 @@ public class OrganizationODataRetrieverCustomFieldsTest {
 			ExpandoColumnConstants.DATE,
 			ExpandoColumnConstants.INDEX_TYPE_KEYWORD);
 
-		Date columnValue = new Date();
+		Date columnDate = new Date();
 
 		Organization organization1 = _addOrganization(
-			expandoColumn.getName(), columnValue);
+			expandoColumn.getName(), columnDate);
 
 		_organizations.add(organization1);
 
@@ -195,7 +195,7 @@ public class OrganizationODataRetrieverCustomFieldsTest {
 
 		String filterString = String.format(
 			"(customField/%s eq %s)", _encodeName(expandoColumn),
-			ISO8601Utils.format(columnValue));
+			ISO8601Utils.format(columnDate));
 
 		int count = _getODataRetriever().getResultsCount(
 			TestPropsValues.getCompanyId(), filterString,
@@ -219,10 +219,10 @@ public class OrganizationODataRetrieverCustomFieldsTest {
 			ExpandoColumnConstants.DATE,
 			ExpandoColumnConstants.INDEX_TYPE_TEXT);
 
-		Date columnValue = new Date();
+		Date columnDate = new Date();
 
 		Organization organization1 = _addOrganization(
-			expandoColumn.getName(), columnValue);
+			expandoColumn.getName(), columnDate);
 
 		_organizations.add(organization1);
 
@@ -232,7 +232,7 @@ public class OrganizationODataRetrieverCustomFieldsTest {
 
 		String filterString = String.format(
 			"(customField/%s eq %s)", _encodeName(expandoColumn),
-			ISO8601Utils.format(columnValue));
+			ISO8601Utils.format(columnDate));
 
 		int count = _getODataRetriever().getResultsCount(
 			TestPropsValues.getCompanyId(), filterString,

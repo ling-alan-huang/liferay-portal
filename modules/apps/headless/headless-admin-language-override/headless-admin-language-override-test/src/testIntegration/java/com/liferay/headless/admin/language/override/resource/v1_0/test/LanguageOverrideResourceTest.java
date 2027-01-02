@@ -249,15 +249,15 @@ public class LanguageOverrideResourceTest
 
 		LanguageOverride pastLanguageOverride = randomLanguageOverride();
 
-		Date dateCreated = languageOverride.getDateCreated();
+		Date createDate = languageOverride.getDateCreated();
 
 		pastLanguageOverride.setDateCreated(
-			new Date(dateCreated.getTime() - Time.HOUR));
+			new Date(createDate.getTime() - Time.HOUR));
 
-		Date dateModified = languageOverride.getDateModified();
+		Date modifiedDate = languageOverride.getDateModified();
 
 		pastLanguageOverride.setDateModified(
-			new Date(dateModified.getTime() - Time.HOUR));
+			new Date(modifiedDate.getTime() - Time.HOUR));
 
 		return pastLanguageOverride;
 	}

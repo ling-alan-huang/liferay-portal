@@ -55,13 +55,13 @@ public class CommerceMLForecastAlertEntryLocalServiceWrapper
 	public com.liferay.commerce.machine.learning.forecast.alert.model.
 		CommerceMLForecastAlertEntry addOrUpdateCommerceMLForecastAlertEntry(
 				long companyId, long userId, long commerceAccountId,
-				java.util.Date timestamp, float actual, float forecast,
+				java.util.Date timestampDate, float actual, float forecast,
 				float relativeChange)
 			throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _commerceMLForecastAlertEntryLocalService.
 			addOrUpdateCommerceMLForecastAlertEntry(
-				companyId, userId, commerceAccountId, timestamp, actual,
+				companyId, userId, commerceAccountId, timestampDate, actual,
 				forecast, relativeChange);
 	}
 
@@ -448,4 +448,4 @@ public class CommerceMLForecastAlertEntryLocalServiceWrapper
 		_commerceMLForecastAlertEntryLocalService;
 
 }
-// LIFERAY-SERVICE-BUILDER-HASH:-135402568
+// LIFERAY-SERVICE-BUILDER-HASH:-948487652

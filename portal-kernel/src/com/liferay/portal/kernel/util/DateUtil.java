@@ -55,11 +55,11 @@ public class DateUtil {
 			String fromPattern, String dateString, Locale locale)
 		throws ParseException {
 
-		Date dateValue = parseDate(fromPattern, dateString, locale);
+		Date date = parseDate(fromPattern, dateString, locale);
 
 		Format dateFormat = FastDateFormatFactoryUtil.getDate(locale);
 
-		return dateFormat.format(dateValue);
+		return dateFormat.format(date);
 	}
 
 	public static String getCurrentDate(String pattern, Locale locale) {

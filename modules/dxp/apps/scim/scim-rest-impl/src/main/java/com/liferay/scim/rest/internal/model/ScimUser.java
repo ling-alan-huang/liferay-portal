@@ -22,8 +22,8 @@ public class ScimUser {
 		return _addresses;
 	}
 
-	public Date getBirthday() {
-		return _birthday;
+	public Date getBirthDate() {
+		return _birthDate;
 	}
 
 	public long getCompanyId() {
@@ -192,8 +192,8 @@ public class ScimUser {
 		_autoScreenName = autoScreenName;
 	}
 
-	public void setBirthday(Date birthday) {
-		_birthday = birthday;
+	public void setBirthDate(Date birthDate) {
+		_birthDate = birthDate;
 	}
 
 	public void setCompanyId(long companyId) {
@@ -339,7 +339,7 @@ public class ScimUser {
 	private List<ScimAddress> _addresses;
 	private boolean _autoPassword;
 	private boolean _autoScreenName;
-	private Date _birthday;
+	private Date _birthDate;
 	private long _companyId;
 	private Date _createDate;
 	private String _displayName;

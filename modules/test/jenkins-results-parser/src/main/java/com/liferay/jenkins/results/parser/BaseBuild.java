@@ -1222,10 +1222,10 @@ public abstract class BaseBuild implements Build {
 			Matcher matcher = stopWatchStartTimestampPattern.matcher(line);
 
 			if (matcher.matches()) {
-				Date timestamp = null;
+				Date timestampDate = null;
 
 				try {
-					timestamp = stopWatchTimestampSimpleDateFormat.parse(
+					timestampDate = stopWatchTimestampSimpleDateFormat.parse(
 						matcher.group("timestamp"));
 				}
 				catch (NumberFormatException numberFormatException) {
@@ -1242,7 +1242,8 @@ public abstract class BaseBuild implements Build {
 				String stopWatchName = matcher.group("name");
 
 				_stopWatchRecordsGroup.add(
-					new StopWatchRecord(stopWatchName, timestamp.getTime()));
+					new StopWatchRecord(
+						stopWatchName, timestampDate.getTime()));
 
 				continue;
 			}

@@ -396,7 +396,7 @@ public class TrashEntryLocalServiceImpl extends TrashEntryLocalServiceBaseImpl {
 
 		Date createDate = trashEntry.getCreateDate();
 
-		Date date = _getMaxAge(group);
+		Date date = _getMaxAgeDate(group);
 
 		if (createDate.before(date) || !_isTrashEnabled(group)) {
 			TrashHandler trashHandler =
@@ -474,7 +474,7 @@ public class TrashEntryLocalServiceImpl extends TrashEntryLocalServiceBaseImpl {
 		return entries;
 	}
 
-	private Date _getMaxAge(Group group) throws Exception {
+	private Date _getMaxAgeDate(Group group) throws Exception {
 		Calendar calendar = Calendar.getInstance();
 
 		calendar.setTime(new Date());

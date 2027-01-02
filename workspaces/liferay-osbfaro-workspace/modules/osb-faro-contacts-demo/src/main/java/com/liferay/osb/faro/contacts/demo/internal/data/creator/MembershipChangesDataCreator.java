@@ -35,18 +35,18 @@ public class MembershipChangesDataCreator extends DataCreator {
 		return HashMapBuilder.<String, Object>put(
 			"dateChanged",
 			() -> {
-				Date dateChanged =
+				Date changedDate =
 					individualSegmentMembershipChange.getDateChanged();
 
-				return formatDate(new Date(dateChanged.getTime() - Time.MONTH));
+				return formatDate(new Date(changedDate.getTime() - Time.MONTH));
 			}
 		).put(
 			"dateFirst",
 			() -> {
-				Date dateFirst =
+				Date firstDate =
 					individualSegmentMembershipChange.getDateFirst();
 
-				return formatDate(new Date(dateFirst.getTime() - Time.MONTH));
+				return formatDate(new Date(firstDate.getTime() - Time.MONTH));
 			}
 		).put(
 			"id", individualSegmentMembershipChange.getId()

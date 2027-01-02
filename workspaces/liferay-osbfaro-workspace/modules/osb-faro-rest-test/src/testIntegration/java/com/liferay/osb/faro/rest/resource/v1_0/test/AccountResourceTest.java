@@ -255,7 +255,7 @@ public class AccountResourceTest extends BaseAccountResourceTestCase {
 
 		Account account = randomAccount();
 
-		Date dateModified = account.getDateModified();
+		Date modifiedDate = account.getDateModified();
 
 		_contactsEngineHttpServer.addJSON(
 			account.getId(),
@@ -270,7 +270,7 @@ public class AccountResourceTest extends BaseAccountResourceTestCase {
 			).put(
 				"industry", account.getIndustry()
 			).put(
-				"modifiedDate", dateModified.getTime()
+				"modifiedDate", modifiedDate.getTime()
 			).put(
 				"website", account.getWebsite()
 			).toString());

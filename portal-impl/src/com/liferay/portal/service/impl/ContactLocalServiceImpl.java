@@ -64,12 +64,12 @@ public class ContactLocalServiceImpl extends ContactLocalServiceBaseImpl {
 
 		User user = _userPersistence.findByPrimaryKey(userId);
 
-		Date birthday = PortalUtil.getDate(
+		Date birthDate = PortalUtil.getDate(
 			birthdayMonth, birthdayDay, birthdayYear,
 			ContactBirthdayException.class);
 
 		validate(className, classPK);
-		validateBirthday(birthday);
+		validateBirthday(birthDate);
 		_validateListTypes(
 			user.getCompanyId(), prefixListTypeId, suffixListTypeId);
 
@@ -89,7 +89,7 @@ public class ContactLocalServiceImpl extends ContactLocalServiceBaseImpl {
 		contact.setPrefixListTypeId(prefixListTypeId);
 		contact.setSuffixListTypeId(suffixListTypeId);
 		contact.setMale(male);
-		contact.setBirthday(birthday);
+		contact.setBirthday(birthDate);
 		contact.setSmsSn(smsSn);
 		contact.setFacebookSn(facebookSn);
 		contact.setJabberSn(jabberSn);
@@ -178,11 +178,11 @@ public class ContactLocalServiceImpl extends ContactLocalServiceBaseImpl {
 			String jabberSn, String skypeSn, String twitterSn, String jobTitle)
 		throws PortalException {
 
-		Date birthday = PortalUtil.getDate(
+		Date birthDate = PortalUtil.getDate(
 			birthdayMonth, birthdayDay, birthdayYear,
 			ContactBirthdayException.class);
 
-		validateBirthday(birthday);
+		validateBirthday(birthDate);
 
 		Contact contact = contactPersistence.findByPrimaryKey(contactId);
 
@@ -196,7 +196,7 @@ public class ContactLocalServiceImpl extends ContactLocalServiceBaseImpl {
 		contact.setPrefixListTypeId(prefixListTypeId);
 		contact.setSuffixListTypeId(suffixListTypeId);
 		contact.setMale(male);
-		contact.setBirthday(birthday);
+		contact.setBirthday(birthDate);
 		contact.setSmsSn(smsSn);
 		contact.setFacebookSn(facebookSn);
 		contact.setJabberSn(jabberSn);
@@ -217,10 +217,10 @@ public class ContactLocalServiceImpl extends ContactLocalServiceBaseImpl {
 		}
 	}
 
-	protected void validateBirthday(Date birthday)
+	protected void validateBirthday(Date birthDate)
 		throws ContactBirthdayException {
 
-		if ((birthday != null) && birthday.after(new Date())) {
+		if ((birthDate != null) && birthDate.after(new Date())) {
 			throw new ContactBirthdayException("Birthday is in the future");
 		}
 	}

@@ -135,7 +135,7 @@ public class RevertKaleoDefinitionVersionMVCActionCommand
 
 	protected void validateWorkflowDefinition(
 			ActionRequest actionRequest, byte[] bytes, Locale locale,
-			Date previousDateModification)
+			Date previousModifiedDate)
 		throws WorkflowDefinitionFileException {
 
 		try {
@@ -147,7 +147,7 @@ public class RevertKaleoDefinitionVersionMVCActionCommand
 			String message = _language.format(
 				getResourceBundle(actionRequest),
 				"the-version-from-x-is-not-valid-for-publication",
-				dateFormat.format(previousDateModification));
+				dateFormat.format(previousModifiedDate));
 
 			throw new WorkflowDefinitionFileException(
 				message, workflowException);

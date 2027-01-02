@@ -246,17 +246,17 @@ public class InstanceResourceTest extends BaseInstanceResourceTestCase {
 			instances -> assertEqualsIgnoringOrder(
 				Arrays.asList(instance1, instance2, instance3), instances));
 
-		Date dateCompletion = instance1.getDateCompletion();
+		Date completionDate = instance1.getDateCompletion();
 
-		Date dateEnd = new Date(dateCompletion.getTime() + (1 * Time.SECOND));
-		Date dateStart = new Date(dateCompletion.getTime() - (1 * Time.SECOND));
+		Date endDate = new Date(completionDate.getTime() + (1 * Time.SECOND));
+		Date startDate = new Date(completionDate.getTime() - (1 * Time.SECOND));
 
 		_testGetProcessInstancesPage(
-			null, null, dateEnd, dateStart, new String[] {"Completed"},
+			null, null, endDate, startDate, new String[] {"Completed"},
 			instances -> assertEqualsIgnoringOrder(
 				Collections.singletonList(instance1), instances));
 		_testGetProcessInstancesPage(
-			null, null, dateEnd, dateStart,
+			null, null, endDate, startDate,
 			new String[] {"Completed", "Pending"},
 			instances -> assertEqualsIgnoringOrder(
 				Arrays.asList(instance1, instance2, instance3), instances));
@@ -586,13 +586,13 @@ public class InstanceResourceTest extends BaseInstanceResourceTestCase {
 	}
 
 	private void _testGetProcessInstancesPage(
-			Long[] assigneeIds, Long[] classPKs, Date dateEnd, Date dateStart,
+			Long[] assigneeIds, Long[] classPKs, Date endDate, Date startDate,
 			String[] statuses,
 			UnsafeConsumer<List<Instance>, Exception> unsafeConsumer)
 		throws Exception {
 
 		Page<Instance> page = instanceResource.getProcessInstancesPage(
-			_process.getId(), assigneeIds, classPKs, dateEnd, dateStart, null,
+			_process.getId(), assigneeIds, classPKs, endDate, startDate, null,
 			statuses, null, Pagination.of(1, 3), null);
 
 		unsafeConsumer.accept((List<Instance>)page.getItems());

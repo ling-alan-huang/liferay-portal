@@ -37,9 +37,9 @@ public class DateRangeUtil {
 		return ListUtil.filter(
 			ListUtil.fromCollection(items),
 			item -> {
-				Date dateModified = dateModifiedFunction.apply(item);
+				Date modifiedDate = dateModifiedFunction.apply(item);
 
-				long time = dateModified.getTime();
+				long time = modifiedDate.getTime();
 
 				if ((endTime != 0) && (time > endTime)) {
 					return false;

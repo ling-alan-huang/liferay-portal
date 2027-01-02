@@ -2357,7 +2357,7 @@ public class ResourceFileResourceTest extends BaseResourceFileResourceTestCase {
 		assertEquals(originalResourceFile, putResourceFile);
 		assertValid(putResourceFile);
 
-		Date dateCreated = putResourceFile.getDateCreated();
+		Date createDate = putResourceFile.getDateCreated();
 
 		FileURLReference fileURLReference =
 			putResourceFile.getFileURLReference();
@@ -2403,7 +2403,7 @@ public class ResourceFileResourceTest extends BaseResourceFileResourceTestCase {
 			testGroup.getExternalReferenceCode(),
 			originalResourceFile.getExternalReferenceCode());
 
-		Assert.assertEquals(dateCreated, getResourceFile.getDateCreated());
+		Assert.assertEquals(createDate, getResourceFile.getDateCreated());
 		Assert.assertEquals(
 			originalResourceFile.getExternalReferenceCode(),
 			getResourceFile.getExternalReferenceCode());

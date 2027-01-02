@@ -7356,10 +7356,10 @@ public class ObjectEntryLocalServiceTest {
 				"name", RandomTestUtil.randomString()
 			).build());
 
-		Date now = new Date();
+		Date currentDate = new Date();
 
 		objectEntry3.setExpirationDate(
-			new Date(now.getTime() + (10 * Time.DAY)));
+			new Date(currentDate.getTime() + (10 * Time.DAY)));
 
 		_objectEntryLocalService.updateObjectEntry(objectEntry3);
 
@@ -7381,7 +7381,8 @@ public class ObjectEntryLocalServiceTest {
 				"name", RandomTestUtil.randomString()
 			).build());
 
-		objectEntry4.setReviewDate(new Date(now.getTime() + (5 * Time.DAY)));
+		objectEntry4.setReviewDate(
+			new Date(currentDate.getTime() + (5 * Time.DAY)));
 
 		_objectEntryLocalService.updateObjectEntry(objectEntry4);
 
@@ -7395,7 +7396,7 @@ public class ObjectEntryLocalServiceTest {
 			).build());
 
 		objectEntry5.setExpirationDate(
-			new Date(now.getTime() + (3 * Time.DAY)));
+			new Date(currentDate.getTime() + (3 * Time.DAY)));
 
 		_objectEntryLocalService.updateObjectEntry(objectEntry5);
 
@@ -7408,7 +7409,8 @@ public class ObjectEntryLocalServiceTest {
 				"name", RandomTestUtil.randomString()
 			).build());
 
-		objectEntry6.setExpirationDate(new Date(now.getTime() - Time.DAY));
+		objectEntry6.setExpirationDate(
+			new Date(currentDate.getTime() - Time.DAY));
 
 		_objectEntryLocalService.updateObjectEntry(objectEntry6);
 
@@ -7421,7 +7423,8 @@ public class ObjectEntryLocalServiceTest {
 				"name", RandomTestUtil.randomString()
 			).build());
 
-		objectEntry7.setReviewDate(new Date(now.getTime() - (2 * Time.DAY)));
+		objectEntry7.setReviewDate(
+			new Date(currentDate.getTime() - (2 * Time.DAY)));
 
 		_objectEntryLocalService.updateObjectEntry(objectEntry7);
 
@@ -7466,10 +7469,10 @@ public class ObjectEntryLocalServiceTest {
 				ObjectEntryTable.INSTANCE.status.eq(
 					WorkflowConstants.STATUS_APPROVED
 				).and(
-					ObjectEntryTable.INSTANCE.expirationDate.gt(now)
+					ObjectEntryTable.INSTANCE.expirationDate.gt(currentDate)
 				).and(
 					ObjectEntryTable.INSTANCE.expirationDate.lte(
-						new Date(now.getTime() + (7 * Time.DAY)))
+						new Date(currentDate.getTime() + (7 * Time.DAY)))
 				)));
 
 		// Predicate with irrelevant group
@@ -7498,7 +7501,7 @@ public class ObjectEntryLocalServiceTest {
 			1,
 			_objectEntryLocalService.getValuesListCount(
 				TestPropsValues.getCompanyId(), groupIds, objectDefinitionIds,
-				ObjectEntryTable.INSTANCE.reviewDate.lt(now)));
+				ObjectEntryTable.INSTANCE.reviewDate.lt(currentDate)));
 
 		// Predicate with status draft
 
@@ -15600,7 +15603,7 @@ public class ObjectEntryLocalServiceTest {
 		long objectEntryFolderId = objectEntry.getObjectEntryFolderId();
 		long objectEntryId = objectEntry.getObjectEntryId();
 
-		Date dateValue = (Date)addedValues.get("dateField");
+		Date date = (Date)addedValues.get("dateField");
 
 		AssertUtils.assertFailure(
 			ObjectEntryValuesException.Required.class,
@@ -15617,7 +15620,7 @@ public class ObjectEntryLocalServiceTest {
 			() -> _objectEntryLocalService.partialUpdateObjectEntry(
 				TestPropsValues.getUserId(), objectEntryId, objectEntryFolderId,
 				HashMapBuilder.<String, Serializable>put(
-					"dateField", new Date(dateValue.getTime() + Time.DAY)
+					"dateField", new Date(date.getTime() + Time.DAY)
 				).build(),
 				ServiceContextTestUtil.getServiceContext()));
 		AssertUtils.assertFailure(
@@ -15665,7 +15668,7 @@ public class ObjectEntryLocalServiceTest {
 			() -> _objectEntryLocalService.updateObjectEntry(
 				TestPropsValues.getUserId(), objectEntryId, objectEntryFolderId,
 				HashMapBuilder.<String, Serializable>put(
-					"dateField", dateValue
+					"dateField", date
 				).put(
 					"localizedTextField_i18n",
 					addedValues.get("localizedTextField_i18n")
@@ -15699,7 +15702,7 @@ public class ObjectEntryLocalServiceTest {
 		objectEntry = _objectEntryLocalService.updateObjectEntry(
 			TestPropsValues.getUserId(), objectEntryId, objectEntryFolderId,
 			HashMapBuilder.<String, Serializable>put(
-				"dateField", dateValue
+				"dateField", date
 			).put(
 				"localizedTextField_i18n",
 				addedValues.get("localizedTextField_i18n")

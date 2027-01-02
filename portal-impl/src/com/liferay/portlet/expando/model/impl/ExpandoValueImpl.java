@@ -353,10 +353,10 @@ public class ExpandoValueImpl extends ExpandoValueBaseImpl {
 	}
 
 	@Override
-	public void setDate(Date data) throws PortalException {
+	public void setDate(Date date) throws PortalException {
 		validate(ExpandoColumnConstants.DATE);
 
-		setData(String.valueOf(data.getTime()));
+		setData(String.valueOf(date.getTime()));
 	}
 
 	@Override

@@ -102,7 +102,7 @@ public interface ExpandoValueLocalService
 
 	public ExpandoValue addValue(
 			long companyId, String className, String tableName,
-			String columnName, long classPK, Date data)
+			String columnName, long classPK, Date date)
 		throws PortalException;
 
 	public ExpandoValue addValue(
@@ -509,4 +509,4 @@ public interface ExpandoValueLocalService
 		throws E;
 
 }
-// LIFERAY-SERVICE-BUILDER-HASH:1928300426
+// LIFERAY-SERVICE-BUILDER-HASH:-292465914

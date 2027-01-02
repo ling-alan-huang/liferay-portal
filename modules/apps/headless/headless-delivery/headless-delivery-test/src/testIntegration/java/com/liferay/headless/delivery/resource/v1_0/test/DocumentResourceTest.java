@@ -765,8 +765,8 @@ public class DocumentResourceTest extends BaseDocumentResourceTestCase {
 	private void _testPatchDocumentWithDates() throws Exception {
 		Document postDocument = testPatchDocument_addDocument();
 
-		Date dateExpired = postDocument.getDateExpired();
-		Date datePublished = postDocument.getDatePublished();
+		Date expirationDate = postDocument.getDateExpired();
+		Date publishDate = postDocument.getDatePublished();
 
 		Document document = new Document();
 
@@ -778,8 +778,8 @@ public class DocumentResourceTest extends BaseDocumentResourceTestCase {
 		Document getDocument = documentResource.getDocument(
 			patchDocument.getId());
 
-		Assert.assertEquals(dateExpired, getDocument.getDateExpired());
-		Assert.assertEquals(datePublished, getDocument.getDatePublished());
+		Assert.assertEquals(expirationDate, getDocument.getDateExpired());
+		Assert.assertEquals(publishDate, getDocument.getDatePublished());
 	}
 
 	private void _testPatchDocumentWithFriendlyUrlPath() throws Exception {

@@ -146,7 +146,7 @@ public class SkuForecastResourceTest extends BaseSkuForecastResourceTestCase {
 	}
 
 	private SkuCommerceMLForecast _createSkuCommerceMLForecast(
-		String sku, Date timestamp) {
+		String sku, Date timestampDate) {
 
 		SkuCommerceMLForecast skuCommerceMLForecast =
 			_skuCommerceMLForecastManager.create();
@@ -162,7 +162,7 @@ public class SkuForecastResourceTest extends BaseSkuForecastResourceTestCase {
 		skuCommerceMLForecast.setJobId(RandomTestUtil.randomString());
 		skuCommerceMLForecast.setPeriod("month");
 		skuCommerceMLForecast.setTarget("quantity");
-		skuCommerceMLForecast.setTimestamp(timestamp);
+		skuCommerceMLForecast.setTimestamp(timestampDate);
 
 		return skuCommerceMLForecast;
 	}

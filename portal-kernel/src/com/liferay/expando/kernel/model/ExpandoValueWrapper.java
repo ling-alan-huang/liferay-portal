@@ -518,10 +518,10 @@ public class ExpandoValueWrapper
 	}
 
 	@Override
-	public void setDate(Date data)
+	public void setDate(Date date)
 		throws com.liferay.portal.kernel.exception.PortalException {
 
-		model.setDate(data);
+		model.setDate(date);
 	}
 
 	@Override
@@ -748,4 +748,4 @@ public class ExpandoValueWrapper
 	}
 
 }
-// LIFERAY-SERVICE-BUILDER-HASH:-1504130542
+// LIFERAY-SERVICE-BUILDER-HASH:729276306

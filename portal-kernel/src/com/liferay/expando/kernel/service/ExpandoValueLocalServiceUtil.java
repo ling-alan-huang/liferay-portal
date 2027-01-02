@@ -81,11 +81,11 @@ public class ExpandoValueLocalServiceUtil {
 
 	public static ExpandoValue addValue(
 			long companyId, String className, String tableName,
-			String columnName, long classPK, java.util.Date data)
+			String columnName, long classPK, java.util.Date date)
 		throws PortalException {
 
 		return getService().addValue(
-			companyId, className, tableName, columnName, classPK, data);
+			companyId, className, tableName, columnName, classPK, date);
 	}
 
 	public static ExpandoValue addValue(
@@ -676,4 +676,4 @@ public class ExpandoValueLocalServiceUtil {
 	private static volatile ExpandoValueLocalService _service;
 
 }
-// LIFERAY-SERVICE-BUILDER-HASH:-1540084984
+// LIFERAY-SERVICE-BUILDER-HASH:1475270672

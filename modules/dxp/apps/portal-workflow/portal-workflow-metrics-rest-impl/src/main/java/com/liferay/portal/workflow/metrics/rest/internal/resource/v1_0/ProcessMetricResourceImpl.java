@@ -80,7 +80,7 @@ public class ProcessMetricResourceImpl extends BaseProcessMetricResourceImpl {
 
 	@Override
 	public ProcessMetric getProcessMetric(
-			Long processId, Boolean completed, Date dateEnd, Date dateStart)
+			Long processId, Boolean completed, Date endDate, Date startDate)
 		throws Exception {
 
 		SearchSearchResponse searchSearchResponse =
@@ -100,7 +100,7 @@ public class ProcessMetricResourceImpl extends BaseProcessMetricResourceImpl {
 			searchHit.getDocument());
 
 		Bucket bucket = _getProcessBucket(
-			GetterUtil.getBoolean(completed), dateEnd, dateStart, processId);
+			GetterUtil.getBoolean(completed), endDate, startDate, processId);
 
 		_populateProcessWithSLAMetrics(bucket, processMetric);
 		_setInstanceCount(bucket, processMetric);
@@ -143,7 +143,7 @@ public class ProcessMetricResourceImpl extends BaseProcessMetricResourceImpl {
 	}
 
 	private BooleanQuery _createBooleanQuery(
-		boolean completed, Date dateEnd, Date dateStart, Set<Long> processIds) {
+		boolean completed, Date endDate, Date startDate, Set<Long> processIds) {
 
 		BooleanQuery booleanQuery = QueriesUtil.booleanQuery();
 
@@ -160,7 +160,7 @@ public class ProcessMetricResourceImpl extends BaseProcessMetricResourceImpl {
 			QueriesUtil.term("instanceId", 0));
 		instancesBooleanQuery.addMustQueryClauses(
 			_createInstanceBooleanQuery(
-				completed, dateEnd, dateStart, processIds));
+				completed, endDate, startDate, processIds));
 
 		BooleanQuery slaInstanceResultsBooleanQuery =
 			QueriesUtil.booleanQuery();
@@ -175,7 +175,7 @@ public class ProcessMetricResourceImpl extends BaseProcessMetricResourceImpl {
 			QueriesUtil.term("slaDefinitionId", 0));
 		slaInstanceResultsBooleanQuery.addMustQueryClauses(
 			_createSLAInstanceResultsBooleanQuery(
-				completed, dateEnd, dateStart, processIds));
+				completed, endDate, startDate, processIds));
 
 		return booleanQuery.addShouldQueryClauses(
 			instancesBooleanQuery, slaInstanceResultsBooleanQuery);
@@ -196,29 +196,29 @@ public class ProcessMetricResourceImpl extends BaseProcessMetricResourceImpl {
 	}
 
 	private BooleanQuery _createCompletionDateBooleanQuery(
-		Date dateEnd, Date dateStart) {
+		Date endDate, Date startDate) {
 
 		BooleanQuery booleanQuery = QueriesUtil.booleanQuery();
 
 		return booleanQuery.addShouldQueryClauses(
 			QueriesUtil.rangeTerm(
 				"completionDate", true, true,
-				_resourceHelper.getDate(dateStart),
-				_resourceHelper.getDate(dateEnd)),
+				_resourceHelper.getDate(startDate),
+				_resourceHelper.getDate(endDate)),
 			QueriesUtil.term("slaDefinitionId", 0));
 	}
 
 	private BooleanQuery _createInstanceBooleanQuery(
-		boolean completed, Date dateEnd, Date dateStart, Set<Long> processIds) {
+		boolean completed, Date endDate, Date startDate, Set<Long> processIds) {
 
 		BooleanQuery booleanQuery = QueriesUtil.booleanQuery();
 
-		if (completed && (dateEnd != null) && (dateStart != null)) {
+		if (completed && (endDate != null) && (startDate != null)) {
 			booleanQuery.addMustQueryClauses(
 				QueriesUtil.rangeTerm(
 					"completionDate", true, true,
-					_resourceHelper.getDate(dateStart),
-					_resourceHelper.getDate(dateEnd)));
+					_resourceHelper.getDate(startDate),
+					_resourceHelper.getDate(endDate)));
 		}
 
 		return booleanQuery.addMustQueryClauses(
@@ -271,7 +271,7 @@ public class ProcessMetricResourceImpl extends BaseProcessMetricResourceImpl {
 	}
 
 	private BooleanQuery _createSLAInstanceResultsBooleanQuery(
-		boolean completed, Date dateEnd, Date dateStart, Set<Long> processIds) {
+		boolean completed, Date endDate, Date startDate, Set<Long> processIds) {
 
 		BooleanQuery booleanQuery = QueriesUtil.booleanQuery();
 
@@ -284,9 +284,9 @@ public class ProcessMetricResourceImpl extends BaseProcessMetricResourceImpl {
 
 			booleanQuery.addMustQueryClauses(shouldBooleanQuery);
 
-			if ((dateEnd != null) && (dateStart != null)) {
+			if ((endDate != null) && (startDate != null)) {
 				booleanQuery.addMustQueryClauses(
-					_createCompletionDateBooleanQuery(dateEnd, dateStart));
+					_createCompletionDateBooleanQuery(endDate, startDate));
 			}
 		}
 		else {
@@ -362,7 +362,7 @@ public class ProcessMetricResourceImpl extends BaseProcessMetricResourceImpl {
 	}
 
 	private Bucket _getProcessBucket(
-		boolean completed, Date dateEnd, Date dateStart, long processId) {
+		boolean completed, Date endDate, Date startDate, long processId) {
 
 		SearchSearchRequest searchSearchRequest = new SearchSearchRequest();
 
@@ -384,7 +384,7 @@ public class ProcessMetricResourceImpl extends BaseProcessMetricResourceImpl {
 		termsAggregation.addChildrenAggregations(
 			onTimeFilterAggregation, overdueFilterAggregation,
 			_resourceHelper.creatInstanceCountScriptedMetricAggregation(
-				Collections.emptyList(), null, dateEnd, dateStart,
+				Collections.emptyList(), null, endDate, startDate,
 				Collections.emptyList()));
 
 		termsAggregation.addPipelineAggregations(
@@ -400,7 +400,7 @@ public class ProcessMetricResourceImpl extends BaseProcessMetricResourceImpl {
 
 		searchSearchRequest.setQuery(
 			_createBooleanQuery(
-				completed, dateEnd, dateStart,
+				completed, endDate, startDate,
 				Collections.singleton(processId)));
 
 		SearchSearchResponse searchSearchResponse =

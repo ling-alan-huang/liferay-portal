@@ -4943,7 +4943,7 @@ public class UserLocalServiceImpl extends UserLocalServiceBaseImpl {
 			user.setLastName(lastName);
 			user.setJobTitle(jobTitle);
 
-			Date birthday = getBirthday(
+			Date birthDate = getBirthday(
 				birthdayMonth, birthdayDay, birthdayYear);
 
 			Contact contact = user.getContact();
@@ -4954,7 +4954,7 @@ public class UserLocalServiceImpl extends UserLocalServiceBaseImpl {
 			contact.setPrefixListTypeId(prefixListTypeId);
 			contact.setSuffixListTypeId(suffixListTypeId);
 			contact.setMale(male);
-			contact.setBirthday(birthday);
+			contact.setBirthday(birthDate);
 			contact.setJobTitle(jobTitle);
 
 			_contactPersistence.update(contact, serviceContext);
@@ -6345,15 +6345,15 @@ public class UserLocalServiceImpl extends UserLocalServiceBaseImpl {
 			int birthdayMonth, int birthdayDay, int birthdayYear)
 		throws PortalException {
 
-		Date birthday = PortalUtil.getDate(
+		Date birthDate = PortalUtil.getDate(
 			birthdayMonth, birthdayDay, birthdayYear,
 			ContactBirthdayException.class);
 
-		if (birthday.after(new Date())) {
+		if (birthDate.after(new Date())) {
 			throw new ContactBirthdayException();
 		}
 
-		return birthday;
+		return birthDate;
 	}
 
 	protected String getLogin(String login) {

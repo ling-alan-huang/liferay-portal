@@ -125,35 +125,35 @@ public abstract class BaseOpenSearchImpl implements OpenSearch {
 
 	protected void addSearchResult(
 		Element root, long groupId, long scopeGroupId, String entryClassName,
-		long entryClassPK, String title, String link, Date updated,
+		long entryClassPK, String title, String link, Date updatedDate,
 		String summary, double score, String format) {
 
 		addSearchResult(
 			root, groupId, scopeGroupId, entryClassName, entryClassPK, title,
-			link, updated, summary, new String[0], 0, score, format);
+			link, updatedDate, summary, new String[0], 0, score, format);
 	}
 
 	protected void addSearchResult(
 		Element root, long groupId, long scopeGroupId, String entryClassName,
-		long entryClassPK, String title, String link, Date updated,
+		long entryClassPK, String title, String link, Date updatedDate,
 		String summary, String[] tags, double ratings, double score,
 		String format) {
 
 		if (format.equals("rss")) {
 			addSearchResultRSS(
 				root, groupId, scopeGroupId, entryClassName, entryClassPK,
-				title, link, updated, summary, tags, ratings, score);
+				title, link, updatedDate, summary, tags, ratings, score);
 		}
 		else {
 			addSearchResultAtom(
 				root, groupId, scopeGroupId, entryClassName, entryClassPK,
-				title, link, updated, summary, tags, ratings, score);
+				title, link, updatedDate, summary, tags, ratings, score);
 		}
 	}
 
 	protected void addSearchResultAtom(
 		Element root, long groupId, long scopeGroupId, String entryClassName,
-		long entryClassPK, String title, String link, Date updated,
+		long entryClassPK, String title, String link, Date updatedDate,
 		String summary, String[] tags, double ratings, double score) {
 
 		// entry
@@ -205,7 +205,7 @@ public abstract class BaseOpenSearchImpl implements OpenSearch {
 		// updated
 
 		OpenSearchUtil.addElement(
-			entry, "updated", OpenSearchUtil.DEFAULT_NAMESPACE, updated);
+			entry, "updated", OpenSearchUtil.DEFAULT_NAMESPACE, updatedDate);
 
 		// summary
 
@@ -231,7 +231,7 @@ public abstract class BaseOpenSearchImpl implements OpenSearch {
 
 	protected void addSearchResultRSS(
 		Element root, long groupId, long scopeGroupId, String entryClassName,
-		long entryClassPK, String title, String link, Date updated,
+		long entryClassPK, String title, String link, Date updatedDate,
 		String summary, String[] tags, double ratings, double score) {
 
 		// item

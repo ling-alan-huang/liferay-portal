@@ -85,10 +85,10 @@ public class UserResourceImpl extends BaseUserResourceImpl {
 				null, false, serviceContext);
 		}
 		else {
-			Date birthday = invitedUser.getBirthday();
+			Date birthDate = invitedUser.getBirthday();
 
 			Calendar calendar = CalendarFactoryUtil.getCalendar(
-				birthday.getTime(), invitedUser.getTimeZone());
+				birthDate.getTime(), invitedUser.getTimeZone());
 
 			invitedUser = _userService.updateUser(
 				invitedUser.getUserId(), null, null, null, false,

@@ -65,17 +65,17 @@ public class SLAResultResourceTest extends BaseSLAResultResourceTestCase {
 	@Override
 	@Test
 	public void testGetProcessLastSLAResult() throws Exception {
-		Date dateModified = new Date(
+		Date modifiedDate = new Date(
 			System.currentTimeMillis() / Time.SECOND * Time.SECOND);
 
 		SLAResult slaResult1 = randomSLAResult();
 
 		slaResult1.setDateModified(
-			new Date(dateModified.getTime() - (2 * Time.DAY)));
+			new Date(modifiedDate.getTime() - (2 * Time.DAY)));
 
 		SLAResult slaResult2 = randomSLAResult();
 
-		slaResult2.setDateModified(dateModified);
+		slaResult2.setDateModified(modifiedDate);
 
 		_workflowMetricsRESTTestHelper.addSLAInstanceResults(
 			testGroup.getCompanyId(), _instance, slaResult1, slaResult2);

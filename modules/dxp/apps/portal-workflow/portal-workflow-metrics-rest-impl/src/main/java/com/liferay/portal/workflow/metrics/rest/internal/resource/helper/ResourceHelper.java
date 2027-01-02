@@ -60,8 +60,8 @@ public class ResourceHelper {
 
 	public ScriptedMetricAggregation
 		creatInstanceCountScriptedMetricAggregation(
-			List<Long> assigneeIds, Boolean completed, Date dateEnd,
-			Date dateStart, List<String> taskNames) {
+			List<Long> assigneeIds, Boolean completed, Date endDate,
+			Date startDate, List<String> taskNames) {
 
 		ScriptedMetricAggregation scriptedMetricAggregation =
 			_aggregations.scriptedMetric("instanceCount");
@@ -90,20 +90,20 @@ public class ResourceHelper {
 			).put(
 				"endDate",
 				() -> {
-					if (dateEnd == null) {
+					if (endDate == null) {
 						return null;
 					}
 
-					return dateEnd.getTime();
+					return endDate.getTime();
 				}
 			).put(
 				"startDate",
 				() -> {
-					if (dateStart == null) {
+					if (startDate == null) {
 						return null;
 					}
 
-					return dateStart.getTime();
+					return startDate.getTime();
 				}
 			).put(
 				"taskNames",

@@ -129,7 +129,7 @@ public class RevertWorkflowDefinitionMVCActionCommand
 
 	protected void validateWorkflowDefinition(
 			ActionRequest actionRequest, byte[] bytes, Locale locale,
-			Date previousDateModification)
+			Date previousModifiedDate)
 		throws WorkflowDefinitionFileException {
 
 		try {
@@ -141,7 +141,7 @@ public class RevertWorkflowDefinitionMVCActionCommand
 			String message = language.format(
 				getResourceBundle(actionRequest),
 				"the-version-from-x-is-not-valid-for-publication",
-				dateFormat.format(previousDateModification));
+				dateFormat.format(previousModifiedDate));
 
 			throw new WorkflowDefinitionFileException(
 				message, workflowException);

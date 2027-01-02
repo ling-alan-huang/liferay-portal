@@ -255,11 +255,11 @@ public class MessageBoardThreadResourceImpl
 
 	@Override
 	public Page<MessageBoardThread> getMessageBoardThreadsRankedPage(
-		Date dateCreated, Date dateModified, Long messageBoardSectionId,
+		Date createDate, Date modifiedDate, Long messageBoardSectionId,
 		Pagination pagination, Sort[] sorts) {
 
 		DynamicQuery dynamicQuery = _getDynamicQuery(
-			dateCreated, dateModified, messageBoardSectionId);
+			createDate, modifiedDate, messageBoardSectionId);
 
 		if (sorts == null) {
 			dynamicQuery.addOrder(OrderFactoryUtil.desc("totalScore"));
@@ -297,7 +297,7 @@ public class MessageBoardThreadResourceImpl
 			pagination,
 			_ratingsStatsLocalService.dynamicQueryCount(
 				_getDynamicQuery(
-					dateCreated, dateModified, messageBoardSectionId)));
+					createDate, modifiedDate, messageBoardSectionId)));
 	}
 
 	@Override
@@ -588,7 +588,7 @@ public class MessageBoardThreadResourceImpl
 	}
 
 	private DynamicQuery _getDynamicQuery(
-		Date dateCreated, Date dateModified, Long messageBoardSectionId) {
+		Date createDate, Date modifiedDate, Long messageBoardSectionId) {
 
 		DynamicQuery dynamicQuery = _ratingsStatsLocalService.dynamicQuery();
 
@@ -596,14 +596,14 @@ public class MessageBoardThreadResourceImpl
 			RestrictionsFactoryUtil.eq(
 				"companyId", contextCompany.getCompanyId()));
 
-		if (dateCreated != null) {
+		if (createDate != null) {
 			dynamicQuery.add(
-				RestrictionsFactoryUtil.gt("createDate", dateCreated));
+				RestrictionsFactoryUtil.gt("createDate", createDate));
 		}
 
-		if (dateModified != null) {
+		if (modifiedDate != null) {
 			dynamicQuery.add(
-				RestrictionsFactoryUtil.gt("modifiedDate", dateModified));
+				RestrictionsFactoryUtil.gt("modifiedDate", modifiedDate));
 		}
 
 		ClassName className = _classNameLocalService.getClassName(

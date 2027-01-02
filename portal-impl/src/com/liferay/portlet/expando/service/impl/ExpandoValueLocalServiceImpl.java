@@ -116,7 +116,7 @@ public class ExpandoValueLocalServiceImpl
 	@Override
 	public ExpandoValue addValue(
 			long companyId, String className, String tableName,
-			String columnName, long classPK, Date data)
+			String columnName, long classPK, Date date)
 		throws PortalException {
 
 		ExpandoTable table = _expandoTablePersistence.findByC_C_N(
@@ -130,7 +130,7 @@ public class ExpandoValueLocalServiceImpl
 
 		value.setCompanyId(table.getCompanyId());
 		value.setColumnId(column.getColumnId());
-		value.setDate(data);
+		value.setDate(date);
 
 		return expandoValueLocalService.addValue(
 			table.getClassNameId(), table.getTableId(), column.getColumnId(),

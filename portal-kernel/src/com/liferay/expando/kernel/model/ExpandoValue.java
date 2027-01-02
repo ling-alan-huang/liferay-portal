@@ -138,7 +138,7 @@ public interface ExpandoValue extends ExpandoValueModel, PersistedModel {
 
 	public void setColumn(ExpandoColumn column);
 
-	public void setDate(java.util.Date data)
+	public void setDate(java.util.Date date)
 		throws com.liferay.portal.kernel.exception.PortalException;
 
 	public void setDateArray(java.util.Date[] data)
@@ -211,4 +211,4 @@ public interface ExpandoValue extends ExpandoValueModel, PersistedModel {
 		throws com.liferay.portal.kernel.exception.PortalException;
 
 }
-// LIFERAY-SERVICE-BUILDER-HASH:1109700576
+// LIFERAY-SERVICE-BUILDER-HASH:-1037119908

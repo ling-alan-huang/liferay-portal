@@ -491,10 +491,10 @@ public class KnowledgeBaseArticleResourceImpl
 				KBFolderConstants.DEFAULT_PARENT_FOLDER_ID;
 		}
 
-		Date datePublished = knowledgeBaseArticle.getDatePublished();
+		Date publishDate = knowledgeBaseArticle.getDatePublished();
 
-		if (datePublished == null) {
-			datePublished = new Date();
+		if (publishDate == null) {
+			publishDate = new Date();
 		}
 
 		return _toKnowledgeBaseArticle(
@@ -504,8 +504,8 @@ public class KnowledgeBaseArticleResourceImpl
 				knowledgeBaseArticle.getTitle(),
 				knowledgeBaseArticle.getFriendlyUrlPath(),
 				knowledgeBaseArticle.getArticleBody(),
-				knowledgeBaseArticle.getDescription(), null, null,
-				datePublished, null, null, null,
+				knowledgeBaseArticle.getDescription(), null, null, publishDate,
+				null, null, null,
 				_createServiceContext(
 					knowledgeBaseArticle.getTaxonomyCategoryIds(),
 					knowledgeBaseArticle.getKeywords(), groupId,

@@ -54,10 +54,10 @@ public class ProductAnalyticsConfigurationFormRenderer
 		).put(
 			"lastModified",
 			() -> {
-				Date now = new Date();
+				Date currentDate = new Date();
 
 				return ParamUtil.getLong(
-					httpServletRequest, "lastModified", now.getTime());
+					httpServletRequest, "lastModified", currentDate.getTime());
 			}
 		).build();
 	}
