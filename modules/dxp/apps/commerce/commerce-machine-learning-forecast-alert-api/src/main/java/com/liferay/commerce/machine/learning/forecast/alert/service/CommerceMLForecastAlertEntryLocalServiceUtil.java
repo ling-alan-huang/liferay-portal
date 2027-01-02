@@ -57,13 +57,13 @@ public class CommerceMLForecastAlertEntryLocalServiceUtil {
 	public static CommerceMLForecastAlertEntry
 			addOrUpdateCommerceMLForecastAlertEntry(
 				long companyId, long userId, long commerceAccountId,
-				java.util.Date timestamp, float actual, float forecast,
+				java.util.Date timestampDate, float actual, float forecast,
 				float relativeChange)
 		throws PortalException {
 
 		return getService().addOrUpdateCommerceMLForecastAlertEntry(
-			companyId, userId, commerceAccountId, timestamp, actual, forecast,
-			relativeChange);
+			companyId, userId, commerceAccountId, timestampDate, actual,
+			forecast, relativeChange);
 	}
 
 	/**
@@ -378,4 +378,4 @@ public class CommerceMLForecastAlertEntryLocalServiceUtil {
 			CommerceMLForecastAlertEntryLocalService.class);
 
 }
-// LIFERAY-SERVICE-BUILDER-HASH:320114441
+// LIFERAY-SERVICE-BUILDER-HASH:204646089

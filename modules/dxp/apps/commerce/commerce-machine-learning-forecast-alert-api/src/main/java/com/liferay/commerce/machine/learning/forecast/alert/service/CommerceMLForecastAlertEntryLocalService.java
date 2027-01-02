@@ -72,8 +72,9 @@ public interface CommerceMLForecastAlertEntryLocalService
 
 	@Indexable(type = IndexableType.REINDEX)
 	public CommerceMLForecastAlertEntry addOrUpdateCommerceMLForecastAlertEntry(
-			long companyId, long userId, long commerceAccountId, Date timestamp,
-			float actual, float forecast, float relativeChange)
+			long companyId, long userId, long commerceAccountId,
+			Date timestampDate, float actual, float forecast,
+			float relativeChange)
 		throws PortalException;
 
 	/**
@@ -310,4 +311,4 @@ public interface CommerceMLForecastAlertEntryLocalService
 		throws PortalException;
 
 }
-// LIFERAY-SERVICE-BUILDER-HASH:-341095925
+// LIFERAY-SERVICE-BUILDER-HASH:-1392234499
