@@ -452,28 +452,28 @@ public class LaunchSetPublisherTest {
 					launchSetObjectEntry.getCompanyId()),
 				"liferay/launch_set_scheduled_publish", StorageType.PERSISTED);
 
-		Date scheduledDate = null;
+		Date scheduledDate1 = null;
 
 		if (schedulerResponse != null) {
-			scheduledDate = _schedulerEngineHelper.getStartDate(
+			scheduledDate1 = _schedulerEngineHelper.getStartDate(
 				schedulerResponse);
 		}
 
 		Map<String, Serializable> values = launchSetObjectEntry.getValues();
 
-		Date objectEntryScheduledDate = (Date)values.get("scheduledDate");
+		Date scheduledDate2 = (Date)values.get("scheduledDate");
 
 		if (expectedDate == null) {
-			Assert.assertNull(scheduledDate);
-			Assert.assertNull(objectEntryScheduledDate);
+			Assert.assertNull(scheduledDate1);
+			Assert.assertNull(scheduledDate2);
 
 			return;
 		}
 
-		Assert.assertEquals(expectedDate, scheduledDate);
+		Assert.assertEquals(expectedDate, scheduledDate1);
 		Assert.assertEquals(
 			expectedDate.getTime() / Time.SECOND,
-			objectEntryScheduledDate.getTime() / Time.SECOND);
+			scheduledDate2.getTime() / Time.SECOND);
 	}
 
 	private List<BackgroundTask> _getBackgroundTasks(long launchSetId) {
