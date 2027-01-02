@@ -80,11 +80,11 @@ public class ExpandoValueLocalServiceWrapper
 	@Override
 	public ExpandoValue addValue(
 			long companyId, String className, String tableName,
-			String columnName, long classPK, java.util.Date data)
+			String columnName, long classPK, java.util.Date date)
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _expandoValueLocalService.addValue(
-			companyId, className, tableName, columnName, classPK, data);
+			companyId, className, tableName, columnName, classPK, date);
 	}
 
 	@Override
@@ -785,4 +785,4 @@ public class ExpandoValueLocalServiceWrapper
 	private ExpandoValueLocalService _expandoValueLocalService;
 
 }
-// LIFERAY-SERVICE-BUILDER-HASH:302748792
+// LIFERAY-SERVICE-BUILDER-HASH:-1506563592
